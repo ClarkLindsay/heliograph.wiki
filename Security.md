@@ -49,22 +49,47 @@ docker compose run --rm heliograph python -m heliograph --encrypt
 Type the value (it's hidden) and paste the printed `enc:v1:...` token as the variable's value. Or read it from a file
 with the `_FILE` suffix: `HELIOGRAPH__fable__password_FILE: /run/secrets/fable_password`.
 
+## Accounts and sign-in (0.4.0+)
+Heliograph has a sign-in page and per-person accounts. Each account has its own:
+- Hardcover token, services and credentials;
+- settings and library;
+- links, logs and sync.
+
+Nobody sees anyone else's.
+
+- **The first account is the admin.** Create it from the machine running Heliograph: open
+  `http://localhost:<port>`, or a host name listed in `HELIOGRAPH__web__allowed_hosts`. Nobody who finds your address
+  first can claim the install. If you set `HELIOGRAPH__web__password` before 0.4, you can instead enter that password as
+  the **setup code** from any device.
+- **Upgrading from 0.3 or earlier:** your settings, library and links are handed to the first account you create. A copy
+  of the old files stays in the data volume under `backup-before-0.4/`.
+- **Inviting people:** as admin, open **Users → Create invite code**. Each code is shown once, works once and expires
+  after 7 days. The person registers on the sign-in page with it.
+- **Users tab (admin):** lists accounts, deletes them (the user's data folder is set aside on the server, not
+  destroyed), revokes unused codes, and assigns [cookie refresher](Goodreads#several-people-on-one-refresher-040)
+  accounts.
+- **Account tab:** anyone can change their password there, which signs out their other devices.
+- **Forgot the admin password:** run `docker compose exec -it heliograph python -m heliograph --reset-password NAME`,
+  then `docker compose restart`.
+
+How sign-in is protected:
+- Sign-in uses a session cookie (`HttpOnly`, `SameSite=Lax`, and `Secure` behind HTTPS) that lasts 30 days.
+- Repeated wrong passwords for an account are slowed down.
+- Passwords are stored as salted PBKDF2 hashes. Session tokens and invite codes are stored only as hashes.
+
+Everyone's stored secrets are encrypted with the server's one key, so whoever runs the server can read them, as with any
+self-hosted app. `HELIOGRAPH__…` environment variables apply to the admin's settings only.
+
 ## Using the web UI from other devices
-By default the UI is only reachable at `127.0.0.1` on the machine running Docker. To open it to your network:
+By default the UI is only reachable at `127.0.0.1` on the machine running Docker. To open it to your network, remove
+`127.0.0.1:` from the `ports:` line in `docker-compose.yml`, then run `docker compose up -d`. Everyone signs in with
+their own account.
 
-1. **Set a password first.** Create a hash:
-   ```sh
-   docker compose run --rm heliograph python -m heliograph --hash-password
-   ```
-   and set `HELIOGRAPH__web__password` to the `pbkdf2:...` output. That turns on HTTP Basic auth, and any username works.
-2. In `docker-compose.yml`, remove `127.0.0.1:` from the `ports:` line.
-3. Run `docker compose up -d`.
+The UI is **plain HTTP**. Use it on your home network only, or put it behind a reverse proxy or tunnel with TLS
+(Cloudflare Tunnel, Caddy, Traefik). Never expose plain HTTP directly to the internet.
 
-The UI is **plain HTTP**. Use it on your home network only, or put it behind a reverse proxy with TLS. Never expose it
-directly to the internet.
-
-Without a password, requests with an unexpected `Host` header are refused, which protects against DNS rebinding. To
-allow other host names, add them to `HELIOGRAPH__web__allowed_hosts`.
+The app icons (`/apple-touch-icon.png`, `/icon-512.png`, `/manifest.webmanifest`, `/icons/…`) are served without
+sign-in, so Home Screen shortcuts get their icon. If you use Cloudflare Access, add a *Bypass* rule for those paths.
 
 ## Keeping personal settings out of git
 If you cloned the repo, put personal values in a **`docker-compose.override.yml`** next to `docker-compose.yml`. Compose
@@ -78,7 +103,7 @@ services:
       - heliograph_key
     environment:
       TZ: America/New_York
-      HELIOGRAPH__web__password: "pbkdf2:..."
+      HELIOGRAPH__web__password: "pbkdf2:..."   # optional: setup code for creating the first account remotely
 secrets:
   heliograph_key:
     file: ./secrets/heliograph.key

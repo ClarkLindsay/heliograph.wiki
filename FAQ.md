@@ -50,11 +50,20 @@ In `config.json` in the Docker volume, in plain text **unless you set up encrypt
 Yes. The image is built for linux/amd64 and linux/arm64. Any device that runs Docker Compose v2 works.
 
 ### Can I use it for more than one person?
-Each Heliograph instance syncs one Hardcover account. For another person, run a second copy in its own folder, and in
-that copy's `docker-compose.yml` change:
-- `name: heliograph` to something else, e.g. `heliograph-sam`. This also gives it its own data volume;
-- `container_name: heliograph` to match;
-- the port, using `HELIOGRAPH_PORT` in its `.env`.
+Yes (0.4.0+). Everyone gets their own account on the sign-in page, with their own Hardcover token, services, settings
+and library. The first account is the admin, who invites the others with one-time codes (**Users → Create invite
+code**). See [Security → Accounts and sign-in](Security#accounts-and-sign-in-040).
+
+A shared Goodreads cookie refresher works too: see
+[Goodreads → Several people on one refresher](Goodreads#several-people-on-one-refresher-040).
+
+Before 0.4, run a separate copy per person. In that copy's `docker-compose.yml`, change `name:`, `container_name:` and
+the port.
+
+### I forgot my password
+The admin can delete your account and invite you again; your data folder is kept aside, not deleted. If you're the
+admin, run `docker compose exec -it heliograph python -m heliograph --reset-password NAME` on the server, then
+`docker compose restart`.
 
 ### How do I add real service logos?
 Put files named like `goodreads.png` (`.svg`, `.png`, `.webp` or `.jpg` also work) in the `icons/` folder next to

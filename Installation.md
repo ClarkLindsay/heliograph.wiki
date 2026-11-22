@@ -44,7 +44,8 @@ This pulls `ghcr.io/clarklindsay/heliograph:latest`. Press Ctrl+C to stop follow
 running and starts again with Docker.
 
 ## 6. Connect your accounts
-1. Open <http://localhost:8080> (or your port).
+1. Open <http://localhost:8080> (or your port) and **create your account**. The first one is the admin; open the page on
+   the machine running Heliograph to create it. See [Accounts and sign-in](Security#accounts-and-sign-in-040).
 2. Go to **Settings** and paste your **Hardcover API token** from <https://hardcover.app/account/api>. Leave out the
    `Bearer ` prefix if one is shown.
 3. Turn on the services you use and fill in their credentials. Each service page explains how to get them:

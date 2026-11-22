@@ -24,6 +24,22 @@ alive in its own container and hands out fresh cookies on request.
 Heliograph calls `GET /cookie` when it has no cookie. When it hits a WAF page or a signed-out page, it calls
 `POST /refresh` (up to 3 tries, 10 s apart, 75 s timeout each), saves the new cookie and retries the request.
 
+### Several people on one refresher (0.4.0+)
+The refresher can keep several Goodreads logins. Set `ACCOUNTS=default,sam,alex` in its `.env` and restart it, then log
+each account in to Goodreads in its own Chrome window on the refresher's noVNC page. The window titles show
+`[ShelfSync: <name>]`; switch between them with Alt+Tab.
+
+- **Your own refresher:** set **Cookie refresher account** (Settings → Goodreads) to your name from `ACCOUNTS`. Leave it
+  blank for `default`. Heliograph then uses `/accounts/<name>/cookie` and `/accounts/<name>/refresh`.
+- **Sharing the admin's refresher:**
+  - Heliograph users who don't run a refresher of their own get cookies from the admin's.
+  - The admin assigns each of them their account name in **Users → Refresher account**. Each user gets a different one,
+    never the admin's.
+  - Users can't choose it themselves: the refresher gives any account to anyone with its token, so a free choice would
+    let one person read another's Goodreads session. The admin's token is never shown to other users.
+- **Test** next to Goodreads on the Dashboard shows whether that refresher account is logged in, and which noVNC window
+  to use if it isn't.
+
 ### Option 2: paste your cookie
 1. Log in at goodreads.com in your browser.
 2. Open Developer Tools → **Network**, reload the page, and click a `www.goodreads.com` request.
@@ -61,5 +77,5 @@ Paste `https://www.goodreads.com/book/show/12345-title`, or just `12345`, into *
 [Linking and matching](Linking-and-Matching).
 
 ## Environment variables
-`HELIOGRAPH__goodreads__enabled`, `__cookie`, `__cookie_refresh_url`, `__cookie_refresh_token`, `__user_agent`,
+`HELIOGRAPH__goodreads__enabled`, `__cookie`, `__cookie_refresh_url`, `__cookie_refresh_token`, `__cookie_refresh_account`, `__user_agent`,
 `__request_delay_seconds`, `__waf_cooldown_minutes`, `__home_url`. See the [Settings reference](Settings-Reference).

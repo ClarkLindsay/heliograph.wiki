@@ -19,7 +19,10 @@ docker compose run --rm heliograph python -m heliograph --check
 ## Web UI
 | Symptom | Fix |
 |---|---|
-| *Forbidden* / host refused | Open it at `localhost`, add your host name to `HELIOGRAPH__web__allowed_hosts`, or set a web password. |
+| Can't create the first account (*"open Heliograph at localhost…"*) | Open it at `http://localhost:<port>` on the machine running it, enter your pre-0.4 web password as the setup code, or add your host name to `HELIOGRAPH__web__allowed_hosts`. |
+| Someone needs an account | As admin: **Users → Create invite code**, and give them the code (it works once, for 7 days). |
+| Forgot a password | `docker compose exec -it heliograph python -m heliograph --reset-password NAME`, then `docker compose restart`. |
+| Goodreads refresher: *"several accounts"* (HTTP 400) or *"unknown account"* (404) | Set **Cookie refresher account** to a name from the refresher's `ACCOUNTS`, or have the admin assign you one under **Users**. |
 | Can't reach it from another device | It only listens on `127.0.0.1` by default. See [Using the web UI from other devices](Security#using-the-web-ui-from-other-devices). |
 | *"<Service> is busy with …"* **(0.2.0+)** | That service is in use by an import or a sync, or waiting on the Goodreads cookie refresher. Wait a moment. Other services aren't affected. |
 | Old favicon still showing | Browsers cache favicons. Hard-refresh with Ctrl+F5. |

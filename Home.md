@@ -14,7 +14,7 @@ source of truth. When you start, finish, rate or make progress on a book there, 
 ## Guides
 - **[Linking and matching](Linking-and-Matching)**: how books are matched, and how to fix the ones that aren't.
 - **[Settings reference](Settings-Reference)**: every setting, its default and its environment variable.
-- **[Security and secrets](Security)**: encrypt stored credentials and put a password on the web UI.
+- **[Security and accounts](Security)**: accounts and sign-in, inviting others, and encrypting stored credentials.
 - **[Updating](Updating)**: get new versions, pin a version, or build from source.
 - **[Troubleshooting](Troubleshooting)** and **[FAQ](FAQ)**
 - **[Development](Development)**: tests, adding a service and cutting a release.
