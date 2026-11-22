@@ -22,7 +22,7 @@ source of truth. When you start, finish, rate or make progress on a book there, 
 ## How it works, in one paragraph
 Every few minutes (5 by default) Heliograph asks Hardcover's official API what changed. For each changed book, and each
 service you've turned on, it finds the matching book on that service: by ISBN, then by title and author. It remembers
-that link and sends only what changed: shelf, page progress, rating and finish date. It never writes to Hardcover.
+that link and sends only what changed: shelf, page progress, rating and finish date. Syncing never writes to Hardcover.
 Everything is stored in one Docker volume, and a small web UI shows what's linked, what isn't and what failed.
 
 ## Links

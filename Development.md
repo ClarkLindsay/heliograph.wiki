@@ -32,8 +32,15 @@ The GitHub Action runs the same tests on every push and pull request.
    - Implement `check_auth`, `search` and/or `lookup_isbn`, `set_status`, `set_progress` and `set_rating`.
      Set `tracks_progress = False` to skip progress.
    - List the statuses you accept in `SUPPORTED`.
-   - Optional: `read_state` (lets imports skip books that are already up to date), `parse_ref` and `book_url` (pasting
-     links), and `search_book` if the service's search does badly with "title author" queries.
+   - Optional:
+     - `read_state` lets imports skip books that are already up to date;
+     - `parse_ref` and `book_url` allow pasting links;
+     - `search_book` helps if the service's search does badly with "title author" queries;
+     - `check_edition` (with `CHECKS_EDITIONS = True`) reports an edition's language and format;
+     - `remove_book` (with `CAN_REMOVE = True`) supports removal;
+     - `switch_edition` moves an existing entry between editions.
+   - In `finalize()`, return `None` for an edition that `self.edition_problem(language, format, cand.get("want_audio"))`
+     refuses.
    - `find()` already tries ISBN first, then scored title matching.
 2. Add its defaults (with `enabled: False`) to `config.DEFAULTS`, the class to `providers/__init__.py` (`ALL`), and its
    settings form to `SPEC` in `web.py`. Add any secret fields to `SECRET_FIELDS`.

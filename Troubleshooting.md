@@ -41,7 +41,10 @@ docker compose run --rm heliograph python -m heliograph --check
 | A book shows ⚑ **no match** | Open it in Books, then **Find edition…** and **Use this**, then **Push current status now**. See [Linking and matching](Linking-and-Matching). |
 | Search finds nothing, but works without the author | Fixed in **0.2.0** for Pagebound. On older versions, remove the author from the search box. |
 | A change didn't reach a service | Look at the book's chip for that service. An error is shown there. Failed pushes are retried every cycle for up to 7 days. |
-| Linked the wrong edition | Open the book, **Unlink**, then link the right one. |
+| Linked the wrong edition | Open the book, **Unlink**, then link the right one. To find all of them at once (wrong language or audiobook), use **Import → Linked editions → Check editions** (0.3.0+). |
+| Audiobook or translation on a service | Set **Preferred edition language** and **Avoid audiobook editions** in Settings, then **Check editions** and **Fix them** (0.3.0+). |
+| Hardcover itself has a translation you never read | **Import → Hardcover editions → Find non-English editions**, then **Apply** (0.3.0+). |
+| *"N books are no longer in your Hardcover library at once"* | Removal held them back as a safety measure. Check the **Removed from Hardcover** card on the Import tab, then **Remove from services** or **Just forget them**. |
 | Nothing is sent after setup | The first run is a **baseline** by default: it records your library and only sends *later* changes. See [Your first sync](First-Sync). |
 
 Still stuck? [Open an issue](https://github.com/ClarkLindsay/heliograph/issues) with the relevant log lines. **Remove

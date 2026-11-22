@@ -16,6 +16,29 @@ the match once, remembers the link, and uses it from then on.
 3. **No confident match? It leaves the book alone.** Heliograph doesn't guess, because a wrong link would push your
    status to someone else's book. The book is flagged **⚑ no match**, and matching is retried every 6 hours.
 
+## The right edition: language and format (0.3.0+)
+StoryGraph, Goodreads and Fable say which language and format each edition is, and Heliograph uses that:
+- **Language:** only editions in your **Preferred edition language** (Settings, default English; leave it blank to
+  allow any) are linked. A Slovak paperback with the same title won't be picked for an English book.
+- **Format follows your Hardcover edition:**
+  - **Read** (print or ebook in Hardcover): audiobook editions are avoided, unless you turn off
+    **Avoid audiobook editions**.
+  - **Listened** (an audiobook edition in Hardcover): an audiobook edition is preferred. If the service has none,
+    print is used.
+- **StoryGraph:** when the search turns up an audiobook or a translation, Heliograph picks an edition of the same work
+  that fits: Hardcover's own ISBN first, then print, then digital. If your existing entry is on the wrong edition, it
+  is **moved** with StoryGraph's own "switch to this edition", keeping your dates, rating and review. A preview only
+  reports it.
+- **Goodreads and Fable:** an edition that doesn't fit is skipped, and the next match is tried.
+- **Pagebound and LibraryThing** don't say which edition is which.
+
+### Checking the editions you already have
+On the **Import** tab, the **Linked editions** card checks every linked book:
+1. **Check editions** lists the books linked to the wrong language or format, and what would be done about each. It
+   only looks.
+2. **Fix them** relinks those books. On StoryGraph your entry is moved to the right edition. On Goodreads and Fable
+   the current status is sent to the new edition; the old entry stays there for you to remove.
+
 ## Fixing a book with no match
 1. Open **Books** and set the filter to **Flagged: no match**, or open the **Unmatched** list on the Import tab.
 2. Click the book, then **Find edition…** next to the service.
@@ -41,8 +64,19 @@ If you've found the book on the service's website, paste its URL (or ID) into **
 - **Skip** never syncs this book to this service. That's useful for editions you track differently there.
 - **Push to all services** (top of the book) sends the current status, progress and rating everywhere at once.
 
+## Fixing the edition in Hardcover itself
+If **Hardcover** has the wrong edition, say a translation you never read, use the **Hardcover editions** card on the
+Import tab:
+1. **Find non-English editions** lists your books whose Hardcover edition isn't in your preferred language. For each
+   one it pre-selects the most-used edition in the same format.
+2. **Apply** changes that book in your Hardcover library after you confirm. Your status, rating and dates stay, and any
+   reading session on the old edition moves with it.
+
+This is the only part of Heliograph that writes to Hardcover, and only when you press Apply. If the right book is a
+different *book* on Hardcover (for example, a single volume vs. an omnibus), change it on Hardcover itself.
+
 ## Service-specific behaviour
-- **StoryGraph** follows to the edition you already have a status on, and refuses audiobook editions.
+- **StoryGraph** follows to the edition you already have a status on, as long as it fits (see above).
 - **Progress** is mapped to the linked edition's page count. Page 100 of a 400-page Hardcover edition becomes page 125
   on a 500-page edition.
 - Audiobook-only progress (time listened) isn't synced, only pages.

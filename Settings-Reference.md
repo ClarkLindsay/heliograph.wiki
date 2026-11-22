@@ -21,6 +21,9 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 | `min_update_interval_seconds` | `60` | Minimum time between progress updates for the same book. |
 | `link_by_isbn` | `true` | Match books automatically by ISBN. |
 | `link_by_title` | `true` | Match books automatically by title and author. |
+| `preferred_language` **(0.3.0+)** | `English` | Only link editions in this language where the service says (StoryGraph, Goodreads, Fable). Blank = any. Also used by the Hardcover editions cleanup. |
+| `avoid_audiobooks` **(0.3.0+)** | `true` | For books you *read* in Hardcover, never link an audiobook edition. Books you *listened* to get audiobook editions regardless. |
+| `remove_from_services` **(0.3.0+)** | `off` | When you remove a book from your Hardcover library: `off` does nothing; `want` removes it from your services if it was on Want to Read; `all` removes it whatever its status, including ratings and reviews there. See [FAQ](FAQ#if-i-remove-a-book-from-hardcover-is-it-removed-from-my-other-services). |
 | `verbose_logging` | `false` | Log every book checked on every cycle (very chatty). |
 
 ## Hardcover (`hardcover`)

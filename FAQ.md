@@ -1,6 +1,26 @@
 ### Does Heliograph change anything on Hardcover?
-No. It only reads Hardcover, through the official API, and never writes to it. Sync is one way: Hardcover → your
-other services.
+Syncing never does. It only reads Hardcover, through the official API, and sync is one way: Hardcover → your other
+services. The one exception is the optional **Hardcover editions** cleanup on the Import tab (0.3.0+). It changes a
+book's edition in your Hardcover library, for example from a translation to the English edition, and only when you
+press **Apply** for that book. See [Linking and matching](Linking-and-Matching#fixing-the-edition-in-hardcover-itself).
+
+### If I remove a book from Hardcover, is it removed from my other services?
+Only if you turn it on (0.3.0+): **Settings → When you remove a book from Hardcover, also remove it from your services**.
+- `want` removes books that were on Want to Read. `all` removes any status, which also deletes your rating and review
+  there.
+- Removed books are spotted within about 30 minutes.
+- **Safety:**
+  - An entry is never removed if another book still in your library is linked to it. For example, swapping a single
+    volume for an omnibus that matched the same Goodreads book leaves that Goodreads book alone.
+  - If more than 5 books disappear at once, nothing is removed: a card on the Import tab asks you to confirm or dismiss.
+  - An empty library from Hardcover is never treated as "everything removed".
+- Works for StoryGraph, Goodreads, Fable and Pagebound.
+
+Changing a book's *status* in Hardcover is always synced; this setting is only about removing books.
+
+### I listened to some books. Will they be linked to print editions?
+No (0.3.0+). If your Hardcover edition is an audiobook, Heliograph prefers an audiobook edition on each service, and
+on StoryGraph it moves an existing entry onto one. Books you read in print or ebook avoid audiobook editions.
 
 ### Will it overwrite my existing history on Goodreads, StoryGraph and the rest?
 Not by default. The first run is a **baseline**: it records your library and sends nothing. After that, only changes
