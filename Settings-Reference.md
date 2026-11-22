@@ -30,7 +30,7 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 | Key | Default | What it does |
 |---|---|---|
 | `token` | *(empty)* | **Required.** API token from <https://hardcover.app/account/api>, without `Bearer `. |
-| `home_url` | *(empty)* | Where the dashboard icon links (default: the service's homepage). |
+| `home_url` | *(empty)* | **Dashboard icon link.** Blank = automatic (0.4.1+): your profile on that service, else its homepage. |
 
 ## Goodreads (`goodreads`)
 | Key | Default | What it does |
@@ -67,7 +67,10 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 | `read_collection_id` | `0` | Collection for Read books: `0` = "Your library", `5` = "Read but unowned". |
 | `user_agent` | *(empty)* | Override the User-Agent (can help with Cloudflare checks). |
 
-Every service section also has `home_url`, the link used by its dashboard icon.
+Every service section also has `home_url`, the **Dashboard icon link**. From 0.4.1, leaving it blank makes it
+automatic: Heliograph looks up your own profile page from the session it already has, about once a week and right
+after **Test**, and shows it in the box marked *automatic*. Saving the box unchanged keeps it automatic; typing your
+own link overrides it. Your custom icons in `icons/` are not affected.
 
 ## Web UI (`web`)
 | Key | Default | What it does |
