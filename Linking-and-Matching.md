@@ -4,17 +4,33 @@ the match once, remembers the link, and uses it from then on.
 ## How automatic matching works
 1. **ISBN first.** If the Hardcover edition has an ISBN, Heliograph looks it up on the service. Pagebound has no ISBN
    lookup, so it goes straight to step 2.
-2. **Then title and author.** It searches the service and scores each result with the same similarity rules ShelfSync
-   uses:
-   - the **title** must be very close, ignoring case, punctuation and a leading "The", "A" or "An";
-   - the **author** must agree. **(0.2.0+)** A service that lists only the main author of a co-written book still
-     matches;
-   - **(0.2.0+)** if Hardcover's title has a subtitle the service leaves off, such as
-     *"The Hobbit, or There and Back Again"* vs *"The Hobbit"*, it still matches, but only when the author agrees too;
-   - a bare title never matches one volume of a series: *"Vampire"* won't match *"Vampire: … Vol. 1"*;
-   - with no author on either side, the title has to be a near-exact match.
-3. **No confident match? It leaves the book alone.** Heliograph doesn't guess, because a wrong link would push your
-   status to someone else's book. The book is flagged **⚑ no match**, and matching is retried every 6 hours.
+2. **Then title and author, with smart matching (0.6.0+).** It searches the service and checks each result. This runs
+   entirely on your server: no AI service, no download, nothing is sent anywhere.
+   - **Titles are compared after tidying them up:** case, punctuation and a leading "The", "A" or "An" are ignored;
+     series tags such as *(Mistborn, #2)*, edition notes such as *(2-in-1 Omnibus)* and *"A Novel"* are dropped;
+     *Vol.*, *Volume*, *Book*, *Part* and *#* mean the same thing, and *Volume II* is volume 2.
+   - **Never the same book:** a different volume number (*Vol. 2* vs *Vol. 20*); a box set, omnibus, "complete
+     series", study guide, summary or dramatised adaptation when you have the book itself; a different author.
+   - **The author must agree.** A service that lists only the main author of a co-written book still matches.
+   - **Subtitles:** if Hardcover's title has a subtitle the service leaves off (*"The Hobbit, or There and Back
+     Again"* vs *"The Hobbit"*), it matches. If the *service* adds one (*"Green"* vs *"Green: The Beginning and the
+     End"*), it links on its own only when the ISBN or page count agrees, because *"Way of Kings: Prime"* is not
+     *"The Way of Kings"*. Otherwise it's suggested.
+   - With no author on either side, the title has to be a near-exact match.
+   - **A second search:** when the first finds nothing usable, it tries the main title with the author's surname,
+     then the title alone (one extra search on Goodreads, to keep its WAF calm).
+3. **No confident match? It leaves the book alone, and suggests.** Heliograph doesn't guess, because a wrong link
+   would push your status to someone else's book. The book is flagged **⚑ no match** and matching is retried every 6
+   hours. The best near miss is saved as a **suggestion**, with how sure it is and why, for example *"Suggested: Black:
+   The Birth of Evil · 66% sure: same title apart from a subtitle; same author"*. One click on **Use this** (on the
+   book, or **Use suggestion** in the Import tab's *Not matched* list) links it.
+
+### It learns from you
+**Find edition…** shows the matcher's verdict under every result: *Match*, *Possible match* or *Not this book* (and
+why). When you pick an edition there, a small model (a dozen weights, such as how much a matching page count or the
+service's own ranking should count) is nudged towards your choice. It's stored for your account only and kept close
+to the defaults, so a few odd picks can't break it, and a pick the rules forbid (a box set for a single book) teaches
+it nothing. **Settings → Smart matching** shows how many picks it has learned from and has **Reset what it learned**.
 
 ## The right edition: language and format (0.3.0+)
 StoryGraph, Goodreads and Fable say which language and format each edition is, and Heliograph uses that:
@@ -57,7 +73,7 @@ If you've found the book on the service's website, paste its URL (or ID) into **
 | StoryGraph | `https://app.thestorygraph.com/books/<uuid>` |
 | Pagebound | `https://pagebound.co/books/<uuid>`. **(0.2.0+)** Heliograph looks up the internal ID for you; on 0.1.0, paste the `<number>:<uuid>` the picker shows |
 | LibraryThing | `https://www.librarything.com/work/12345` or just `12345` |
-| Fable | Use the search; Fable book links can't be pasted |
+| Fable | **(0.6.0+)** `https://fable.co/book/<title>-<isbn>` (the ISBN is looked up) or the book's id |
 
 ## Other options per book
 - **Unlink** forgets the link. The next sync matches the book again.
