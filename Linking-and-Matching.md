@@ -79,4 +79,5 @@ different *book* on Hardcover (for example, a single volume vs. an omnibus), cha
 - **StoryGraph** follows to the edition you already have a status on, as long as it fits (see above).
 - **Progress** is mapped to the linked edition's page count. Page 100 of a 400-page Hardcover edition becomes page 125
   on a 500-page edition.
-- Audiobook-only progress (time listened) isn't synced, only pages.
+- **Audiobooks** (0.4.2+): when Hardcover has your progress as time listened, it is sent as a percentage of the
+  audiobook's length, whatever the progress mode. It uses the percent step size.

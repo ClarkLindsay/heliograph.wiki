@@ -15,7 +15,7 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 | `sync_want_to_read` | `true` | Send Want to Read books. |
 | `sync_paused_dnf` | `false` | Send Paused and Did Not Finish (only to services that support them). |
 | `sync_ratings` | `true` | Send your rating when a book is marked Read, and when it changes later. |
-| `progress_mode` | `pages` | Send progress as `pages` (mapped to the linked edition's page count) or `percent`. |
+| `progress_mode` | `pages` | Send progress as `pages` (mapped to the linked edition's page count) or `percent`. Audiobooks tracked by time listened are always sent as `percent` (0.4.2+). |
 | `progress_step_pages` | `1` | In pages mode, only send progress after moving at least this many pages. |
 | `progress_step_percent` | `1` | In percent mode, only send progress after moving at least this many percent. |
 | `min_update_interval_seconds` | `60` | Minimum time between progress updates for the same book. |

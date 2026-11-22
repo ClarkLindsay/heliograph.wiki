@@ -20,7 +20,8 @@ These are session tokens, not your password. When StoryGraph signs you out (you'
 
 ## Editions
 - If you already have a status on an edition of the book, Heliograph follows to **that** edition.
-- Audiobook editions are refused, because page progress doesn't make sense for them.
+- Audiobook editions are linked only for books that are audiobooks in Hardcover (0.3.0+). Their progress is sent as a
+  percentage (0.4.2+).
 
 ## Linking by hand
 Paste the book's URL (`https://app.thestorygraph.com/books/<uuid>`) into **Find edition…**.
