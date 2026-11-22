@@ -1,0 +1,99 @@
+Every setting can be changed on the web UI's **Settings** page. You can also set any of them in `docker-compose.yml` as
+an environment variable named **`HELIOGRAPH__<section>__<key>`**. A value set that way:
+- wins over the Settings page, which shows it as locked;
+- is never written back to `config.json`;
+- can be read from a file instead: add `_FILE` to the name, e.g. `HELIOGRAPH__fable__password_FILE: /run/secrets/fable_password`;
+- can be an encrypted `enc:v1:...` token (see [Security](Security)).
+
+Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
+
+## Sync behaviour (`common`)
+| Key | Default | What it does |
+|---|---|---|
+| `poll_interval_minutes` | `5` | How often Hardcover is checked for changes (minimum 1). |
+| `initial_sync` | `baseline` | First run for a newly enabled service: `baseline` records and sends nothing, `import_all` sends everything. See [Your first sync](First-Sync). |
+| `sync_want_to_read` | `true` | Send Want to Read books. |
+| `sync_paused_dnf` | `false` | Send Paused and Did Not Finish (only to services that support them). |
+| `sync_ratings` | `true` | Send your rating when a book is marked Read, and when it changes later. |
+| `progress_mode` | `pages` | Send progress as `pages` (mapped to the linked edition's page count) or `percent`. |
+| `progress_step_pages` | `1` | In pages mode, only send progress after moving at least this many pages. |
+| `progress_step_percent` | `1` | In percent mode, only send progress after moving at least this many percent. |
+| `min_update_interval_seconds` | `60` | Minimum time between progress updates for the same book. |
+| `link_by_isbn` | `true` | Match books automatically by ISBN. |
+| `link_by_title` | `true` | Match books automatically by title and author. |
+| `verbose_logging` | `false` | Log every book checked on every cycle (very chatty). |
+
+## Hardcover (`hardcover`)
+| Key | Default | What it does |
+|---|---|---|
+| `token` | *(empty)* | **Required.** API token from <https://hardcover.app/account/api>, without `Bearer `. |
+| `home_url` | *(empty)* | Where the dashboard icon links (default: the service's homepage). |
+
+## Goodreads (`goodreads`)
+| Key | Default | What it does |
+|---|---|---|
+| `enabled` | `false` | Sync to Goodreads. |
+| `cookie_refresh_url` | *(empty)* | Base URL of the [cookie refresher](Goodreads#option-1-the-cookie-refresher-recommended), e.g. `http://host.docker.internal:5080`. |
+| `cookie_refresh_token` | *(empty)* | The refresher's `REFRESHER_AUTH_TOKEN`, if set. |
+| `cookie` | *(empty)* | Your browser's full Cookie header (fallback when no refresher is used). |
+| `user_agent` | *(empty)* | Override the browser User-Agent sent to Goodreads. |
+| `request_delay_seconds` **(0.2.0+)** | `3` | Minimum gap between Goodreads requests. Raise it to reduce WAF challenges. |
+| `waf_cooldown_minutes` **(0.2.0+)** | `15` | After a challenge the refresher can't clear, leave Goodreads alone this long. `0` turns it off. |
+
+## StoryGraph (`storygraph`)
+| Key | Default | What it does |
+|---|---|---|
+| `enabled` | `false` | Sync to StoryGraph. |
+| `session_cookie` | *(empty)* | The `_storygraph_session` cookie. |
+| `remember_user_token` | *(empty)* | The `remember_user_token` cookie. |
+
+## Fable (`fable`) and Pagebound (`pagebound`)
+| Key | Default | What it does |
+|---|---|---|
+| `enabled` | `false` | Sync to that service. |
+| `email` | *(empty)* | Account email. |
+| `password` | *(empty)* | Account password (kept so Heliograph can sign in again). |
+
+## LibraryThing (`librarything`)
+| Key | Default | What it does |
+|---|---|---|
+| `enabled` | `false` | Sync to LibraryThing. |
+| `username`, `password` | *(empty)* | Sign-in details. |
+| `session_cookie` | *(empty)* | Alternative to a password: the three session cookies. |
+| `read_collection_id` | `0` | Collection for Read books: `0` = "Your library", `5` = "Read but unowned". |
+| `user_agent` | *(empty)* | Override the User-Agent (can help with Cloudflare checks). |
+
+Every service section also has `home_url`, the link used by its dashboard icon.
+
+## Web UI (`web`)
+| Key | Default | What it does |
+|---|---|---|
+| `enabled` | `true` | Run the web UI. |
+| `port` | `8080` | Port **inside** the container. To change the port on your computer, use `HELIOGRAPH_PORT` in `.env` instead. |
+| `password` | *(empty)* | A `pbkdf2:...` hash from `--hash-password`. Turns on Basic auth; any username works. |
+| `allowed_hosts` | *(empty)* | Extra host names accepted when no password is set (comma separated). |
+
+## Compose-level variables (in `.env`)
+| Variable | Default | What it does |
+|---|---|---|
+| `HELIOGRAPH_PORT` | `8080` | Port on your computer for the web UI. |
+| `HELIOGRAPH_VERSION` | `latest` | Image tag to run: `latest`, a version such as `0.1.0`, or `edge` (newest `main` build). |
+| `TZ` (in compose) | `Etc/UTC` | Time zone used for finish dates. |
+
+## Command line
+Run with `docker compose run --rm heliograph python -m heliograph <flag>`:
+
+| Flag | What it does |
+|---|---|
+| `--check` | Test the Hardcover token and every enabled service, then exit. |
+| `--once` | Run one sync cycle and exit. Add `--dry-run` to log what would be sent without changing anything. |
+| `--inspect` | Show raw Hardcover progress data for your Currently Reading books. |
+| `--init` | Write a default `config.json` and exit. |
+| `--gen-key` | Print a new encryption key. |
+| `--encrypt` | Prompt for a value (hidden) and print an `enc:v1:...` token. |
+| `--hash-password` | Prompt for a web UI password (hidden) and print its hash. |
+| `--healthcheck` | Exit 0 if a sync cycle completed recently (used by Docker's health check). |
+
+## Where things are stored
+Everything is in the `/data` volume: `config.json`, `state.db` (SQLite), `heliograph.log` (rotated) and `imports/`.
+Cookies and tokens that services refresh are written back to `config.json`.

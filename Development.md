@@ -1,0 +1,68 @@
+## Stack
+- Python 3.12, using the standard-library HTTP server with a JSON API, and a single-file HTML/JS UI
+  (`heliograph/web_index.html`).
+- SQLite for state.
+- Dependencies: `requests`, `beautifulsoup4` and `cryptography`.
+
+| Path | What's in it |
+|---|---|
+| `heliograph/engine.py` | Poll cycle, per-service locking, imports, retries |
+| `heliograph/hardcover.py` | Hardcover GraphQL client (read only) |
+| `heliograph/matching.py` | Title/author similarity scoring (ported from ShelfSync, extended) |
+| `heliograph/providers/` | One module per service, all subclasses of `Provider` in `base.py` |
+| `heliograph/web.py` | JSON API, settings form spec (`SPEC`), static UI |
+| `heliograph/config.py` | Defaults, env overrides, encrypted secrets |
+| `tests/` | Mocked-HTTP tests; no accounts needed |
+
+## Running the tests
+The easiest way is in the same image the app uses:
+```sh
+docker run --rm -v "$PWD:/src:ro" python:3.12-slim sh -c \
+  'cp -r /src /w && cd /w && pip install -q -r requirements.txt && for t in tests/test_*.py; do python "$t" || exit 1; done && echo ALL OK'
+```
+Or locally with Python 3.12:
+```sh
+pip install -r requirements.txt
+for t in tests/test_*.py; do python "$t" || break; done
+```
+The GitHub Action runs the same tests on every push and pull request.
+
+## Adding a service
+1. Copy the closest existing provider (`providers/librarything.py` is a small one) and subclass `Provider`.
+   - Implement `check_auth`, `search` and/or `lookup_isbn`, `set_status`, `set_progress` and `set_rating`.
+     Set `tracks_progress = False` to skip progress.
+   - List the statuses you accept in `SUPPORTED`.
+   - Optional: `read_state` (lets imports skip books that are already up to date), `parse_ref` and `book_url` (pasting
+     links), and `search_book` if the service's search does badly with "title author" queries.
+   - `find()` already tries ISBN first, then scored title matching.
+2. Add its defaults (with `enabled: False`) to `config.DEFAULTS`, the class to `providers/__init__.py` (`ALL`), and its
+   settings form to `SPEC` in `web.py`. Add any secret fields to `SECRET_FIELDS`.
+3. Providers get:
+   - `self.cfg`, their config section, saved with `self.config.save()`;
+   - `self.log`;
+   - `self.state`, a small key-value store (`.get(key)` / `.set(key, value)`).
+
+   `HELIOGRAPH__<section>__<key>` environment variables work for the new section automatically.
+4. Each service has its own lock, so your provider never runs on two threads at once. It doesn't need its own locking.
+5. Add a mocked-HTTP test like `tests/test_librarything.py`.
+
+Pull requests are welcome.
+
+## Releasing
+Images are built by GitHub Actions ([`.github/workflows/docker.yml`](https://github.com/ClarkLindsay/heliograph/blob/main/.github/workflows/docker.yml))
+and published to `ghcr.io/clarklindsay/heliograph`.
+
+| Event | What's published |
+|---|---|
+| Push to `main` | `edge`, `sha-<commit>` |
+| Push a tag `vX.Y.Z` | `X.Y.Z`, `X.Y`, `X` (from 1.0), `latest`, plus a GitHub Release with `docker-compose.yml` and `env.example` attached |
+| Pull request | Tests and a test build only |
+
+To cut a release:
+1. Set `__version__` in `heliograph/__init__.py`. The workflow fails if it doesn't match the tag.
+2. Commit and push.
+3. Tag and push the tag:
+   ```sh
+   git tag v0.2.0
+   git push origin v0.2.0
+   ```

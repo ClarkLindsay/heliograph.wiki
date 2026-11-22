@@ -1,0 +1,25 @@
+**[Home](Home)**
+
+**Getting started**
+- [Installation](Installation)
+- [Your first sync](First-Sync)
+- [Updating](Updating)
+
+**Services**
+- [Goodreads](Goodreads)
+- [StoryGraph](StoryGraph)
+- [Fable](Fable)
+- [Pagebound](Pagebound)
+- [LibraryThing](LibraryThing)
+
+**Guides**
+- [Linking and matching](Linking-and-Matching)
+- [Settings reference](Settings-Reference)
+- [Security and secrets](Security)
+
+**Help**
+- [Troubleshooting](Troubleshooting)
+- [FAQ](FAQ)
+
+**Contributing**
+- [Development](Development)

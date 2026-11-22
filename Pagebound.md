@@ -1,0 +1,32 @@
+Pagebound is synced through **the same API its own website uses**, signed in with your email and password.
+
+## What syncs
+| Hardcover | Pagebound |
+|---|---|
+| Want to Read / Currently Reading / Read | Interested / Current / Finished |
+| Paused / DNF (off by default) | Paused / DNF |
+| Progress | pages or % |
+| Rating | half stars (rounded down) |
+| Finish date | Hardcover's finish date |
+
+## Credentials
+Enter your Pagebound **email** and **password** in Settings.
+
+**Signed up with Google or Apple?** Set a password on your Pagebound account first. Heliograph can only sign in with
+an email and password.
+
+## Matching
+Pagebound has **no ISBN lookup**, so every book is matched by title and author. **(0.2.0+)** Heliograph searches the
+title on its own, limited to the book's authors, then the title alone in case Pagebound spells the author differently.
+Putting the author's name in the search text, as older versions did, made Pagebound rank comics, box sets and
+biographies with that name in their *title* above the book itself. See [Linking and matching](Linking-and-Matching).
+
+If a book still isn't found automatically, open **Find edition…** and search. Removing the subtitle often helps.
+
+## Linking by hand
+Paste the book's page link, e.g. `https://pagebound.co/books/8804d280-1d5a-4f53-8f31-d46b4d4d81b2`, into
+**Find edition…**. **(0.2.0+)** Heliograph looks up Pagebound's internal ID for you. On 0.1.0, paste it in the
+`<number>:<uuid>` form the edition picker shows instead.
+
+## Environment variables
+`HELIOGRAPH__pagebound__enabled`, `__email`, `__password` (or `__password_FILE`), `__home_url`.

@@ -1,0 +1,48 @@
+Start with the log. It usually says what's wrong:
+```sh
+docker compose logs -f heliograph
+```
+Turn on **Verbose logging** in Settings to see every book checked on every cycle. To test all your logins at once:
+```sh
+docker compose run --rm heliograph python -m heliograph --check
+```
+
+## Starting up
+| Symptom | Fix |
+|---|---|
+| `port is already allocated` / `Only one usage of each socket address` | Another program uses port 8080. Set `HELIOGRAPH_PORT=8090` (or another free port) in `.env` and run `docker compose up -d`. |
+| `Is a directory: '/run/secrets/heliograph_key'` | Docker made a **folder** because the key file didn't exist. Delete the `secrets/heliograph.key` folder, [create the key file](Security#encrypting-stored-credentials), then run `docker compose up -d`. |
+| *"Can't decrypt"* / *"no key is available"* | The key is missing or different from the one used to encrypt. Restore `secrets/heliograph.key`, or enter the secrets again. If you just moved or renamed the folder, run `docker compose up -d` from the new folder. |
+| Container shows **unhealthy** | The health check passes only when a sync cycle completed recently. Check the log for the reason, often the Hardcover token or the key above. |
+| Service icons disappeared after moving the folder | The container still points at the old folder. Run `docker compose up -d` from the new one. |
+
+## Web UI
+| Symptom | Fix |
+|---|---|
+| *Forbidden* / host refused | Open it at `localhost`, add your host name to `HELIOGRAPH__web__allowed_hosts`, or set a web password. |
+| Can't reach it from another device | It only listens on `127.0.0.1` by default. See [Using the web UI from other devices](Security#using-the-web-ui-from-other-devices). |
+| *"<Service> is busy with …"* **(0.2.0+)** | That service is in use by an import or a sync, or waiting on the Goodreads cookie refresher. Wait a moment. Other services aren't affected. |
+| Old favicon still showing | Browsers cache favicons. Hard-refresh with Ctrl+F5. |
+
+## Services
+| Symptom | Fix |
+|---|---|
+| Goodreads: *WAF challenge* / *signed out* | Refresh the cookie, or set up the [cookie refresher](Goodreads#option-1-the-cookie-refresher-recommended). |
+| Goodreads: frequent WAF challenges | Raise **Seconds between Goodreads requests** and import Goodreads on its own. See [Avoiding WAF challenges](Goodreads#avoiding-waf-challenges). |
+| Goodreads: *pausing after a WAF challenge* **(0.2.0+)** | Expected. Heliograph backs off for the cool-down period instead of retrying into the challenge, then carries on. |
+| Goodreads refresher: HTTP 401 / 404 / 503 | 401: the token doesn't match `REFRESHER_AUTH_TOKEN`. 404: check the URL. 503: the refresher's browser isn't logged in (log in through its noVNC page). |
+| StoryGraph: auth errors | Copy fresh `_storygraph_session` and `remember_user_token` cookies. |
+| Fable / Pagebound: can't log in | Accounts made with Google or Apple sign-in need a password set on that service first. |
+| LibraryThing: Cloudflare errors | Wait and retry, or set **User-Agent override**. |
+
+## Books
+| Symptom | Fix |
+|---|---|
+| A book shows ⚑ **no match** | Open it in Books, then **Find edition…** and **Use this**, then **Push current status now**. See [Linking and matching](Linking-and-Matching). |
+| Search finds nothing, but works without the author | Fixed in **0.2.0** for Pagebound. On older versions, remove the author from the search box. |
+| A change didn't reach a service | Look at the book's chip for that service. An error is shown there. Failed pushes are retried every cycle for up to 7 days. |
+| Linked the wrong edition | Open the book, **Unlink**, then link the right one. |
+| Nothing is sent after setup | The first run is a **baseline** by default: it records your library and only sends *later* changes. See [Your first sync](First-Sync). |
+
+Still stuck? [Open an issue](https://github.com/ClarkLindsay/heliograph/issues) with the relevant log lines. **Remove
+any cookies, tokens or passwords first.**

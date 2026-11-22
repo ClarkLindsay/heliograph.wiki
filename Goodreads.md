@@ -1,0 +1,65 @@
+Goodreads has no public API. Heliograph replays your logged-in **browser session cookie** and uses the same website
+pages you would, so this integration is the most fragile one. It can break whenever Goodreads changes its site.
+
+## What syncs
+| Hardcover | Goodreads |
+|---|---|
+| Want to Read / Currently Reading / Read | to-read / currently-reading / read shelves |
+| Paused / DNF (off by default) | paused / did-not-finish shelves (written, not reliably read back) |
+| Progress | page or % status update (always pushed forward; Goodreads' current page can't be read back) |
+| Rating | quarter stars |
+| Finish date | the "date read" in the review editor |
+
+## Credentials: two options
+### Option 1: the cookie refresher (recommended)
+Goodreads cookies expire and get hit by AWS WAF challenges. The companion project
+[goodreads-cookie-refresher](https://github.com/Lyfts/goodreads-cookie-refresher) keeps a logged-in browser session
+alive in its own container and hands out fresh cookies on request.
+
+1. Set up the refresher by following its README. It publishes `REFRESHER_PORT` (default **5080**) on the host.
+2. In Heliograph's Settings, under Goodreads:
+   - **Cookie Auto-Refresh URL**: `http://host.docker.internal:5080` (base URL only)
+   - **Cookie Auto-Refresh Token**: the refresher's `REFRESHER_AUTH_TOKEN`, if you set one
+
+Heliograph calls `GET /cookie` when it has no cookie. When it hits a WAF page or a signed-out page, it calls
+`POST /refresh` (up to 3 tries, 10 s apart, 75 s timeout each), saves the new cookie and retries the request.
+
+### Option 2: paste your cookie
+1. Log in at goodreads.com in your browser.
+2. Open Developer Tools → **Network**, reload the page, and click a `www.goodreads.com` request.
+3. Under *Request Headers*, copy the whole **Cookie** value into **Goodreads cookie (fallback)**.
+
+You'll have to do this again whenever the cookie expires.
+
+## Avoiding WAF challenges
+A WAF challenge is Goodreads (Amazon) asking "are you a bot?". Bursts of requests are what usually set it off, and
+imports produce the most. **(0.2.0+)** Heliograph does three things to keep this down:
+
+- **Steady pacing.** It waits at least **Seconds between Goodreads requests** (default **3**) between requests. For a
+  big import, 5–10 is gentler.
+- **Fewer requests per book.** The CSRF token is reused for 15 minutes instead of being fetched before every write,
+  and the book page is fetched once rather than twice.
+- **Backing off.** If the refresher can't clear a challenge, Heliograph leaves Goodreads alone for
+  **Pause after a WAF challenge** minutes (default **15**) instead of retrying straight into it. Other services keep
+  syncing in the meantime.
+
+Habits that help too:
+- Import Goodreads **on its own**, and only when you need to.
+- Normal syncing is light: only books that changed are touched, every few minutes.
+- Leave **User-Agent override** blank unless you know you need it.
+
+> Automated access may go against Goodreads' terms of use, and there is always some risk to the account. You're
+> responsible for how you use it.
+
+## While Goodreads is busy
+**(0.2.0+)** Each service has its own lock, so a Goodreads challenge (which can take minutes while the refresher works)
+doesn't freeze the rest of the app. A Goodreads action you start meanwhile says that Goodreads is busy and why. Edition
+searches, links and pushes on the other services work normally.
+
+## Linking by hand
+Paste `https://www.goodreads.com/book/show/12345-title`, or just `12345`, into **Find edition…**. See
+[Linking and matching](Linking-and-Matching).
+
+## Environment variables
+`HELIOGRAPH__goodreads__enabled`, `__cookie`, `__cookie_refresh_url`, `__cookie_refresh_token`, `__user_agent`,
+`__request_delay_seconds`, `__waf_cooldown_minutes`, `__home_url`. See the [Settings reference](Settings-Reference).

@@ -1,0 +1,49 @@
+The first time a service is turned on, Heliograph has to decide what to do with the books already in your Hardcover
+library. There are two choices.
+
+| Mode | What happens | Choose it when |
+|---|---|---|
+| **baseline** (default) | Records your library as it is now and **pushes nothing**. Only *later* changes are sent. | You've already imported your history into that service, or you only care about books from now on. |
+| **import_all** | Pushes your whole library to the service. | The service is new or empty, and you want everything copied over. |
+
+The setting is **First run for a newly enabled service** in Settings (`HELIOGRAPH__common__initial_sync`). Each service
+gets its own first run, so a service you turn on later doesn't resend anything to the others.
+
+## The safer way: baseline, then the Import tab
+Keeping **baseline** and running an import by hand from the **Import** tab gives you more control:
+
+1. Open **Import** and choose the services and the statuses to send: Want to Read, Reading, Read, Paused, DNF.
+2. Leave **Skip books that are already up to date** ticked. Heliograph reads what each service already has and writes
+   only what differs:
+   - a book already on the right shelf, with the same rating and finish date, is skipped;
+   - a missing book is written;
+   - a wrong rating gets only the rating fixed.
+3. Tick **Preview only** for the first run. Heliograph does all the searching and matching, then reports what *would*
+   be sent and which books have no match, without changing anything.
+4. Check the results, [link any unmatched books](Linking-and-Matching), then run it again without **Preview only**.
+
+You can download a full log (`.txt`) or a results table (`.csv`) from the Import tab. Logs are also saved in the data
+volume under `imports/`.
+
+### What can be compared before writing
+| | Goodreads | StoryGraph | Fable | Pagebound | LibraryThing |
+|---|---|---|---|---|---|
+| Shelf / status | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Rating | ✓ (when shown on the page) | ✓ | ✓ | | |
+| Finish date | ✓ | | | ✓ | ✓ |
+
+Anything a service can't read back is assumed correct when the book is already on the right shelf.
+
+## Big imports and Goodreads
+An import sends many requests to Goodreads in a row, and that can trigger its WAF bot check. To keep it gentle:
+- import Goodreads **on its own**, rather than together with the other services;
+- raise **Seconds between Goodreads requests** to 5–10 for the import;
+- don't repeat full imports more than you need to.
+
+See [Goodreads → Avoiding WAF challenges](Goodreads#avoiding-waf-challenges).
+
+## If an import has failures
+- A failed book is retried twice, after a pause. The pause is longer for login problems.
+- Five login failures in a row pause that service.
+- At the end, failed items get up to two more rounds, each only after the service passes a login check.
+- Anything still failing is listed with its error, and **Retry failed** re-runs just those books.
