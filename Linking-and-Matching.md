@@ -66,7 +66,7 @@ If you've found the book on the service's website, paste its URL (or ID) into **
 
 ## Fixing the edition in Hardcover itself
 If **Hardcover** has the wrong edition, say a translation you never read, use the **Hardcover editions** card on the
-Import tab:
+**Hardcover** tab (on the Import tab before 0.5.0):
 1. **Find non-English editions** lists your books whose Hardcover edition isn't in your preferred language. For each
    one it pre-selects the most-used edition in the same format.
 2. **Apply** changes that book in your Hardcover library after you confirm. Your status, rating and dates stay, and any

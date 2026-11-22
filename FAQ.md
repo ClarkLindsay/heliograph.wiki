@@ -1,8 +1,22 @@
 ### Does Heliograph change anything on Hardcover?
 Syncing never does. It only reads Hardcover, through the official API, and sync is one way: Hardcover → your other
-services. The one exception is the optional **Hardcover editions** cleanup on the Import tab (0.3.0+). It changes a
-book's edition in your Hardcover library, for example from a translation to the English edition, and only when you
-press **Apply** for that book. See [Linking and matching](Linking-and-Matching#fixing-the-edition-in-hardcover-itself).
+services. The exceptions are the optional corrections on the **Hardcover** tab, and they only write when you press
+**Apply**:
+- **Reading dates from Goodreads** (0.5.0+) fills in missing start dates. See
+  [the question below](#hardcover-has-my-finish-dates-but-not-my-start-dates).
+- **Hardcover editions** (0.3.0+; on the Import tab before 0.5.0) changes a book's edition, for example from a
+  translation to the English edition. See
+  [Linking and matching](Linking-and-Matching#fixing-the-edition-in-hardcover-itself).
+
+### Hardcover has my finish dates but not my start dates
+That's how a Goodreads import into Hardcover works: it brings the date you finished each book but not when you started.
+From 0.5.0, open the **Hardcover** tab and press **Scan Goodreads** under **Reading dates from Goodreads**. You need a
+working Goodreads login in Settings, but Goodreads syncing doesn't have to be on.
+
+The scan reads your Goodreads *My Books* list and your Hardcover reads, and pairs each Goodreads reading session with
+the Hardcover read that has the same finish date. Missing start dates are pre-selected. Anything that would replace a
+date Hardcover already has, or add a read, is listed for you to tick if you want it. Nothing changes until you press
+**Apply**.
 
 ### If I remove a book from Hardcover, is it removed from my other services?
 Only if you turn it on (0.3.0+): **Settings → When you remove a book from Hardcover, also remove it from your services**.
