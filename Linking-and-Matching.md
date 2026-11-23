@@ -49,7 +49,7 @@ StoryGraph, Goodreads and Fable say which language and format each edition is, a
 - **Pagebound and LibraryThing** don't say which edition is which.
 
 ### Checking the editions you already have
-On the **Import** tab, the **Linked editions** card checks every linked book:
+**Tools → Linked editions** (on the Import tab before 0.6.1) checks every linked book:
 1. **Check editions** lists the books linked to the wrong language or format, and what would be done about each. It
    only looks.
 2. **Fix them** relinks those books. On StoryGraph your entry is moved to the right edition. On Goodreads and Fable
@@ -82,8 +82,8 @@ If you've found the book on the service's website, paste its URL (or ID) into **
 - **Hardcover ↗** (top of the book, 0.6.0+) opens the book on Hardcover at the edition your library uses.
 
 ## Fixing the edition in Hardcover itself
-If **Hardcover** has the wrong edition, say a translation you never read, use the **Hardcover editions** card on the
-**Hardcover** tab (on the Import tab before 0.5.0):
+If **Hardcover** has the wrong edition, say a translation you never read, use the **Hardcover editions** card under
+**Tools → Hardcover cleanup** (the Hardcover tab in 0.5.0–0.6.0, the Import tab before that):
 1. **Find non-English editions** lists your books whose Hardcover edition isn't in your preferred language. For each
    one it pre-selects the most-used edition in the same format.
 2. **Apply** changes that book in your Hardcover library after you confirm. Your status, rating and dates stay, and any

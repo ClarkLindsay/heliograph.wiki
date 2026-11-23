@@ -14,7 +14,8 @@ BookOrbit library's Hardcover links right and copies your ratings and reviews in
 
 ## Guides
 - **[Linking and matching](Linking-and-Matching)**: how books are matched, and how to fix the ones that aren't.
-- **[BookOrbit](BookOrbit)**: the right Hardcover book and edition for every BookOrbit book, plus ratings and reviews.
+- **Optional tools** (the **Tools** tab): [Hardcover cleanup and linked editions](First-Sync#tidying-up-afterwards-optional),
+  and **[BookOrbit](BookOrbit)** if you use it.
 - **[Settings reference](Settings-Reference)**: every setting, its default and its environment variable.
 - **[Security and accounts](Security)**: accounts and sign-in, inviting others, and encrypting stored credentials.
 - **[Updating](Updating)**: get new versions, pin a version, or build from source.

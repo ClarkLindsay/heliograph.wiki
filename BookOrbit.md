@@ -3,21 +3,23 @@ Hardcover sync. When you read a book in BookOrbit, it sends your status, progres
 Heliograph sends them on to Goodreads, StoryGraph and the rest.
 
 For that to land on the right book, each BookOrbit book needs the right **Hardcover book** and **edition**. From
-0.6.0, Heliograph's **BookOrbit** tab sorts that out for your whole library. It can also copy your Hardcover star
+0.6.0, Heliograph sorts that out for your whole library under **Tools → BookOrbit** (its own tab in 0.6.0). It can also copy your Hardcover star
 ratings and reviews into BookOrbit.
 
 ## Setting it up
-In **Settings → BookOrbit**:
+In **Settings → BookOrbit** (from 0.6.1 it's the last section, folded away until you open it):
 
 | Setting | What to enter |
 |---|---|
 | **BookOrbit URL** | How Heliograph reaches BookOrbit. From Docker that's usually `http://host.docker.internal:3000`. |
 | **API key** | Create one in BookOrbit under **Settings → API keys**. It's stored encrypted, like every other secret. |
-| **BookOrbit address in your browser** | Where *you* open BookOrbit, for example `https://bookorbit.example.com`. The tab's **BookOrbit ↗** links use it. Leave it blank if you open both apps as `localhost`. |
+| **BookOrbit address in your browser** | Where *you* open BookOrbit, for example `https://bookorbit.example.com`. The **BookOrbit ↗** links use it. Leave it blank if you open both apps as `localhost`. |
 
 Press **Test** to check the key.
 
-## The BookOrbit tab
+## Tools → BookOrbit
+Until BookOrbit is set up, this only shows a short note pointing you to Settings.
+
 **Scan BookOrbit** checks every book and lists what it would change. **Nothing is written until you press Apply.**
 
 ### What it checks
