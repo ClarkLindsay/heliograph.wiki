@@ -30,6 +30,6 @@ Syncing never writes to Hardcover.
 Everything is stored in one Docker volume, and a small web UI shows what's linked, what isn't and what failed.
 
 ## Links
-- [README](https://github.com/ClarkLindsay/heliograph#readme) · [Releases](https://github.com/ClarkLindsay/heliograph/releases) ·
+- [README](https://github.com/ClarkLindsay/heliograph#readme) · [Releases](https://github.com/ClarkLindsay/heliograph/releases) · [Changelog](https://github.com/ClarkLindsay/heliograph/blob/main/CHANGELOG.md) ·
   [Issues](https://github.com/ClarkLindsay/heliograph/issues)
 - Based on the request logic of [ShelfSync](https://github.com/Lyfts/ShelfSync) (MIT), a KOReader plugin.
