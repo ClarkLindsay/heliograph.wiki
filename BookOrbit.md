@@ -1,0 +1,95 @@
+[BookOrbit](https://github.com/bookorbit/bookorbit) is a self-hosted ebook and audiobook library with its own
+Hardcover sync. When you read a book in BookOrbit, it sends your status, progress and dates to Hardcover. From there,
+Heliograph sends them on to Goodreads, StoryGraph and the rest.
+
+For that to land on the right book, each BookOrbit book needs the right **Hardcover book** and **edition**. From
+0.6.0, Heliograph's **BookOrbit** tab sorts that out for your whole library. It can also copy your Hardcover star
+ratings and reviews into BookOrbit.
+
+## Setting it up
+In **Settings → BookOrbit**:
+
+| Setting | What to enter |
+|---|---|
+| **BookOrbit URL** | How Heliograph reaches BookOrbit. From Docker that's usually `http://host.docker.internal:3000`. |
+| **API key** | Create one in BookOrbit under **Settings → API keys**. It's stored encrypted, like every other secret. |
+| **BookOrbit address in your browser** | Where *you* open BookOrbit, for example `https://bookorbit.example.com`. The tab's **BookOrbit ↗** links use it. Leave it blank if you open both apps as `localhost`. |
+
+Press **Test** to check the key.
+
+## The BookOrbit tab
+**Scan BookOrbit** checks every book and lists what it would change. **Nothing is written until you press Apply.**
+
+### What it checks
+- **The Hardcover book**
+  - A wrong link (another title, author or volume, or a box set instead of one book) is replaced.
+  - A missing link is found by ISBN, then by title and author, using [smart matching](Linking-and-Matching).
+  - When it isn't sure, it shows its best guess as a **suggestion** with how sure it is and why.
+- **The edition**
+  - A book that's already in your Hardcover library keeps **the edition from your library entry**: the one you read.
+    If you read the paperback, BookOrbit points at the paperback, even though you own the ebook.
+  - Any other book gets the **English** edition that matches your files: an ebook file → the ebook edition; only audio
+    → the audiobook edition; neither → print. It never picks an audiobook when you have the ebook.
+- **The language:** set to `eng`. English written any other way (`English`, `en`, `en-US`…) is tidied up; other
+  languages are flagged for you to look at.
+
+Fields you've **locked** in BookOrbit are never changed.
+
+### Working through the list
+- **Filter chips** group the books: *Wrong Hardcover book*, *Not linked yet*, *Edition*, *Language*, *Needs a look*,
+  *Set aside* and *Done*. The counts only include books still waiting.
+- **Select all / suggestions / none**, then **Apply**. A ticked book that only has a suggestion is linked to it.
+- **Use this** links a suggestion straight away.
+- **Find on Hardcover…** on any book:
+  - searches Hardcover and shows the matcher's verdict on each result, with covers;
+  - or paste a Hardcover **book** URL, slug or id (Heliograph picks the edition by the rules above), or an **edition**
+    URL or `edition:<id>` (that exact edition is used).
+- **Not on Hardcover: set aside** is for books Hardcover doesn't have (a digital-only Kickstarter release, say). Scans
+  skip them from then on, even a full recheck. **Check it again** brings one back.
+- **Links to compare:** each book links to itself in **BookOrbit ↗**, to the Hardcover book it's **linked now ↗**
+  (when that's being replaced) and to the **proposed** one.
+- **Done** lists the books you've linked or applied, and the books that were already right.
+
+### Rescans
+- Books found right are remembered and skipped next time, unless something about them changes. Tick **Recheck every
+  book** to look at all of them again.
+- A book you've since read on Hardcover with a different edition is picked up again automatically.
+- The list is kept across restarts.
+- Scans use Hardcover's API, which allows 5,000 requests a day. A first scan of a big library uses a good share of
+  that. If the allowance runs out, the scan pauses and says when it resets; scan again then and it carries on.
+
+### Ebooks added later
+With **When you add an ebook to an audiobook you haven't read yet, switch its Hardcover edition to the ebook** on
+(the default), Heliograph checks every 6 hours for audiobooks you've added an ebook to, and moves them to the ebook
+edition. That's the only change it makes in BookOrbit without asking.
+
+## Ratings and reviews from Hardcover
+**Copy your Hardcover star ratings and reviews into BookOrbit** is on by default. Hardcover is the source: whenever a
+book changes on Hardcover, its rating and review are copied to the BookOrbit book linked to it. The first run goes
+through your whole library.
+
+- **Reviews** go into BookOrbit's **Personal Review**.
+  - A different note you wrote there yourself is kept, unless **…even replacing a different review you wrote on a
+    service yourself** is on.
+  - Deleting a review on Hardcover doesn't delete the note.
+- **Ratings:** BookOrbit only takes whole stars. A half or quarter star on Hardcover leaves BookOrbit's rating blank
+  rather than rounding it. A rounded value would travel back to Hardcover through BookOrbit's own sync and replace
+  yours.
+
+### Turn off BookOrbit's "sync on rating change"
+In BookOrbit, changing a rating makes BookOrbit sync that book to Hardcover. That sync sends BookOrbit's status,
+start and finish dates and edition too, so any difference would overwrite what Hardcover has.
+
+While that setting is on, Heliograph only copies a rating when BookOrbit's status, dates and edition already match
+Hardcover's. It logs the others once and retries them every hour.
+
+**Recommended:** turn off **sync on rating change** in BookOrbit's Hardcover settings. With Hardcover as the source of
+ratings it has nothing left to do, and then every rating is copied. Keep BookOrbit's status and progress sync on:
+that's how your reading reaches Hardcover.
+
+## Things to know
+- **Don't run two StoryGraph syncs.** BookOrbit can sync to StoryGraph itself. If Heliograph handles StoryGraph,
+  keep that off in BookOrbit.
+- **BookOrbit dates.** If you moved an existing library into BookOrbit, some books may carry the move's date as their
+  read date. BookOrbit's sync sends its dates to Hardcover, so fix those in BookOrbit. Heliograph's log lists them:
+  look for ratings *not copied* because of a date difference.

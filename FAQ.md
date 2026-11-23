@@ -8,6 +8,9 @@ services. The exceptions are the optional corrections on the **Hardcover** tab, 
   translation to the English edition. See
   [Linking and matching](Linking-and-Matching#fixing-the-edition-in-hardcover-itself).
 
+The [BookOrbit](BookOrbit) features (0.6.0+) write to BookOrbit, not Hardcover. BookOrbit's own Hardcover sync may then
+send what it has to Hardcover, which is why Heliograph is careful about what it changes there.
+
 ### Hardcover has my finish dates but not my start dates
 That's how a Goodreads import into Hardcover works: it brings the date you finished each book but not when you started.
 From 0.5.0, open the **Hardcover** tab and press **Scan Goodreads** under **Reading dates from Goodreads**. You need a
@@ -40,6 +43,16 @@ on StoryGraph it moves an existing entry onto one. Books you read in print or eb
 Not by default. The first run is a **baseline**: it records your library and sends nothing. After that, only changes
 you make in Hardcover are sent. If you use the Import tab, keep **Skip books that are already up to date** ticked and
 preview first. See [Your first sync](First-Sync).
+
+### Does it sync reviews?
+From 0.6.0, yes, if you turn on **Settings → Sync reviews**. A review you write or edit on Hardcover goes to
+Goodreads, StoryGraph, Fable and Pagebound (not LibraryThing yet), with its spoiler flag where the service has one.
+- A review that's already there (say, imported from Goodreads long ago) isn't sent again.
+- A different review you wrote on a service yourself is left alone, unless you also turn on **…even replacing a
+  different review…**.
+- Deleting a review on Hardcover never deletes it anywhere else.
+
+If you use [BookOrbit](BookOrbit), your Hardcover reviews and star ratings are also copied into it.
 
 ### If I change something on Goodreads, does it come back to Hardcover?
 No. Changes made on the other services aren't read or copied anywhere. Make changes in Hardcover.

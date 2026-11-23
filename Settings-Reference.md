@@ -15,6 +15,8 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 | `sync_want_to_read` | `true` | Send Want to Read books. |
 | `sync_paused_dnf` | `false` | Send Paused and Did Not Finish (only to services that support them). |
 | `sync_ratings` | `true` | Send your rating when a book is marked Read, and when it changes later. |
+| `sync_reviews` **(0.6.0+)** | `false` | Send your Hardcover review (and spoiler flag) to Goodreads, StoryGraph, Fable and Pagebound when you write or edit it. A review a service already has isn't sent again; deleting one on Hardcover deletes nothing elsewhere. The first cycle after you turn it on also sends the reviews you wrote earlier. |
+| `overwrite_reviews` **(0.6.0+)** | `false` | Also replace a *different* review you wrote on a service yourself (and BookOrbit's Personal Review). Off: those are left alone and logged. |
 | `progress_mode` | `pages` | Send progress as `pages` (mapped to the linked edition's page count) or `percent`. Audiobooks tracked by time listened are always sent as `percent` (0.4.2+). |
 | `progress_step_pages` | `1` | In pages mode, only send progress after moving at least this many pages. |
 | `progress_step_percent` | `1` | In percent mode, only send progress after moving at least this many percent. |
@@ -71,6 +73,21 @@ Every service section also has `home_url`, the **Dashboard icon link**. From 0.4
 automatic: Heliograph looks up your own profile page from the session it already has, about once a week and right
 after **Test**, and shows it in the box marked *automatic*. Saving the box unchanged keeps it automatic; typing your
 own link overrides it. Your custom icons in `icons/` are not affected.
+
+## BookOrbit (`bookorbit`, 0.6.0+)
+See [BookOrbit](BookOrbit).
+
+| Key | Default | What it does |
+|---|---|---|
+| `url` | *(empty)* | How Heliograph reaches BookOrbit, e.g. `http://host.docker.internal:3000`. |
+| `api_key` | *(empty)* | A BookOrbit API key (BookOrbit → Settings → API keys). Stored encrypted. |
+| `web_url` | *(empty)* | Where you open BookOrbit in your browser, for the **BookOrbit ↗** links. Blank = worked out from `url`. |
+| `auto_ebook` | `true` | Every 6 hours, move audiobooks you haven't read yet, and have since added an ebook to, to the ebook edition. |
+| `from_hardcover` | `true` | Copy your Hardcover star ratings (whole stars) and reviews into BookOrbit. |
+
+## Smart matching
+**Settings → Smart matching** (0.6.0+) shows how many of your picks it has learned from and which weights moved.
+**Reset** puts it back to its defaults. It isn't a config key: it's kept in each account's `state.db`.
 
 ## Web UI (`web`)
 | Key | Default | What it does |

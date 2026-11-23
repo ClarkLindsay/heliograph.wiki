@@ -16,6 +16,12 @@ docker compose run --rm heliograph python -m heliograph --check
 | Container shows **unhealthy** | The health check passes only when a sync cycle completed recently. Check the log for the reason, often the Hardcover token or the key above. |
 | Service icons disappeared after moving the folder | The container still points at the old folder. Run `docker compose up -d` from the new one. |
 
+## Hardcover
+| Symptom | Fix |
+|---|---|
+| *"Hardcover's daily limit of 5000 requests is used up; it resets in …"* **(0.6.0+)** | Hardcover allows 5,000 API requests a day per account (and about 60 a minute). Big jobs such as a first BookOrbit scan or **Refresh library** on a large library use a lot of them. Syncing and scans pause and carry on after the reset. Nothing is lost. |
+| *"Hardcover rate limit; try again later"* | The per-minute limit, after a few retries. It clears on its own; the change is retried next cycle. |
+
 ## Web UI
 | Symptom | Fix |
 |---|---|
