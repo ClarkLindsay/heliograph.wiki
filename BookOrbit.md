@@ -26,6 +26,9 @@ Until BookOrbit is set up, this only shows a short note pointing you to Settings
 - **The Hardcover book**
   - A wrong link (another title, author or volume, or a box set instead of one book) is replaced.
   - A missing link is found by ISBN, then by title and author, using [smart matching](Linking-and-Matching).
+  - **(0.6.3+)** Hardcover often has several records for one book. When your Hardcover library has the book under a
+    different record, the scan uses your library's record, so BookOrbit's own sync doesn't add the book to your
+    Hardcover library a second time. If the two records are only a subtitle apart, it asks you under *Needs a look*.
   - When it isn't sure, it shows its best guess as a **suggestion** with how sure it is and why.
 - **The edition**
   - A book that's already in your Hardcover library keeps **the edition from your library entry**: the one you read.
