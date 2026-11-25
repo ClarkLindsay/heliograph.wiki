@@ -4,33 +4,33 @@ the match once, remembers the link, and uses it from then on.
 ## How automatic matching works
 1. **ISBN first.** If the Hardcover edition has an ISBN, Heliograph looks it up on the service. Pagebound has no ISBN
    lookup, so it goes straight to step 2.
-2. **Then title and author, with smart matching (0.6.0+).** It searches the service and checks each result. This runs
-   entirely on your server: no AI service, no download, nothing is sent anywhere.
-   - **Titles are compared after tidying them up:** case, punctuation and a leading "The", "A" or "An" are ignored;
-     series tags such as *(Mistborn, #2)*, edition notes such as *(2-in-1 Omnibus)* and *"A Novel"* are dropped;
-     *Vol.*, *Volume*, *Book*, *Part* and *#* mean the same thing, and *Volume II* is volume 2.
-   - **Never the same book:** a different volume number (*Vol. 2* vs *Vol. 20*); a box set, omnibus, "complete
-     series", study guide, summary or dramatised adaptation when you have the book itself; a different author.
-   - **The author must agree.** A service that lists only the main author of a co-written book still matches.
-   - **Subtitles:** if Hardcover's title has a subtitle the service leaves off (*"The Hobbit, or There and Back
-     Again"* vs *"The Hobbit"*), it matches. If the *service* adds one (*"Green"* vs *"Green: The Beginning and the
-     End"*), it links on its own only when the ISBN or page count agrees, because *"Way of Kings: Prime"* is not
-     *"The Way of Kings"*. Otherwise it's suggested.
-   - With no author on either side, the title has to be a near-exact match.
-   - **A second search:** when the first finds nothing usable, it tries the main title with the author's surname,
-     then the title alone (one extra search on Goodreads, to keep its WAF calm).
-3. **No confident match? It leaves the book alone, and suggests.** Heliograph doesn't guess, because a wrong link
-   would push your status to someone else's book. The book is flagged **⚑ no match** and matching is retried every 6
-   hours. The best near miss is saved as a **suggestion**, with how sure it is and why, for example *"Suggested: Black:
-   The Birth of Evil · 66% sure: same title apart from a subtitle; same author"*. One click on **Use this** (on the
-   book, or **Use suggestion** in the Import tab's *Not matched* list) links it.
+2. **Then title and author,** judged by **smart matching** (below).
+3. **No confident match? It leaves the book alone.** Heliograph doesn't guess, because a wrong link would push your
+   status to someone else's book. The book is flagged **⚑ no match**, its best near miss is offered as a
+   **suggestion**, and matching is retried every 6 hours.
 
-### It learns from you
-**Find edition…** shows the matcher's verdict under every result: *Match*, *Possible match* or *Not this book* (and
-why). When you pick an edition there, a small model (a dozen weights, such as how much a matching page count or the
-service's own ranking should count) is nudged towards your choice. It's stored for your account only and kept close
-to the defaults, so a few odd picks can't break it, and a pick the rules forbid (a box set for a single book) teaches
-it nothing. **Settings → Smart matching** shows how many picks it has learned from and has **Reset what it learned**.
+## Smart matching (0.6.0+)
+Smart matching decides whether a search result is your book. It runs entirely on your own server: no AI service, no
+download, nothing sent anywhere.
+
+- **It reads titles the way you would.** Volume numbers in any form (*Vol. 2*, *Volume II*, *Book Two*, *#2*), series
+  tags such as *(Mistborn, #2)*, subtitles, edition notes (*Anniversary Edition*, *Unabridged*) and small differences
+  (*vs* / *versus*, *&* / *and*) are understood. *"White Sand, Vol. 1"* matches *"White Sand, Volume 1"*, but never
+  *Volume 2*.
+- **Hard no's:** it never links a box set, omnibus, study guide, summary or dramatised adaptation to a single book, a
+  different volume, or a book by someone else.
+- **Authors:** a service that lists only the main author of a co-written book still matches.
+- **Subtitles:** if Hardcover's title has a subtitle the service leaves off (*"The Hobbit, or There and Back Again"* vs
+  *"The Hobbit"*), it matches when the author agrees. If it's the *service's* title that adds one (*"Green"* vs
+  *"Green: The Beginning and the End"*), it only links on its own when the ISBN or page count agrees too; otherwise it
+  becomes a suggestion.
+- **Second tries:** when the first search finds nothing usable, it searches again with the main title and the
+  author's surname, then the title alone (one extra search on Goodreads, which is stricter about request rates).
+- **Suggestions:** a result it's fairly sure of, but not sure enough to link alone, is shown on the book and in the
+  Import tab's *Not matched* list with how sure it is and why. **Use this** links it.
+- **It learns from you.** **Find edition…** shows its verdict on every result. When you pick one there, it nudges its
+  weights towards the kind of result you chose. It's a small model (a handful of weights, kept close to the defaults)
+  stored per account. **Settings → Smart matching** shows what it has learned and can reset it.
 
 ## The right edition: language and format (0.3.0+)
 StoryGraph, Goodreads and Fable say which language and format each edition is, and Heliograph uses that:
@@ -49,7 +49,7 @@ StoryGraph, Goodreads and Fable say which language and format each edition is, a
 - **Pagebound and LibraryThing** don't say which edition is which.
 
 ### Checking the editions you already have
-On the **Import** tab, the **Linked editions** card checks every linked book:
+**Tools → Linked editions** (on the Import tab before 0.6.1) checks every linked book:
 1. **Check editions** lists the books linked to the wrong language or format, and what would be done about each. It
    only looks.
 2. **Fix them** relinks those books. On StoryGraph your entry is moved to the right edition. On Goodreads and Fable
@@ -73,23 +73,28 @@ If you've found the book on the service's website, paste its URL (or ID) into **
 | StoryGraph | `https://app.thestorygraph.com/books/<uuid>` |
 | Pagebound | `https://pagebound.co/books/<uuid>`. **(0.2.0+)** Heliograph looks up the internal ID for you; on 0.1.0, paste the `<number>:<uuid>` the picker shows |
 | LibraryThing | `https://www.librarything.com/work/12345` or just `12345` |
-| Fable | **(0.6.0+)** `https://fable.co/book/<title>-<isbn>` (the ISBN is looked up) or the book's id |
+| Fable | **(0.6.0+)** `https://fable.co/book/<title>-<isbn>` or the book's id. Before 0.6.0, use the search |
 
 ## Other options per book
 - **Unlink** forgets the link. The next sync matches the book again.
 - **Skip** never syncs this book to this service. That's useful for editions you track differently there.
 - **Push to all services** (top of the book) sends the current status, progress and rating everywhere at once.
+- **Hardcover ↗** (top of the book, 0.6.0+) opens the book on Hardcover at the edition your library uses.
 
 ## Fixing the edition in Hardcover itself
-If **Hardcover** has the wrong edition, say a translation you never read, use the **Hardcover editions** card on the
-**Hardcover** tab (on the Import tab before 0.5.0):
+If **Hardcover** has the wrong edition, say a translation you never read, use the **Hardcover editions** card under
+**Tools → Hardcover cleanup** (the Hardcover tab in 0.5.0–0.6.0, the Import tab before that):
 1. **Find non-English editions** lists your books whose Hardcover edition isn't in your preferred language. For each
    one it pre-selects the most-used edition in the same format.
 2. **Apply** changes that book in your Hardcover library after you confirm. Your status, rating and dates stay, and any
    reading session on the old edition moves with it.
 
-This is the only part of Heliograph that writes to Hardcover, and only when you press Apply. If the right book is a
+This, and **Reading dates from Goodreads** on the same tab, are the only parts of Heliograph that write to Hardcover,
+and only when you press Apply. If the right book is a
 different *book* on Hardcover (for example, a single volume vs. an omnibus), change it on Hardcover itself.
+
+## BookOrbit
+To get the Hardcover links in a BookOrbit library right (book, edition and language), see [BookOrbit](BookOrbit).
 
 ## Service-specific behaviour
 - **StoryGraph** follows to the edition you already have a status on, as long as it fits (see above).

@@ -1,6 +1,7 @@
 **Heliograph** is a self-hosted, one-way reading sync for [Hardcover](https://hardcover.app) users. Hardcover is the
-source of truth. When you start, finish, rate or make progress on a book there, Heliograph pushes the change to
-**Goodreads, StoryGraph, Fable, Pagebound and LibraryThing**.
+source of truth. When you start, finish, rate, review or make progress on a book there, Heliograph pushes the change to
+**Goodreads, StoryGraph, Fable, Pagebound and LibraryThing**. If you use [BookOrbit](BookOrbit), it also gets your
+BookOrbit library's Hardcover links right and copies your ratings and reviews into it.
 
 > Heliograph is an unofficial, independent hobby project. It isn't affiliated with or endorsed by Hardcover or any of
 > the services it syncs to. Please don't contact those services for help with it.
@@ -13,6 +14,8 @@ source of truth. When you start, finish, rate or make progress on a book there, 
 
 ## Guides
 - **[Linking and matching](Linking-and-Matching)**: how books are matched, and how to fix the ones that aren't.
+- **Optional tools** (the **Tools** tab): [Hardcover cleanup and linked editions](First-Sync#tidying-up-afterwards-optional),
+  and **[BookOrbit](BookOrbit)** if you use it.
 - **[Settings reference](Settings-Reference)**: every setting, its default and its environment variable.
 - **[Security and accounts](Security)**: accounts and sign-in, inviting others, and encrypting stored credentials.
 - **[Updating](Updating)**: get new versions, pin a version, or build from source.
@@ -22,10 +25,11 @@ source of truth. When you start, finish, rate or make progress on a book there, 
 ## How it works, in one paragraph
 Every few minutes (5 by default) Heliograph asks Hardcover's official API what changed. For each changed book, and each
 service you've turned on, it finds the matching book on that service: by ISBN, then by title and author. It remembers
-that link and sends only what changed: shelf, page progress, rating and finish date. Syncing never writes to Hardcover.
+that link and sends only what changed: shelf, page progress, rating, finish date and (if you turn it on) your review.
+Syncing never writes to Hardcover.
 Everything is stored in one Docker volume, and a small web UI shows what's linked, what isn't and what failed.
 
 ## Links
-- [README](https://github.com/ClarkLindsay/heliograph#readme) · [Releases](https://github.com/ClarkLindsay/heliograph/releases) ·
+- [README](https://github.com/ClarkLindsay/heliograph#readme) · [Releases](https://github.com/ClarkLindsay/heliograph/releases) · [Changelog](https://github.com/ClarkLindsay/heliograph/blob/main/CHANGELOG.md) ·
   [Issues](https://github.com/ClarkLindsay/heliograph/issues)
 - Based on the request logic of [ShelfSync](https://github.com/Lyfts/ShelfSync) (MIT), a KOReader plugin.

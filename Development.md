@@ -65,10 +65,15 @@ and published to `ghcr.io/clarklindsay/heliograph`.
 | Push a tag `vX.Y.Z` | `X.Y.Z`, `X.Y`, `X` (from 1.0), `latest`, plus a GitHub Release with `docker-compose.yml` and `env.example` attached |
 | Pull request | Tests and a test build only |
 
+Every change worth telling users about gets a line under **Unreleased** in
+[`CHANGELOG.md`](https://github.com/ClarkLindsay/heliograph/blob/main/CHANGELOG.md), in the commit that makes it.
+
 To cut a release:
 1. Set `__version__` in `heliograph/__init__.py`. The workflow fails if it doesn't match the tag.
-2. Commit and push.
-3. Tag and push the tag:
+2. In `CHANGELOG.md`, rename `## Unreleased` to `## X.Y.Z (date)` and start a fresh `## Unreleased` above it. The
+   workflow fails if the tag has no section, and that section becomes the release notes.
+3. Commit and push.
+4. Tag and push the tag:
    ```sh
    git tag v0.2.0
    git push origin v0.2.0

@@ -6,7 +6,8 @@ docker compose up -d
 Your settings, links and history live in the data volume and are kept.
 
 To hear about new versions, open the [GitHub repo](https://github.com/ClarkLindsay/heliograph) and choose
-**Watch → Custom → Releases**. Each [release](https://github.com/ClarkLindsay/heliograph/releases) lists what changed.
+**Watch → Custom → Releases**. Each [release](https://github.com/ClarkLindsay/heliograph/releases) lists what changed. The
+[changelog](https://github.com/ClarkLindsay/heliograph/blob/main/CHANGELOG.md) has every release in one place, plus what's on `main` but not released yet.
 
 ## Image tags
 | Tag | What it is |

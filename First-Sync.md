@@ -42,6 +42,16 @@ An import sends many requests to Goodreads in a row, and that can trigger its WA
 
 See [Goodreads → Avoiding WAF challenges](Goodreads#avoiding-waf-challenges).
 
+## Tidying up afterwards (optional)
+Once your services are in sync, the **Tools** tab (0.6.1+) has a few one-off jobs. You only need them if something
+looks off:
+- **Hardcover cleanup:** if you came to Hardcover through a Goodreads import, fill in the start dates it left out and
+  switch books on a translated edition to your language. These are the only things that write to Hardcover, and only
+  when you press **Apply**.
+- **Linked editions:** check that every book is linked to the right edition (not an audiobook or a translation) on
+  your services, and fix the ones that aren't.
+- **BookOrbit:** only if you use [BookOrbit](BookOrbit).
+
 ## If an import has failures
 - A failed book is retried twice, after a pause. The pause is longer for login problems.
 - Five login failures in a row pause that service.
