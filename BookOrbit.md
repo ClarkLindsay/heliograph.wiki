@@ -68,6 +68,19 @@ With **When you add an ebook to an audiobook you haven't read yet, switch its Ha
 (the default), Heliograph checks every 6 hours for audiobooks you've added an ebook to, and moves them to the ebook
 edition. That's the only change it makes in BookOrbit without asking.
 
+### Mark as owned (0.6.4+)
+Your BookOrbit books are copies you own. **Mark as owned** (under the main BookOrbit card) takes each BookOrbit book
+that's in your Hardcover library and:
+- adds it to your Hardcover **Owned** list;
+- marks it as owned on Goodreads (*I own a copy of this edition*), StoryGraph and Pagebound. Fable has no way to mark
+  a book as owned.
+
+Nothing else about the book changes. Books already marked are remembered and skipped. A BookOrbit book that isn't in
+your Hardcover library isn't on your services either, so it's skipped too.
+
+To keep up with books you add later, turn on **Your BookOrbit books are copies you own…** in Settings → BookOrbit
+(off by default). It checks every 6 hours.
+
 ## Ratings and reviews from Hardcover
 **Copy your Hardcover star ratings and reviews into BookOrbit** is on by default. Hardcover is the source: whenever a
 book changes on Hardcover, its rating and review are copied to the BookOrbit book linked to it. The first run goes

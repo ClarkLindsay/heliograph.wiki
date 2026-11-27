@@ -16,9 +16,11 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 | `sync_paused_dnf` | `false` | Send Paused and Did Not Finish (only to services that support them). |
 | `sync_ratings` | `true` | Send your rating when a book is marked Read, and when it changes later. |
 | `sync_reviews` **(0.6.0+)** | `false` | Send your Hardcover review (and spoiler flag) to Goodreads, StoryGraph, Fable and Pagebound when you write or edit it. A review a service already has isn't sent again; deleting one on Hardcover deletes nothing elsewhere. The first cycle after you turn it on also sends the reviews you wrote earlier. |
+| `sync_owned` **(0.6.4+)** | `true` | Books on your Hardcover **Owned** list are marked as owned on Goodreads, StoryGraph and Pagebound. Taking one off the list unmarks it only where Heliograph marked it. |
 | `overwrite_reviews` **(0.6.0+)** | `false` | Also replace a *different* review you wrote on a service yourself (and BookOrbit's Personal Review). Off: those are left alone and logged. |
 | `progress_mode` | `pages` | Send progress as `pages` (mapped to the linked edition's page count) or `percent`. Audiobooks tracked by time listened are always sent as `percent` (0.4.2+). |
 | `progress_step_pages` | `1` | In pages mode, only send progress after moving at least this many pages. |
+| *(progress going back)* **(0.6.4+)** | — | Not a setting: progress that moves back by at least the step on a book you're still reading is held until you confirm it on the Books tab. See [FAQ](FAQ#my-progress-went-backwards-on-a-service). |
 | `progress_step_percent` | `1` | In percent mode, only send progress after moving at least this many percent. |
 | `min_update_interval_seconds` | `60` | Minimum time between progress updates for the same book. |
 | `link_by_isbn` | `true` | Match books automatically by ISBN. |
@@ -84,6 +86,7 @@ See [BookOrbit](BookOrbit).
 | `web_url` | *(empty)* | Where you open BookOrbit in your browser, for the **BookOrbit ↗** links. Blank = worked out from `url`. |
 | `auto_ebook` | `true` | Every 6 hours, move audiobooks you haven't read yet, and have since added an ebook to, to the ebook edition. |
 | `from_hardcover` | `true` | Copy your Hardcover star ratings (whole stars) and reviews into BookOrbit. |
+| `mark_owned` **(0.6.4+)** | `false` | Every 6 hours, add BookOrbit books that are in your Hardcover library to your Hardcover Owned list, and mark them as owned on your services. |
 
 ## Smart matching
 **Settings → Smart matching** (0.6.0+) shows how many of your picks it has learned from and which weights moved.

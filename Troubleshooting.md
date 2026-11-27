@@ -55,6 +55,8 @@ docker compose run --rm heliograph python -m heliograph --check
 | Hardcover itself has a translation you never read | **Hardcover → Hardcover editions → Find non-English editions**, then **Apply** (0.3.0+; on the Import tab before 0.5.0). |
 | Hardcover is missing your start dates (after a Goodreads import) | **Hardcover → Reading dates from Goodreads → Scan Goodreads**, then **Apply** (0.5.0+). |
 | *"N books are no longer in your Hardcover library at once"* | Removal held them back as a safety measure. Check the **Removed from Hardcover** card on the Import tab, then **Remove from services** or **Just forget them**. |
+| A book shows ↩ / the Dashboard says progress went backwards | Hardcover says you're further back than your services were sent, so it's held (0.6.4+). Open the book: **Yes, send it** if that's right, **No, keep my services' progress** if an app reset it. See [FAQ](FAQ#my-progress-went-backwards-on-a-service). |
+| A book isn't marked owned on a service | It has to be on your Hardcover **Owned** list and linked on that service (0.6.4+). Fable can't mark books owned. Errors are in the log, and failed ones are retried every cycle. |
 | Nothing is sent after setup | The first run is a **baseline** by default: it records your library and only sends *later* changes. See [Your first sync](First-Sync). |
 
 Still stuck? [Open an issue](https://github.com/ClarkLindsay/heliograph/issues) with the relevant log lines. **Remove
