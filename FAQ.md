@@ -64,6 +64,15 @@ owned on Goodreads (*I own a copy of this edition*), StoryGraph and Pagebound. F
   on a service yourself is never unmarked.
 - If you use [BookOrbit](BookOrbit#mark-as-owned-064), **Mark as owned** puts your whole BookOrbit library on the list.
 
+### Does it sync my favorites?
+From 0.6.5, yes (on by default, **Settings → Sync favorites**). Books on your Hardcover **Favorites** list go to:
+- **StoryGraph:** its own favorites.
+- **Fable:** your list called **Favorites** (make it in Fable first).
+- **Goodreads:** a **favorites** shelf (the name is a setting, `favorites_shelf`), made the first time a book goes on it.
+- **Pagebound:** a **favorites** shelf, made if you don't have one.
+
+As with owned books, a book taken off your Favorites list comes off only where Heliograph put it.
+
 ### My progress went backwards on a service
 From 0.6.4 it shouldn't. If Hardcover says you're further back in a book you're still reading, Heliograph holds that
 progress instead of sending it: the services keep the further position. The Dashboard shows a banner, the Books

@@ -17,6 +17,7 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 | `sync_ratings` | `true` | Send your rating when a book is marked Read, and when it changes later. |
 | `sync_reviews` **(0.6.0+)** | `false` | Send your Hardcover review (and spoiler flag) to Goodreads, StoryGraph, Fable and Pagebound when you write or edit it. A review a service already has isn't sent again; deleting one on Hardcover deletes nothing elsewhere. The first cycle after you turn it on also sends the reviews you wrote earlier. |
 | `sync_owned` **(0.6.4+)** | `true` | Books on your Hardcover **Owned** list are marked as owned on Goodreads, StoryGraph and Pagebound. Taking one off the list unmarks it only where Heliograph marked it. |
+| `sync_favorites` **(0.6.5+)** | `true` | Books on your Hardcover **Favorites** list go to StoryGraph's favorites, your Fable **Favorites** list, and a **favorites** shelf on Goodreads and Pagebound. Taking one off the list takes it off only where Heliograph added it. |
 | `overwrite_reviews` **(0.6.0+)** | `false` | Also replace a *different* review you wrote on a service yourself (and BookOrbit's Personal Review). Off: those are left alone and logged. |
 | `progress_mode` | `pages` | Send progress as `pages` (mapped to the linked edition's page count) or `percent`. Audiobooks tracked by time listened are always sent as `percent` (0.4.2+). |
 | `progress_step_pages` | `1` | In pages mode, only send progress after moving at least this many pages. |
@@ -47,6 +48,7 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 | `user_agent` | *(empty)* | Override the browser User-Agent sent to Goodreads. |
 | `request_delay_seconds` **(0.2.0+)** | `3` | Minimum gap between Goodreads requests. Raise it to reduce WAF challenges. |
 | `waf_cooldown_minutes` **(0.2.0+)** | `15` | After a challenge the refresher can't clear, leave Goodreads alone this long. `0` turns it off. |
+| `favorites_shelf` **(0.6.5+)** | `favorites` | The shelf your Hardcover Favorites go on (Goodreads has no favorites of its own). Goodreads makes it the first time a book goes on it. |
 
 ## StoryGraph (`storygraph`)
 | Key | Default | What it does |
