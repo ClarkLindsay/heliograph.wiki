@@ -7,7 +7,8 @@ Pagebound is synced through **the same API its own website uses**, signed in wit
 | Paused / DNF (off by default) | Paused / DNF |
 | Progress | pages or % |
 | Rating | half stars (rounded down) |
-| Finish date | Hardcover's finish date |
+| Start and finish dates | Hardcover's dates for the read (start date from **0.6.6**; before that, only the finish date) |
+| Owned / Favorites | owned flag / a *favorites* shelf (0.6.4+ / 0.6.5+) |
 
 ## Credentials
 Enter your Pagebound **email** and **password** in Settings.
@@ -27,6 +28,13 @@ If a book still isn't found automatically, open **Find edition…** and search. 
 Paste the book's page link, e.g. `https://pagebound.co/books/8804d280-1d5a-4f53-8f31-d46b4d4d81b2`, into
 **Find edition…**. **(0.2.0+)** Heliograph looks up Pagebound's internal ID for you. On 0.1.0, paste it in the
 `<number>:<uuid>` form the edition picker shows instead.
+
+## Already on your shelves as another entry (0.6.6+)
+Pagebound often has the same book more than once, for example *Nemesis Games* and *Nemesis Games (The Expanse
+Book 5)*. If a book is linked to one record but you already have the other on your shelves, Heliograph won't add a
+second copy. The book shows **Already on your shelves as …**:
+- **Use this** links your own entry, and syncing carries on there.
+- **Push current status now** adds the linked record as well, if you really want both.
 
 ## Environment variables
 `HELIOGRAPH__pagebound__enabled`, `__email`, `__password` (or `__password_FILE`), `__home_url`.
