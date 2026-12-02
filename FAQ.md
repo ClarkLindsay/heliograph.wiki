@@ -126,6 +126,11 @@ Put files named like `goodreads.png` (`.svg`, `.png`, `.webp` or `.jpg` also wor
 replace the app's own icon, add `icons/heliograph.png`. Logos are other companies' trademarks, so they're never
 included in the repo.
 
+### Why do some links open the app on my phone and others don't? (0.7.0+)
+A phone only opens a book app when that service's website says its app handles those links. Goodreads, Hardcover
+and Fable do, so on a phone their links open the app. StoryGraph, Pagebound and LibraryThing don't, so their links
+open in the browser.
+
 ### How do I uninstall it?
 ```sh
 docker compose down -v      # -v also deletes the data volume (settings, links, history)

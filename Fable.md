@@ -18,7 +18,16 @@ email and password.
 Changing the email or password in Settings clears the stored login tokens, which forces a fresh sign-in.
 
 ## Linking by hand
-Use **Find edition…** and search. Pasting a Fable link isn't supported.
+Use **Find edition…** and search, or paste the book's fable.co link (0.7.0+). Links end in the book's ISBN, or for
+books without one in a Fable code (like `…-by-brandon-sanderson-wPSzpunzYm`); both work.
+
+## Opening a book on Fable (0.7.0+)
+**open ↗** on the book view and in *Find edition…* opens the book's Fable page. Fable's page address can't be worked
+out from its id, so Heliograph looks it up the first time you click and remembers it. On a phone, the link opens the
+book in the Fable app (without the app, it goes to the App Store).
+
+If **open ↗** says Fable doesn't have the book any more, Fable has replaced that entry with a new one (it moves your
+shelf to the new entry). Use **Find edition…** to link the book again.
 
 ## Environment variables
 `HELIOGRAPH__fable__enabled`, `__email`, `__password` (or `__password_FILE`), `__home_url`.
