@@ -101,7 +101,7 @@ In the web UI under **Settings → Appearance**. These aren't config keys.
 |---|---|---|
 | Theme | System | Light, dark, or follow your device. Kept in this browser. |
 | Book covers | On | Covers on the Books tab and in Tools → BookOrbit. Kept in this browser. |
-| App icon | Default | One of six built-in logos (Morse corona, Sync sun, Flash, Rising page, Signal H, Beacon) for the header, the browser tab and the home screen. Saved with your account, so all your devices match. **Default** is the standard icon, or your own `icons/heliograph.png`. A phone keeps the home-screen icon it had when Heliograph was added there: to change it, remove it and add it again. |
+| App icon | Default | **Default** is Heliograph's icon, Flash (or your own `icons/heliograph.png`). Or pick one of six others (Classic, the icon before 0.7.0, plus Morse corona, Sync sun, Rising page, Signal H, Beacon) for the header, the browser tab and the home screen. Saved with your account, so all your devices match. A phone keeps the home-screen icon it had when Heliograph was added there: to change it, remove it and add it again. |
 
 Your **profile picture** is set under **Account** (JPEG, PNG or WebP; cropped to a square and shrunk before upload).
 
