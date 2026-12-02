@@ -88,7 +88,8 @@ their own account.
 The UI is **plain HTTP**. Use it on your home network only, or put it behind a reverse proxy or tunnel with TLS
 (Cloudflare Tunnel, Caddy, Traefik). Never expose plain HTTP directly to the internet.
 
-The app icons (`/apple-touch-icon.png`, `/icon-512.png`, `/manifest.webmanifest`, `/icons/…`) are served without
+The app icons (`/apple-touch-icon.png`, `/icon-512.png`, `/manifest.webmanifest`, `/icons/…`, and from 0.7.0 the
+built-in logos under `/logos/…`) are served without
 sign-in, so Home Screen shortcuts get their icon. If you use Cloudflare Access, add a *Bypass* rule for those paths.
 
 ## Keeping personal settings out of git
