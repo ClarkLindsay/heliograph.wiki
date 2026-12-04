@@ -105,6 +105,14 @@ In the web UI under **Settings → Appearance**. These aren't config keys.
 
 Your **profile picture** is set under **Account** (JPEG, PNG or WebP; cropped to a square and shrunk before upload).
 
+## About (0.9.0+)
+The last card in Settings shows which Heliograph version is running and the latest one on GitHub. If Goodreads uses a
+cookie refresher (yours or the admin's), it shows that too. The refresher's running version appears only once the
+refresher reports it in `/health` (goodreads-cookie-refresher 1.1.1 doesn't yet), so until then the card shows its
+latest release. To see the version you're running, use
+`docker inspect <refresher container> --format '{{index .Config.Labels "org.opencontainers.image.version"}}'`.
+GitHub is checked at most every 6 hours, and only while the card is open.
+
 ## Web UI (`web`)
 | Key | Default | What it does |
 |---|---|---|
