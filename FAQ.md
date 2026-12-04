@@ -82,6 +82,12 @@ filter has **↩ Progress went back**, and the book asks **Yes, send it** or **N
 - Starting a re-read isn't counted. Switching between the audiobook and the ebook compares percentages, so it isn't
   mistaken for a jump.
 
+### What does "recorded" mean on the Books tab?
+Heliograph has noted where the book stands for that service but hasn't linked it to a book there yet. A service's
+first sync only records your library; each book is found and linked the first time it changes on Hardcover. It isn't an
+error. To link them all now, use **Tools → Linked editions → Link everything** (after 0.7.0). See
+[Linking and Matching](Linking-and-Matching#linking-everything-at-once-after-070).
+
 ### If I change something on Goodreads, does it come back to Hardcover?
 No. Changes made on the other services aren't read or copied anywhere. Make changes in Hardcover.
 

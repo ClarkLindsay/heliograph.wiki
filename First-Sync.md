@@ -48,8 +48,8 @@ looks off:
 - **Hardcover cleanup:** if you came to Hardcover through a Goodreads import, fill in the start dates it left out and
   switch books on a translated edition to your language. These are the only things that write to Hardcover, and only
   when you press **Apply**.
-- **Linked editions:** check that every book is linked to the right edition (not an audiobook or a translation) on
-  your services, and fix the ones that aren't.
+- **Linked editions:** **Link everything** links the books your first sync only recorded, and **Check editions** checks
+  that every book is linked to the right edition (not an audiobook or a translation) and fixes the ones that aren't.
 - **BookOrbit:** only if you use [BookOrbit](BookOrbit).
 
 ## If an import has failures
