@@ -57,10 +57,11 @@ Heliograph has a sign-in page and per-person accounts. Each account has its own:
 
 Nobody sees anyone else's.
 
-- **The first account is the admin.** Create it from the machine running Heliograph: open
-  `http://localhost:<port>`, or a host name listed in `HELIOGRAPH__web__allowed_hosts`. Nobody who finds your address
-  first can claim the install. If you set `HELIOGRAPH__web__password` before 0.4, you can instead enter that password as
-  the **setup code** from any device.
+- **The first account is the admin.** Creating it needs the **setup code** Heliograph prints in its log while it has
+  no accounts: run `docker logs heliograph` and look for "Setup code". There's a new one at every start, and it works
+  once. Only someone who can read the server's log can claim the install, so nobody who finds your address first can.
+  If you set `HELIOGRAPH__web__password` before 0.4, that password works as the setup code too. (Before 0.9.0, opening
+  Heliograph as `localhost` was enough. That trusted the request's Host header, which anyone can fake.)
 - **Upgrading from 0.3 or earlier:** your settings, library and links are handed to the first account you create. A copy
   of the old files stays in the data volume under `backup-before-0.4/`.
 - **Inviting people:** as admin, open **Users → Create invite code**. Each code is shown once, works once and expires
@@ -104,7 +105,7 @@ services:
       - heliograph_key
     environment:
       TZ: America/New_York
-      HELIOGRAPH__web__password: "pbkdf2:..."   # optional: setup code for creating the first account remotely
+      HELIOGRAPH__web__password: "pbkdf2:..."   # optional (pre-0.4 installs): also works as the setup code
 secrets:
   heliograph_key:
     file: ./secrets/heliograph.key

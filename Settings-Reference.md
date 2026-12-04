@@ -118,8 +118,8 @@ GitHub is checked at most every 6 hours, and only while the card is open.
 |---|---|---|
 | `enabled` | `true` | Run the web UI. |
 | `port` | `8080` | Port **inside** the container. To change the port on your computer, use `HELIOGRAPH_PORT` in `.env` instead. |
-| `password` | *(empty)* | 0.4.0+: a `pbkdf2:...` hash from `--hash-password`, used only as the **setup code** for creating the first account from another device. (Before 0.4 it was the web UI's Basic-auth password.) |
-| `allowed_hosts` | *(empty)* | Host names treated like `localhost` when creating the first account (comma separated). |
+| `password` | *(empty)* | 0.4.0+: a `pbkdf2:...` hash from `--hash-password`, accepted as the **setup code** for creating the first account, besides the one printed in the log. (Before 0.4 it was the web UI's Basic-auth password.) |
+| `allowed_hosts` | *(empty)* | No longer used (0.9.0+). Before, host names treated like `localhost` when creating the first account. |
 
 `web` settings are server-wide: set them as environment variables.
 

@@ -25,7 +25,7 @@ docker compose run --rm heliograph python -m heliograph --check
 ## Web UI
 | Symptom | Fix |
 |---|---|
-| Can't create the first account (*"open Heliograph at localhost…"*) | Open it at `http://localhost:<port>` on the machine running it, enter your pre-0.4 web password as the setup code, or add your host name to `HELIOGRAPH__web__allowed_hosts`. |
+| Can't create the first account (*"Enter the setup code…"*) | Copy the setup code from `docker logs heliograph` (the line with "Setup code"). It changes at every restart, so use the newest one. Your pre-0.4 web password works too. |
 | Someone needs an account | As admin: **Users → Create invite code**, and give them the code (it works once, for 7 days). |
 | Forgot a password | `docker compose exec -it heliograph python -m heliograph --reset-password NAME`, then `docker compose restart`. |
 | Goodreads refresher: *"several accounts"* (HTTP 400) or *"unknown account"* (404) | Set **Cookie refresher account** to a name from the refresher's `ACCOUNTS`, or have the admin assign you one under **Users**. |
