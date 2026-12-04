@@ -48,7 +48,7 @@ StoryGraph, Goodreads and Fable say which language and format each edition is, a
 - **Goodreads and Fable:** an edition that doesn't fit is skipped, and the next match is tried.
 - **Pagebound and LibraryThing** don't say which edition is which.
 
-### Linking everything at once (after 0.7.0)
+### Linking everything at once (0.8.0+)
 When you turn a service on, its first sync only *records* where each book stands on Hardcover. It doesn't search the
 service, so those books show **recorded** in blue on the Books tab until something changes and they get linked.
 **Tools → Linked editions → Link everything** links them all now, on every service you sync to:
@@ -62,7 +62,7 @@ Goodreads' bot check), the rest of its books are left for this run and counted a
 ### Checking the editions you already have
 **Tools → Linked editions** (on the Import tab before 0.6.1) checks every linked book:
 1. **Check editions** lists the books linked to the wrong language or format, and what would be done about each. It
-   only looks. Books a service wouldn't answer for are listed apart under **Couldn't check** (after 0.7.0), not as wrong
+   only looks. Books a service wouldn't answer for are listed apart under **Couldn't check** (0.8.0+), not as wrong
    editions: run the check again later for those.
 2. **Fix them** relinks those books. On StoryGraph your entry is moved to the right edition. On Goodreads and Fable
    the current status is sent to the new edition; the old entry stays there for you to remove.

@@ -85,7 +85,7 @@ filter has **↩ Progress went back**, and the book asks **Yes, send it** or **N
 ### What does "recorded" mean on the Books tab?
 Heliograph has noted where the book stands for that service but hasn't linked it to a book there yet. A service's
 first sync only records your library; each book is found and linked the first time it changes on Hardcover. It isn't an
-error. To link them all now, use **Tools → Linked editions → Link everything** (after 0.7.0). See
+error. To link them all now, use **Tools → Linked editions → Link everything** (0.8.0+). See
 [Linking and Matching](Linking-and-Matching#linking-everything-at-once-after-070).
 
 ### If I change something on Goodreads, does it come back to Hardcover?

@@ -54,7 +54,7 @@ account: it challenges **single requests** once traffic has run steadily for a m
 few seconds later goes through **with the same cookie**. It isn't a block on your cookie or your address. Asking the
 cookie refresher doesn't help with it: the refresher hands back the same bot-check token.
 
-**(after 0.7.0)** So Heliograph:
+**(0.8.0+)** So Heliograph:
 
 - **Uses addresses the bot check leaves alone.** Book pages load from `/book/show/<id>.xml`, which serves the same
   page; under load, 40 of 90 plain book pages were challenged and none of 90 `.xml` ones. A book's first search and
