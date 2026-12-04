@@ -52,7 +52,13 @@ StoryGraph, Goodreads and Fable say which language and format each edition is, a
 When you turn a service on, its first sync only *records* where each book stands on Hardcover. It doesn't search the
 service, so those books show **recorded** in blue on the Books tab until something changes and they get linked.
 **Tools → Linked editions → Link everything** links them all now, on every service you sync to:
-1. Books already on your shelves there are matched to them first (by ISBN, then title and author).
+1. Books already on your shelves there are matched to them first, by ISBN, then by title and author. If Hardcover
+   has no ISBN for a book, the ISBN of its entry on your other services is used. On your own shelves, an entry with
+   the same author and the same title apart from a subtitle or series tag counts, but only if it's the only one that
+   fits (0.9.0+).
+   The same pass also fixes links that matching set up wrongly. Links you made by hand are never changed (0.9.0+):
+   - a book linked to an edition that isn't on your shelves moves to the entry that is;
+   - two books linked to the same entry are matched again, and any that still share an entry are named in the log.
 2. Every book still unlinked is searched for, including books that recently failed to match.
 3. It only links: nothing is sent to the services.
 
