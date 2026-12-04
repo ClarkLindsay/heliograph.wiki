@@ -20,6 +20,8 @@ Changing the email or password in Settings clears the stored login tokens, which
 ## Linking by hand
 Use **Find edition…** and search, or paste the book's fable.co link (0.7.0+). Links end in the book's ISBN, or for
 books without one in a Fable code (like `…-by-brandon-sanderson-wPSzpunzYm`); both work.
+Fable's search is missing some books its site has (Fullmetal Alchemist, Vol. 2, for one), so they never match on
+their own; pasting their link works anyway **(0.8.1+)**: Heliograph reads the book's id from its fable.co page.
 
 ## Opening a book on Fable (0.7.0+)
 **open ↗** on the book view and in *Find edition…* opens the book's Fable page. Fable's page address can't be worked
