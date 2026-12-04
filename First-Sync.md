@@ -35,7 +35,8 @@ volume under `imports/`.
 Anything a service can't read back is assumed correct when the book is already on the right shelf.
 
 ## Big imports and Goodreads
-An import sends many requests to Goodreads in a row, and that can trigger its WAF bot check. To keep it gentle:
+An import sends many requests to Goodreads in a row, and that can trigger its WAF bot check. Heliograph retries
+challenged requests and slows down by itself **(after 0.7.0)**, but it's still kind to keep it gentle:
 - import Goodreads **on its own**, rather than together with the other services;
 - raise **Seconds between Goodreads requests** to 5–10 for the import;
 - don't repeat full imports more than you need to.

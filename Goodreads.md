@@ -21,8 +21,9 @@ alive in its own container and hands out fresh cookies on request.
    - **Cookie Auto-Refresh URL**: `http://host.docker.internal:5080` (base URL only)
    - **Cookie Auto-Refresh Token**: the refresher's `REFRESHER_AUTH_TOKEN`, if you set one
 
-Heliograph calls `GET /cookie` when it has no cookie. When it hits a WAF page or a signed-out page, it calls
-`POST /refresh` (up to 3 tries, 10 s apart, 75 s timeout each), saves the new cookie and retries the request.
+Heliograph calls `GET /cookie` when it has no cookie. When it hits a signed-out page, it calls `POST /refresh` (up
+to 3 tries, 10 s apart, 75 s timeout each), saves the new cookie and retries the request. For a WAF challenge the
+refresher is only the last resort (see below).
 
 ### Several people on one refresher (0.4.0+)
 The refresher can keep several Goodreads logins. Set `ACCOUNTS=default,sam,alex` in its `.env` and restart it, then log
@@ -48,16 +49,29 @@ each account in to Goodreads in its own Chrome window on the refresher's noVNC p
 You'll have to do this again whenever the cookie expires.
 
 ## Avoiding WAF challenges
-A WAF challenge is Goodreads (Amazon) asking "are you a bot?". Bursts of requests are what usually set it off, and
-imports produce the most. **(0.2.0+)** Heliograph does three things to keep this down:
+A WAF challenge is Goodreads (Amazon's AWS WAF) asking "are you a bot?", as an HTTP 202 with no page. Tested on a real
+account: it challenges **single requests** once traffic has run steadily for a minute or so, and the next request a
+few seconds later goes through **with the same cookie**. It isn't a block on your cookie or your address. Asking the
+cookie refresher doesn't help with it: the refresher hands back the same bot-check token.
 
-- **Steady pacing.** It waits at least **Seconds between Goodreads requests** (default **3**) between requests. For a
-  big import, 5–10 is gentler.
-- **Fewer requests per book.** The CSRF token is reused for 15 minutes instead of being fetched before every write,
-  and the book page is fetched once rather than twice.
-- **Backing off.** If the refresher can't clear a challenge, Heliograph leaves Goodreads alone for
-  **Pause after a WAF challenge** minutes (default **15**) instead of retrying straight into it. Other services keep
+**(after 0.7.0)** So Heliograph:
+
+- **Uses addresses the bot check leaves alone.** Book pages load from `/book/show/<id>.xml`, which serves the same
+  page; under load, 40 of 90 plain book pages were challenged and none of 90 `.xml` ones. A book's first search and
+  ISBN lookups go to Goodreads' autocomplete (what its search box asks as you type): none of 45 challenged, against
+  18 of 45 searches. An ISBN hit there counts only if the book page shows that ISBN. Later searches for a book, and
+  **Find edition…**, still use the search page, which lists more results. If Goodreads ever stops serving the `.xml`
+  page, Heliograph goes back to the plain one by itself.
+- **Waits and retries.** A challenged request is sent again after 10 s, 30 s, then 60 s, with its search terms or
+  form data intact.
+- **Slows down for a while.** Each challenge doubles the gap between Goodreads requests (up to 20 s); it eases back
+  as requests get through.
+- **Backs off as a last resort.** Only if the request is still challenged after all that does it ask the refresher,
+  and then leave Goodreads alone for **Pause after a WAF challenge** minutes (default **15**). Other services keep
   syncing in the meantime.
+
+It also keeps a steady minimum gap between requests, **Seconds between Goodreads requests** (default **3**), and
+reuses the CSRF token for 15 minutes, taking it from My Books rather than the homepage (which is challenged more).
 
 Habits that help too:
 - Import Goodreads **on its own**, and only when you need to.

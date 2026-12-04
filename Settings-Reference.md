@@ -47,7 +47,7 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 | `cookie` | *(empty)* | Your browser's full Cookie header (fallback when no refresher is used). |
 | `user_agent` | *(empty)* | Override the browser User-Agent sent to Goodreads. |
 | `request_delay_seconds` **(0.2.0+)** | `3` | Minimum gap between Goodreads requests. Raise it to reduce WAF challenges. |
-| `waf_cooldown_minutes` **(0.2.0+)** | `15` | After a challenge the refresher can't clear, leave Goodreads alone this long. `0` turns it off. |
+| `waf_cooldown_minutes` **(0.2.0+)** | `15` | After a challenge that waiting and retrying (and then the refresher) can't clear, leave Goodreads alone this long. `0` turns it off. |
 | `favorites_shelf` **(0.6.5+)** | `favorites` | The shelf your Hardcover Favorites go on (Goodreads has no favorites of its own). Goodreads makes it the first time a book goes on it. |
 
 ## StoryGraph (`storygraph`)

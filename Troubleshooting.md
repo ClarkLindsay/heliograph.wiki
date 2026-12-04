@@ -37,8 +37,8 @@ docker compose run --rm heliograph python -m heliograph --check
 | Symptom | Fix |
 |---|---|
 | Goodreads: *WAF challenge* / *signed out* | Refresh the cookie, or set up the [cookie refresher](Goodreads#option-1-the-cookie-refresher-recommended). |
-| Goodreads: frequent WAF challenges | Raise **Seconds between Goodreads requests** and import Goodreads on its own. See [Avoiding WAF challenges](Goodreads#avoiding-waf-challenges). |
-| Goodreads: *pausing after a WAF challenge* **(0.2.0+)** | Expected. Heliograph backs off for the cool-down period instead of retrying into the challenge, then carries on. |
+| Goodreads: *bot check (WAF challenge) … retrying* **(after 0.7.0)** | Normal now and then: Heliograph waits, retries the same request and slows down by itself. If the lines keep coming, raise **Seconds between Goodreads requests**. See [Avoiding WAF challenges](Goodreads#avoiding-waf-challenges). |
+| Goodreads: *pausing after a WAF challenge* **(0.2.0+)** | Rare after 0.7.0: it means three spaced-out retries and the refresher all failed. Heliograph backs off for the cool-down period, then carries on. |
 | Goodreads refresher: HTTP 401 / 404 / 503 | 401: the token doesn't match `REFRESHER_AUTH_TOKEN`. 404: check the URL. 503: the refresher's browser isn't logged in (log in through its noVNC page). |
 | StoryGraph: auth errors | Copy fresh `_storygraph_session` and `remember_user_token` cookies. |
 | Fable / Pagebound: can't log in | Accounts made with Google or Apple sign-in need a password set on that service first. |
