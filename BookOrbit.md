@@ -90,9 +90,9 @@ through your whole library.
   - A different note you wrote there yourself is kept, unless **…even replacing a different review you wrote on a
     service yourself** is on.
   - Deleting a review on Hardcover doesn't delete the note.
-- **Ratings:** BookOrbit only takes whole stars. A half or quarter star on Hardcover leaves BookOrbit's rating blank
-  rather than rounding it. A rounded value would travel back to Hardcover through BookOrbit's own sync and replace
-  yours.
+- **Ratings:** half stars are copied to BookOrbit 3.12.0 or newer **(0.9.0+)**; older BookOrbit takes whole stars
+  only. A quarter star, or a half star on an older BookOrbit, leaves BookOrbit's rating blank rather than rounding
+  it. A rounded value would travel back to Hardcover through BookOrbit's own sync and replace yours.
 
 ### Turn off BookOrbit's "sync on rating change"
 In BookOrbit, changing a rating makes BookOrbit sync that book to Hardcover. That sync sends BookOrbit's status,
