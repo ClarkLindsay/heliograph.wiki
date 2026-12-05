@@ -111,3 +111,38 @@ that's how your reading reaches Hardcover.
 - **BookOrbit dates.** If you moved an existing library into BookOrbit, some books may carry the move's date as their
   read date. BookOrbit's sync sends its dates to Hardcover, so fix those in BookOrbit. Heliograph's log lists them:
   look for ratings *not copied* because of a date difference.
+
+### Progress stuck on Hardcover
+
+*0.9.0+.* Sometimes BookOrbit keeps saying it sent your progress to Hardcover, but Hardcover doesn't change. This is
+BookOrbit bug [#2362](https://github.com/bookorbit/bookorbit/issues/2362).
+
+**Why it happens.** BookOrbit remembers which Hardcover read (the record holding your progress) belongs to each book.
+If that read is deleted, BookOrbit keeps writing to it anyway. Reads get deleted when Hardcover removes a duplicate
+read that BookOrbit made, or when you delete one yourself. Hardcover accepts the write without an error and changes
+nothing, so BookOrbit logs every sync as successful.
+
+**How Heliograph spots it.** Once an hour, Heliograph checks the books you're reading in BookOrbit. A book is flagged
+when all of these are true:
+
+- BookOrbit's last sync came after your latest reading position;
+- Hardcover is still 2 or more percentage points behind BookOrbit.
+
+Flagged books get a warning on the Dashboard and a line in the log. Audiobooks (a book whose main file is audio) aren't
+checked, because BookOrbit doesn't show their listening position.
+
+**Fixing it.** BookOrbit has no button or API for this; the fix is in BookOrbit's database. Point the book at the read
+that still exists, then sync it. If you run BookOrbit with Docker and its database container is `bookorbit-db`:
+
+1. Find the book's live read on Hardcover: your read of the book, with the right start date.
+2. Run this, with the book's BookOrbit id and that read's id:
+
+   ```sql
+   update reading_attempts set external_id = '<read id>'
+     where book_id = <book id> and external_provider = 'hardcover' and deleted_at is null and ended_on is null;
+   update hardcover_book_state set hardcover_read_id = <read id> where book_id = <book id>;
+   ```
+
+3. In BookOrbit, sync the book to Hardcover again.
+
+Back up the two tables first: `pg_dump -t hardcover_book_state -t reading_attempts --data-only`.
