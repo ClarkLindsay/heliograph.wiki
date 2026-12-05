@@ -88,6 +88,7 @@ See [BookOrbit](BookOrbit).
 | `web_url` | *(empty)* | Where you open BookOrbit in your browser, for the **BookOrbit ↗** links. Blank = worked out from `url`. |
 | `auto_ebook` | `true` | Every 6 hours, move audiobooks you haven't read yet, and have since added an ebook to, to the ebook edition. |
 | `from_hardcover` | `true` | Copy your Hardcover star ratings (half stars on BookOrbit 3.12.0+, whole stars before) and reviews into BookOrbit. |
+| `reviews_to_hardcover` **(0.9.0+)** | `false` | Every hour, copy BookOrbit Personal Reviews you wrote or changed to Hardcover, and from there to your services. While on, Hardcover reviews aren't copied into BookOrbit. See [BookOrbit](BookOrbit#letting-bookorbit-lead-090). |
 | `mark_owned` **(0.6.4+)** | `false` | Every 6 hours, add BookOrbit books that are in your Hardcover library to your Hardcover Owned list, and mark them as owned on your services. |
 
 ## Smart matching

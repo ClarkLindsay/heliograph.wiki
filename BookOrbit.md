@@ -105,6 +105,28 @@ Hardcover's. It logs the others once and retries them every hour.
 ratings it has nothing left to do, and then every rating is copied. Keep BookOrbit's status and progress sync on:
 that's how your reading reaches Hardcover.
 
+## Letting BookOrbit lead (0.9.0+)
+With BookOrbit 3.12.0 or newer you can rate and review in BookOrbit instead of on Hardcover. BookOrbit's own
+Hardcover sync sends your ratings, half stars included, but not reviews; Heliograph carries the reviews.
+
+1. In BookOrbit's Hardcover settings, turn **sync on rating change** on, so a new rating reaches Hardcover right away.
+2. In Heliograph's Settings → BookOrbit, turn **Copy your Hardcover star ratings and reviews into BookOrbit** off.
+3. Turn **Copy your BookOrbit Personal Reviews to Hardcover** on.
+
+How the review copy works:
+- It runs every hour. BookOrbit's book list doesn't include reviews, so each book linked to Hardcover is read.
+- A Personal Review you wrote or changed is copied to the Hardcover book linked to it. From Hardcover it goes to your
+  other services like any Hardcover review.
+- A different Hardcover review that Heliograph didn't write is kept, unless **…even replacing a different review you
+  wrote on a service yourself** is on.
+- Clearing a Personal Review doesn't delete the Hardcover review.
+- While it's on, Hardcover reviews are never copied back into BookOrbit, even if the setting in step 2 is on.
+
+What doesn't flow:
+- Removing a rating in BookOrbit doesn't remove it on Hardcover: BookOrbit only sends ratings, not removals. Remove it
+  on Hardcover too.
+- A rating or review you make on Hardcover itself no longer reaches BookOrbit.
+
 ## Things to know
 - **Don't run two StoryGraph syncs.** BookOrbit can sync to StoryGraph itself. If Heliograph handles StoryGraph,
   keep that off in BookOrbit.
