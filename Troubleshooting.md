@@ -31,6 +31,7 @@ docker compose run --rm heliograph python -m heliograph --check
 | Goodreads refresher: *"several accounts"* (HTTP 400) or *"unknown account"* (404) | Set **Cookie refresher account** to a name from the refresher's `ACCOUNTS`, or have the admin assign you one under **Users**. |
 | Can't reach it from another device | It only listens on `127.0.0.1` by default. See [Using the web UI from other devices](Security#using-the-web-ui-from-other-devices). |
 | *"<Service> is busy with …"* **(0.2.0+)** | That service is in use by an import or a sync, or waiting on the Goodreads cookie refresher. Wait a moment. Other services aren't affected. |
+| Pages take seconds to appear on a computer (fine on a phone) | Turn on the browser's **Use graphics acceleration when available** (Chrome/Brave: Settings → System) and relaunch it. Without it, the desktop layout is drawn in software. Requests slower than half a second are logged (`docker logs heliograph`, *"Slow request"*), which shows whether the server is the slow part. |
 | Old favicon still showing | Browsers cache favicons. Hard-refresh with Ctrl+F5. |
 
 ## Services
