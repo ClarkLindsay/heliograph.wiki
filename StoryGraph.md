@@ -7,7 +7,7 @@ forms, so it can break when StoryGraph changes its site.
 | Want to Read / Currently Reading / Read | to-read / currently-reading / read |
 | Paused / DNF (off by default) | paused / did-not-finish |
 | Progress | pages or % |
-| Rating | quarter stars, through the review form (your other review fields are left as they are) |
+| Rating | quarter stars, through the review form (your other review fields are left as they are). A rating taken off on Hardcover is cleared here **(after 0.9.0)** |
 | Start and finish dates | Hardcover's dates for the read **(after 0.9.0)** |
 
 ## Read dates (after 0.9.0)
@@ -18,6 +18,7 @@ dates** form and sets Hardcover's start and finish dates.
 - If you've read the book more than once, the read finished on Hardcover's finish date is the one changed; if none
   matches, the newest.
 - A book with no finish date on Hardcover keeps whatever StoryGraph has.
+- Dates you change on Hardcover after the book was marked Read are sent too, within about an hour.
 - If StoryGraph won't take the dates, the book is still marked Read and the log has a warning.
 - To fill in books that are already on StoryGraph, see
   [What can be compared before writing](First-Sync#what-can-be-compared-before-writing).

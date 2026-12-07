@@ -7,7 +7,7 @@ it can sign in again when the session expires.
 | Want to Read / Currently Reading / Read | Want to Read / Currently Reading / Finished |
 | DNF (off by default) | Did Not Finish (Fable has no Paused list) |
 | Progress | pages or % |
-| Rating | as-is |
+| Rating | as-is. A rating taken off on Hardcover can't be removed on Fable from here: the log asks you to **(after 0.9.0)** |
 | Start and finish dates | Hardcover's dates for the read **(after 0.9.0)** |
 
 ## Read dates (after 0.9.0)
@@ -19,6 +19,7 @@ could put a book in the wrong month or leave it out.
   returns to Reading and Hardcover has no finished read of it, Heliograph clears that date on Fable.
 - To fill in books that are already on Fable, see
   [What can be compared before writing](First-Sync#what-can-be-compared-before-writing).
+- Dates you change on Hardcover after the book was marked Read are sent too, within about an hour.
 - If Fable won't take the dates, the book is still moved to Finished and the log has a warning.
 
 ## Credentials

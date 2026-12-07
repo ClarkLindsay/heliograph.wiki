@@ -44,6 +44,7 @@ docker compose run --rm heliograph python -m heliograph --check
 | StoryGraph: auth errors | Copy fresh `_storygraph_session` and `remember_user_token` cookies. |
 | StoryGraph: an import re-sends every Read book, or *didn't confirm the edition switch* on a Read book | StoryGraph changed the status button on its book pages (seen in December 2026), and 0.9.0 and older no longer recognize **Read** there. Fixed after 0.9.0: update, or run the `edge` image until the next release. |
 | StoryGraph / Fable: *read dates for '…' not saved* **(after 0.9.0)** | The book was marked Read, but the service didn't take its dates. Run an [import](First-Sync#what-can-be-compared-before-writing) for that service later to send them again. If it keeps happening on StoryGraph, its dates form has probably changed. |
+| *…has no rating on Hardcover any more, but its rating on … couldn't be removed from here* **(after 0.9.0)** | You took the rating off on Hardcover and the service kept its copy. Always the case on Fable; on Pagebound it means the review has text, which Heliograph won't delete. Remove the rating on that service yourself. The line appears once per book. |
 | Fable / Pagebound: can't log in | Accounts made with Google or Apple sign-in need a password set on that service first. |
 | LibraryThing: Cloudflare errors | Wait and retry, or set **User-Agent override**. |
 

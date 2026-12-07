@@ -7,7 +7,7 @@ pages you would, so this integration is the most fragile one. It can break whene
 | Want to Read / Currently Reading / Read | to-read / currently-reading / read shelves |
 | Paused / DNF (off by default) | paused / did-not-finish shelves (written, not reliably read back) |
 | Progress | page or % status update (always pushed forward; Goodreads' current page can't be read back) |
-| Rating | quarter stars |
+| Rating | quarter stars. A rating taken off on Hardcover is cleared here **(after 0.9.0)** |
 | Finish date | the "date read" in the review editor |
 
 ## Credentials: two options
