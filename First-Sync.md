@@ -15,7 +15,7 @@ Keeping **baseline** and running an import by hand from the **Import** tab gives
 1. Open **Import** and choose the services and the statuses to send: Want to Read, Reading, Read, Paused, DNF.
 2. Leave **Skip books that are already up to date** ticked. Heliograph reads what each service already has and writes
    only what differs:
-   - a book already on the right shelf, with the same rating and finish date, is skipped;
+   - a book already on the right shelf, with the same rating and read dates, is skipped;
    - a missing book is written;
    - a wrong rating gets only the rating fixed.
 3. Tick **Preview only** for the first run. Heliograph does all the searching and matching, then reports what *would*
@@ -30,9 +30,15 @@ volume under `imports/`.
 |---|---|---|---|---|---|
 | Shelf / status | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Rating | ✓ (when shown on the page) | ✓ | ✓ | | |
-| Finish date | ✓ | | | ✓ | ✓ |
+| Finish date | ✓ | ✓ (after 0.9.0) | ✓ (after 0.9.0) | ✓ | ✓ |
+| Start date | | ✓ (after 0.9.0) | ✓ (after 0.9.0) | ✓ (after 0.9.0) | |
 
 Anything a service can't read back is assumed correct when the book is already on the right shelf.
+
+**Filling in missing dates (after 0.9.0).** Books that were on StoryGraph, Fable or Pagebound before Heliograph sent
+dates there have no start date, and on StoryGraph and Fable their finish date is the day they were shelved. Run an
+import for those services with only **Read** ticked: the books whose dates differ from Hardcover's are re-sent, and
+the rest are skipped. A book with no finish date on Hardcover keeps the dates the service has.
 
 ## Big imports and Goodreads
 An import sends many requests to Goodreads in a row, and that can trigger its WAF bot check. Heliograph retries

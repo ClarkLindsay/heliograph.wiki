@@ -8,6 +8,18 @@ it can sign in again when the session expires.
 | DNF (off by default) | Did Not Finish (Fable has no Paused list) |
 | Progress | pages or % |
 | Rating | as-is |
+| Start and finish dates | Hardcover's dates for the read **(after 0.9.0)** |
+
+## Read dates (after 0.9.0)
+A book marked Read is sent with Hardcover's start and finish dates, the way Fable's own **Edit read dates** sends
+them. Up to 0.9.0, Fable only had the day the book reached its Finished list and no start date, so its year chart
+could put a book in the wrong month or leave it out.
+
+- Fable's year chart counts a book's finish date even after the book is back on Currently Reading. When a book
+  returns to Reading and Hardcover has no finished read of it, Heliograph clears that date on Fable.
+- To fill in books that are already on Fable, see
+  [What can be compared before writing](First-Sync#what-can-be-compared-before-writing).
+- If Fable won't take the dates, the book is still moved to Finished and the log has a warning.
 
 ## Credentials
 Enter your Fable **email** and **password** in Settings.

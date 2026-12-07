@@ -7,7 +7,7 @@ Pagebound is synced through **the same API its own website uses**, signed in wit
 | Paused / DNF (off by default) | Paused / DNF |
 | Progress | pages or % |
 | Rating | half stars (rounded down) |
-| Start and finish dates | Hardcover's dates for the read (start date from **0.6.6**; before that, only the finish date) |
+| Start and finish dates | Hardcover's dates for the read (start date from **0.6.6**; before that, only the finish date). Books shelved earlier have no start date: an [import](First-Sync#what-can-be-compared-before-writing) fills them in **(after 0.9.0)** |
 | Owned / Favorites | owned flag / a *favorites* shelf (0.6.4+ / 0.6.5+) |
 
 ## Credentials

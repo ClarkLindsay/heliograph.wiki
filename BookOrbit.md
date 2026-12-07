@@ -81,6 +81,28 @@ your Hardcover library isn't on your services either, so it's skipped too.
 To keep up with books you add later, turn on **Your BookOrbit books are copies you own…** in Settings → BookOrbit
 (off by default). It checks every 6 hours.
 
+### Cover shapes (after 0.9.0)
+Covers of mixed shapes show as tiles of mixed heights on a Kobo and in BookOrbit's grids. **Cover shapes** (its own
+card on the BookOrbit tab) makes every audiobook cover square and gives every ebook cover one shape.
+
+- The ebook shape is the one most of your ebook covers already have. To pick one yourself, type it as width:height,
+  for example `2:3`.
+- A cover that's close to the target (within 6%) is stretched to it, which you won't notice. One further off keeps
+  its artwork whole and gets blurred bars made from the cover itself. Covers are never enlarged or shrunk.
+- **Check covers** lists what would change. **Nothing changes until you press Reshape them.**
+- Each original is saved in Heliograph's data folder first.
+- If your BookOrbit library writes covers to files, BookOrbit puts each new cover into that book's files too.
+
+The same thing runs without Heliograph (it needs `requests` and `pillow`):
+
+```
+python heliograph/covershape.py --url http://localhost:3000 --key bok_...            # list what would change
+python heliograph/covershape.py --url http://localhost:3000 --key bok_... --apply    # change it
+```
+
+`--ratio 2:3` sets the ebook shape, `--only ebook` or `--only audio` limits it to one kind, and `--backup` chooses
+where the originals go (default `./cover-backup`).
+
 ## Ratings and reviews from Hardcover
 **Copy your Hardcover star ratings and reviews into BookOrbit** is on by default. Hardcover is the source: whenever a
 book changes on Hardcover, its rating and review are copied to the BookOrbit book linked to it. The first run goes

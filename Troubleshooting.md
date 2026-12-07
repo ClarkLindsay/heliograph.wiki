@@ -42,6 +42,8 @@ docker compose run --rm heliograph python -m heliograph --check
 | Goodreads: *pausing after a WAF challenge* **(0.2.0+)** | Rare from 0.8.0: it means three spaced-out retries and the refresher all failed. Heliograph backs off for the cool-down period, then carries on. |
 | Goodreads refresher: HTTP 401 / 404 / 503 | 401: the token doesn't match `REFRESHER_AUTH_TOKEN`. 404: check the URL. 503: the refresher's browser isn't logged in (log in through its noVNC page). |
 | StoryGraph: auth errors | Copy fresh `_storygraph_session` and `remember_user_token` cookies. |
+| StoryGraph: an import re-sends every Read book, or *didn't confirm the edition switch* on a Read book | StoryGraph changed the status button on its book pages (seen in December 2026), and 0.9.0 and older no longer recognize **Read** there. Fixed after 0.9.0: update, or run the `edge` image until the next release. |
+| StoryGraph / Fable: *read dates for '…' not saved* **(after 0.9.0)** | The book was marked Read, but the service didn't take its dates. Run an [import](First-Sync#what-can-be-compared-before-writing) for that service later to send them again. If it keeps happening on StoryGraph, its dates form has probably changed. |
 | Fable / Pagebound: can't log in | Accounts made with Google or Apple sign-in need a password set on that service first. |
 | LibraryThing: Cloudflare errors | Wait and retry, or set **User-Agent override**. |
 
