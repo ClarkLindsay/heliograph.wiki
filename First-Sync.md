@@ -63,7 +63,12 @@ looks off:
 In **Books**, open a book and press **Share card**. You get a 1080×1920 picture, sized for an Instagram Story:
 the cover, your stars, the title and author, when you finished it (or started, if you're reading it) and the start of
 your review. A review marked as having spoilers is left off. The picture is made on your own server from Hardcover's
-data, and nothing is posted anywhere: save it and share it from your phone.
+data, and nothing is posted anywhere.
+
+- **On a phone** the card opens inside Heliograph. Press **Save / Share…** and choose **Save Image** to put it in
+  Photos, or pick Instagram right there. **Close** takes you back to the book. (Over plain http the share button isn't
+  offered: press and hold the picture, then **Save to Photos**.)
+- **On a computer** it downloads as a PNG.
 
 ## Health check (after 0.9.0)
 **Tools → Health check** reads what each service holds for every book linked there and compares it with Hardcover:
