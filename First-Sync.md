@@ -59,6 +59,15 @@ looks off:
   that every book is linked to the right edition (not an audiobook or a translation) and fixes the ones that aren't.
 - **BookOrbit:** only if you use [BookOrbit](BookOrbit).
 
+## Your year in books (after 0.9.0)
+Each December, Heliograph greets you with your year in books: a story you tap through, like Spotify Wrapped. It's
+made from the reads you finished that year on Hardcover: how many books and pages, your busiest months, top genres
+and moods, your most-read author, favorites, a few records, and how the year began and ended. The last page has
+**Share picture** for an Instagram Story. (In January it shows the year just ended, if you didn't see it in December.)
+
+It pops up once. After you close it, find it on the **Account** page under **Your year in books**, which can also
+open any other year.
+
 ## Share card (after 0.9.0)
 In **Books**, open a book and press **Share card**. You get a 1080×1920 picture, sized for an Instagram Story:
 the cover, your stars, the title and author, when you finished it (or started, if you're reading it) and the start of
