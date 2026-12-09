@@ -51,6 +51,7 @@ docker compose run --rm heliograph python -m heliograph --check
 ## Books
 | Symptom | Fix |
 |---|---|
+| A book marked Read takes 10 minutes to reach your services **(after 0.9.0)** | That's the wait for slips (Settings → *Wait before sending a book marked Read*; `0` sends it at once). **Push to all services** sends it now. |
 | A book shows ⚑ **no match** | Open it in Books, then **Find edition…** and **Use this**, then **Push current status now**. See [Linking and matching](Linking-and-Matching). |
 | Search finds nothing, but works without the author | Fixed in **0.2.0** for Pagebound. On older versions, remove the author from the search box. |
 | A change didn't reach a service | Look at the book's chip for that service. An error is shown there. Failed pushes are retried every cycle for up to 7 days. |

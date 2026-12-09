@@ -59,6 +59,23 @@ looks off:
   that every book is linked to the right edition (not an audiobook or a translation) and fixes the ones that aren't.
 - **BookOrbit:** only if you use [BookOrbit](BookOrbit).
 
+## Health check (after 0.9.0)
+**Tools → Health check** reads what each service holds for every book linked there and compares it with Hardcover:
+
+- the shelf;
+- the rating, including one still on a service after you took it off Hardcover (Pagebound's rating is read from your
+  reading list; Goodreads only when its page shows it);
+- the start and finish dates of finished books, where the service keeps them.
+
+Tick the services to check and press **Check**. Every book is read, so it takes a while: Goodreads alone is several
+seconds a book, and you can **Stop** at any time. Each difference is listed under its book, and the ones Heliograph can
+send are ticked. Nothing changes until you press **Fix**: the ticked books are sent from Hardcover again, then read
+back to confirm (**✓ fixed**, or what still differs).
+
+Some differences can't be sent from Hardcover, for example a finish date on a service for a book Hardcover has no
+finish date for. They're listed for you to put right on the service itself. Books not linked on a service aren't
+checked; the message counts them ([Linked editions](#tidying-up-afterwards-optional) links them).
+
 ## If an import has failures
 - A failed book is retried twice, after a pause. The pause is longer for login problems.
 - Five login failures in a row pause that service.
