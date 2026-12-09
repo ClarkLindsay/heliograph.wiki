@@ -25,7 +25,9 @@ Or locally with Python 3.12:
 pip install -r requirements.txt
 for t in tests/test_*.py; do python "$t" || break; done
 ```
-The GitHub Action runs the same tests on every push and pull request.
+The **Tests** GitHub Action (`.github/workflows/tests.yml`) runs the style check and every test file on a push to any
+branch, and **Build and publish** runs it on `main`, tags and pull requests before building the image. Each run's
+summary page lists every test file as passed or failed. To run it by hand: **Actions → Tests → Run workflow**.
 
 ## Code style
 Code follows [PEP 8](https://peps.python.org/pep-0008/), with lines up to 120 characters (PEP 8 allows a team to
