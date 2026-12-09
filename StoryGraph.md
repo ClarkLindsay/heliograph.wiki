@@ -19,6 +19,7 @@ dates** form and sets Hardcover's start and finish dates.
   matches, the newest.
 - A book with no finish date on Hardcover keeps whatever StoryGraph has.
 - Dates you change on Hardcover after the book was marked Read are sent too, within about an hour.
+- A book you're reading gets the start date of your read in progress on Hardcover, instead of the day it reached StoryGraph.
 - If StoryGraph won't take the dates, the book is still marked Read and the log has a warning.
 - To fill in books that are already on StoryGraph, see
   [What can be compared before writing](First-Sync#what-can-be-compared-before-writing).

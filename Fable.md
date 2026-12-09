@@ -20,6 +20,7 @@ could put a book in the wrong month or leave it out.
 - To fill in books that are already on Fable, see
   [What can be compared before writing](First-Sync#what-can-be-compared-before-writing).
 - Dates you change on Hardcover after the book was marked Read are sent too, within about an hour.
+- A book you're reading gets the start date of your read in progress on Hardcover, instead of the day it reached Fable.
 - If Fable won't take the dates, the book is still moved to Finished and the log has a warning.
 
 ## Credentials

@@ -65,7 +65,8 @@ looks off:
 - the shelf;
 - the rating, including one still on a service after you took it off Hardcover (Pagebound's rating is read from your
   reading list; Goodreads only when its page shows it);
-- the start and finish dates of finished books, where the service keeps them.
+- the start and finish dates of finished books, where the service keeps them;
+- the start date of a book you're reading (after 0.9.0).
 
 Tick the services to check and press **Check**. Every book is read, so it takes a while: Goodreads alone is several
 seconds a book, and you can **Stop** at any time. Each difference is listed under its book, and the ones Heliograph can
