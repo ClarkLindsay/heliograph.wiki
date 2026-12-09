@@ -27,6 +27,13 @@ for t in tests/test_*.py; do python "$t" || break; done
 ```
 The GitHub Action runs the same tests on every push and pull request.
 
+## Code style
+Code follows [PEP 8](https://peps.python.org/pep-0008/), with lines up to 120 characters (PEP 8 allows a team to
+agree on more than 79). Wrap long lines inside brackets, never with a backslash, and break before `and`, `or`, `+`
+and `else`. `python tools/style_check.py` checks it, with only the standard library: line length, whitespace,
+blank lines, imports one per line, `== None` and bare `except:`, `l` as a name, unused imports, undefined names and
+mutable default arguments. Add `# noqa` to a line it gets wrong. The GitHub Action runs it before the tests.
+
 ## Adding a service
 1. Copy the closest existing provider (`providers/librarything.py` is a small one) and subclass `Provider`.
    - Implement `check_auth`, `search` and/or `lookup_isbn`, `set_status`, `set_progress` and `set_rating`.
