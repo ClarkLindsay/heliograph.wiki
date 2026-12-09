@@ -59,6 +59,12 @@ looks off:
   that every book is linked to the right edition (not an audiobook or a translation) and fixes the ones that aren't.
 - **BookOrbit:** only if you use [BookOrbit](BookOrbit).
 
+## Share card (after 0.9.0)
+In **Books**, open a book and press **Share card**. You get a 1080×1920 picture, sized for an Instagram Story:
+the cover, your stars, the title and author, when you finished it (or started, if you're reading it) and the start of
+your review. A review marked as having spoilers is left off. The picture is made on your own server from Hardcover's
+data, and nothing is posted anywhere: save it and share it from your phone.
+
 ## Health check (after 0.9.0)
 **Tools → Health check** reads what each service holds for every book linked there and compares it with Hardcover:
 
