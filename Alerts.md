@@ -45,6 +45,13 @@ Put the webhook URL in **Webhook URL**. Heliograph POSTs JSON:
 Slack reads `text` and Discord reads `content`, so their incoming-webhook URLs work as they are. `level` is
 `problem`, `fixed` or `digest` (the weekly digest). The URL is stored like a password, as webhook URLs usually contain their own key.
 
+## Which channel gets what
+
+ntfy, the webhook and email each have a **Use … for** setting: **Alerts and the weekly digest** (the default),
+**Alerts only** or **Weekly digest only**. For example, set ntfy to *Alerts only* and email to *Weekly digest only*
+to get problems on your phone and the digest in your inbox. **Send a test alert** always tries every channel, so you
+can check each one works.
+
 ## Weekly digest
 Turn on **Weekly digest** and pick a **Weekly digest day**. At the first sync after 6 pm that day (your container's
 time zone), Heliograph sends your week in books by every channel you've set up:
