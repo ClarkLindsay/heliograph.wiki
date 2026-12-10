@@ -15,6 +15,7 @@
 **Guides**
 - [Linking and matching](Linking-and-Matching)
 - [BookOrbit](BookOrbit)
+- [Alerts](Alerts)
 - [Settings reference](Settings-Reference)
 - [Security and secrets](Security)
 

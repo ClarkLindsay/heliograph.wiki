@@ -115,6 +115,20 @@ latest release. To see the version you're running, use
 `docker inspect <refresher container> --format '{{index .Config.Labels "org.opencontainers.image.version"}}'`.
 GitHub is checked at most every 6 hours, and only while the card is open.
 
+## Alerts (`alerts`, 0.11.0+)
+How to set each one up: [Alerts](Alerts).
+
+| Key | Default | What it does |
+|---|---|---|
+| `ntfy_url` | | An ntfy topic URL, e.g. `https://ntfy.sh/<topic>`, for phone notifications. |
+| `ntfy_token` | | An ntfy access token, if the topic needs one. Stored encrypted. |
+| `webhook_url` | | Gets each alert as JSON; Slack and Discord webhook URLs work as they are. Stored encrypted. |
+| `email_to` | | Where email alerts go (needs `smtp_host`). |
+| `smtp_host`, `smtp_port`, `smtp_security` | `587`, `starttls` | Your mail provider's SMTP server. `smtp_security` is `starttls`, `ssl` or `none`. |
+| `smtp_user`, `smtp_password`, `smtp_from` | | The SMTP login (password stored encrypted) and the From address (blank: the username). |
+| `after_minutes` | `15` | A problem alerts once it has lasted this long, so a blip never does. `0` = at once. |
+| `failing_books` | `true` | Also alert when books keep failing on a service, not only for logins and Hardcover. |
+
 ## Web UI (`web`)
 | Key | Default | What it does |
 |---|---|---|

@@ -1,0 +1,48 @@
+Heliograph can tell you when something needs you, so you don't have to open it to find out. It sends one message when
+a problem starts and one when it's gone. A problem that clears itself within a few minutes never alerts.
+
+## What it tells you about
+| Alert | When |
+|---|---|
+| **Syncing has stopped** | A whole sync cycle fails: Hardcover can't be reached, or your Hardcover token was rejected. |
+| **&lt;Service&gt;: login failing** | A service rejects Heliograph's login, e.g. the Goodreads cookie expired or a StoryGraph cookie was signed out. Nothing goes to that service until it's fixed. |
+| **&lt;Service&gt;: N book(s) keep failing** | Books that fail on a service cycle after cycle, with their errors. Not sent while that service's login is failing (that alert covers it). Turn off with **Alert when books keep failing**. |
+| **BookOrbit: progress isn't reaching Hardcover** | The same problem as the Dashboard's BookOrbit warning ([what to do](BookOrbit#progress-stuck-on-hardcover)). |
+
+A problem alerts once it has lasted **Alert once a problem has lasted this many minutes** (15 by default; 0 = at
+once). Each problem is sent once, not every cycle, and "Fixed: …" follows when it's gone. Restarting Heliograph
+doesn't repeat an alert or send a false "Fixed".
+
+Problems also show on the **Dashboard** as **⚠ Needs you**, whether or not alerts are set up.
+
+## Setting it up
+Fill in one or more channels in **Settings → Alerts**, press **Save settings**, then **Send a test alert**.
+
+### ntfy (a notification on your phone)
+1. Install the ntfy app ([Android](https://play.google.com/store/apps/details?id=io.heckel.ntfy) or
+   [iOS](https://apps.apple.com/app/ntfy/id1625396347)) and subscribe to a topic. Anyone who knows a topic's name on
+   ntfy.sh can read it, so make it long and random, e.g. `heliograph-7f3k9q2m`.
+2. In Heliograph, set **ntfy topic URL** to `https://ntfy.sh/<your topic>`. With your own ntfy server, use its address
+   instead. If the topic needs a login, create an access token in ntfy and put it in **ntfy access token**.
+
+### Email
+Set **Email alerts to** and your mail provider's SMTP server:
+
+| Provider | SMTP server | Port | Security | Username / password |
+|---|---|---|---|---|
+| Gmail | `smtp.gmail.com` | 587 | starttls | your address, and an [app password](https://myaccount.google.com/apppasswords) (not your Google password) |
+| Outlook.com | `smtp-mail.outlook.com` | 587 | starttls | your address and password |
+| Fastmail | `smtp.fastmail.com` | 465 | ssl | your address and an app password |
+
+**Send from** can stay blank: it uses the SMTP username.
+
+### Webhook (Slack, Discord, Home Assistant, …)
+Put the webhook URL in **Webhook URL**. Heliograph POSTs JSON:
+```json
+{"title": "Goodreads: login failing", "message": "…", "level": "problem", "text": "title + message", "content": "the same"}
+```
+Slack reads `text` and Discord reads `content`, so their incoming-webhook URLs work as they are. `level` is
+`problem` or `fixed`. The URL is stored like a password, as webhook URLs usually contain their own key.
+
+## Several users
+Each user sets up their own alerts and hears only about their own books and logins.
