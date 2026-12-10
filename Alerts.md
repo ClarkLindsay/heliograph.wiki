@@ -63,8 +63,12 @@ Slack reads `text` and Discord reads `content`, so their incoming-webhook URLs w
 Each channel has a **Use … for** setting: **Alerts and the weekly digest** (the default, except for notifications on
 your devices, which start on *Alerts only*),
 **Alerts only** or **Weekly digest only**. For example, set ntfy to *Alerts only* and email to *Weekly digest only*
-to get problems on your phone and the digest in your inbox. **Send a test alert** always tries every channel, so you
-can check each one works.
+to get problems on your phone and the digest in your inbox. **Send a test alert** tries every channel that
+isn't off, so you can check each one works.
+
+To stop a channel without losing its settings, choose **Nothing (off)** and save. Its address, token and password stay
+for when you turn it back on. Problems still show on Home. One that's still there when you turn a channel back on is
+sent then, unless another channel already sent it.
 
 ## Weekly digest
 Turn on **Weekly digest** and pick a **Weekly digest day**. At the first sync after 6 pm that day (your container's
