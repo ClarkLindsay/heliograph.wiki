@@ -16,7 +16,8 @@ doesn't repeat an alert or send a false "Fixed".
 Problems also show on the **Dashboard** as **⚠ Needs you**, whether or not alerts are set up.
 
 ## Setting it up
-Fill in one or more channels in **Settings → Alerts**, press **Save settings**, then **Send a test alert**.
+In **Settings → Alerts**, each channel folds open on its own and has a badge: *On*, *Off* or *Not set up*. Open the ones
+you want, fill them in, press **Save settings**, then that channel's **Send a test alert**.
 
 ### Notifications from Heliograph (no other app)
 *New in the next release.* Open Heliograph on the device, go to **Settings → Alerts** and press **Turn on for this
@@ -63,8 +64,8 @@ Slack reads `text` and Discord reads `content`, so their incoming-webhook URLs w
 Each channel has a **Use … for** setting: **Alerts and the weekly digest** (the default, except for notifications on
 your devices, which start on *Alerts only*),
 **Alerts only** or **Weekly digest only**. For example, set ntfy to *Alerts only* and email to *Weekly digest only*
-to get problems on your phone and the digest in your inbox. **Send a test alert** tries every channel that
-isn't off, so you can check each one works.
+to get problems on your phone and the digest in your inbox. **Send a test alert** tries only the channel
+it's on, whatever that channel is used for, unless it's off.
 
 To stop a channel without losing its settings, choose **Nothing (off)** and save. Its address, token and password stay
 for when you turn it back on. Problems still show on Home. One that's still there when you turn a channel back on is
@@ -92,7 +93,7 @@ Needs you: nothing
 ```
 
 It goes once a week even if the container restarts. If Hardcover can't be reached, the rest still goes out.
-**Send the digest now** (next to **Send a test alert**) sends one straight away, so you can see it (save first if you
+**Send the digest now** (on **Weekly digest**) sends one straight away, so you can see it (save first if you
 changed something). On a webhook it arrives with `level` `digest`; on ntfy at normal priority.
 
 ## Several users
