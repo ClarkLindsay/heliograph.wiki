@@ -42,7 +42,32 @@ Put the webhook URL in **Webhook URL**. Heliograph POSTs JSON:
 {"title": "Goodreads: login failing", "message": "…", "level": "problem", "text": "title + message", "content": "the same"}
 ```
 Slack reads `text` and Discord reads `content`, so their incoming-webhook URLs work as they are. `level` is
-`problem` or `fixed`. The URL is stored like a password, as webhook URLs usually contain their own key.
+`problem`, `fixed` or `digest` (the weekly digest). The URL is stored like a password, as webhook URLs usually contain their own key.
+
+## Weekly digest
+Turn on **Weekly digest** and pick a **Weekly digest day**. At the first sync after 6 pm that day (your container's
+time zone), Heliograph sends your week in books by every channel you've set up:
+
+```
+Your week in books: 2 finished
+Dec 4 – Dec 10
+
+Finished: 2
+• Dune by Frank Herbert ★4.5
+• Emma by Jane Austen
+
+Reading now:
+• The Well of Ascension — 8%
+
+2026 Reading Goal: Goal reached: 16 of 10 books, 6 more than planned.
+
+Synced this week: 14 update(s) (Goodreads 7, StoryGraph 7)
+Needs you: nothing
+```
+
+It goes once a week even if the container restarts. If Hardcover can't be reached, the rest still goes out.
+**Send the digest now** (next to **Send a test alert**) sends one straight away, so you can see it (save first if you
+changed something). On a webhook it arrives with `level` `digest`; on ntfy at normal priority.
 
 ## Several users
 Each user sets up their own alerts and hears only about their own books and logins.

@@ -128,6 +128,8 @@ How to set each one up: [Alerts](Alerts).
 | `smtp_user`, `smtp_password`, `smtp_from` | | The SMTP login (password stored encrypted) and the From address (blank: the username). |
 | `after_minutes` | `15` | A problem alerts once it has lasted this long, so a blip never does. `0` = at once. |
 | `failing_books` | `true` | Also alert when books keep failing on a service, not only for logins and Hardcover. |
+| `weekly_digest` | `false` | Send your week in books once a week, by the same channels. |
+| `digest_day` | `sunday` | The day it goes, at the first sync after 6 pm (`monday` … `sunday`). |
 
 ## Web UI (`web`)
 | Key | Default | What it does |
