@@ -172,7 +172,7 @@ when all of these are true:
 - BookOrbit's last sync came after your latest reading position;
 - Hardcover is still 2 or more percentage points behind BookOrbit.
 
-Flagged books get a warning on the Dashboard and a line in the log. Audiobooks (a book whose main file is audio) aren't
+Flagged books get a warning on Home and a line in the log. Audiobooks (a book whose main file is audio) aren't
 checked, because BookOrbit doesn't show their listening position.
 
 **Fixing it.** BookOrbit has no button or API for this; the fix is in BookOrbit's database. Point the book at the read

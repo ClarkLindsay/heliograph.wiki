@@ -27,10 +27,10 @@ download, nothing sent anywhere.
 - **Second tries:** when the first search finds nothing usable, it searches again with the main title and the
   author's surname, then the title alone (one extra search on Goodreads, which is stricter about request rates).
 - **Suggestions:** a result it's fairly sure of, but not sure enough to link alone, is shown on the book and in the
-  Import tab's *Not matched* list with how sure it is and why. **Use this** links it.
+  *Not matched* list in Tools → Import with how sure it is and why. **Use this** links it.
 - **It learns from you.** **Find edition…** shows its verdict on every result. When you pick one there, it nudges its
   weights towards the kind of result you chose. It's a small model (a handful of weights, kept close to the defaults)
-  stored per account. **Settings → Smart matching** shows what it has learned and can reset it.
+  stored per account. **Settings → Sync → Smart matching** shows what it has learned and can reset it.
 
 ## The right edition: language and format (0.3.0+)
 StoryGraph, Goodreads and Fable say which language and format each edition is, and Heliograph uses that:
@@ -74,7 +74,7 @@ Goodreads' bot check), the rest of its books are left for this run and counted a
    the current status is sent to the new edition; the old entry stays there for you to remove.
 
 ## Fixing a book with no match
-1. Open **Books** and set the filter to **Flagged: no match**, or open the **Unmatched** list on the Import tab.
+1. Open **Books** and set the filter to **Flagged: no match**, or open the **Unmatched** list in Tools → Import.
 2. Click the book, then **Find edition…** next to the service.
 3. The search box is filled in with the title and author. Click **Search**, or edit the text and search again. Removing
    a subtitle often helps.

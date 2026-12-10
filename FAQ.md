@@ -32,7 +32,7 @@ Only if you turn it on (0.3.0+): **Settings → When you remove a book from Hard
 - **Safety:**
   - An entry is never removed if another book still in your library is linked to it. For example, swapping a single
     volume for an omnibus that matched the same Goodreads book leaves that Goodreads book alone.
-  - If more than 5 books disappear at once, nothing is removed: a card on the Import tab asks you to confirm or dismiss.
+  - If more than 5 books disappear at once, nothing is removed: a card in Tools → Import asks you to confirm or dismiss.
   - An empty library from Hardcover is never treated as "everything removed".
 - Works for StoryGraph, Goodreads, Fable and Pagebound.
 
@@ -44,7 +44,7 @@ on StoryGraph it moves an existing entry onto one. Books you read in print or eb
 
 ### Will it overwrite my existing history on Goodreads, StoryGraph and the rest?
 Not by default. The first run is a **baseline**: it records your library and sends nothing. After that, only changes
-you make in Hardcover are sent. If you use the Import tab, keep **Skip books that are already up to date** ticked and
+you make in Hardcover are sent. If you use Tools → Import, keep **Skip books that are already up to date** ticked and
 preview first. See [Your first sync](First-Sync).
 
 ### Does it sync reviews?
@@ -92,7 +92,7 @@ error. To link them all now, use **Tools → Linked editions → Link everything
 No. Changes made on the other services aren't read or copied anywhere. Make changes in Hardcover.
 
 ### How quickly do changes show up?
-Within one poll interval, which is 5 minutes by default. Click **Sync now** on the Dashboard to check right away.
+Within one poll interval, which is 5 minutes by default. Click **Sync now** on Home to check right away.
 
 ### Do I need KOReader?
 No. Heliograph started as a port of the KOReader plugin [ShelfSync](https://github.com/Lyfts/ShelfSync), but it works

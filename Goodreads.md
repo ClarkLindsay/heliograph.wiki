@@ -38,7 +38,7 @@ each account in to Goodreads in its own Chrome window on the refresher's noVNC p
     never the admin's.
   - Users can't choose it themselves: the refresher gives any account to anyone with its token, so a free choice would
     let one person read another's Goodreads session. The admin's token is never shown to other users.
-- **Test** next to Goodreads on the Dashboard shows whether that refresher account is logged in, and which noVNC window
+- **Test login** next to Goodreads (on Home or in Settings → Services) shows whether that refresher account is logged in, and which noVNC window
   to use if it isn't.
 
 ### Option 2: paste your cookie

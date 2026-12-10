@@ -9,7 +9,7 @@ library. There are two choices.
 The setting is **First run for a newly enabled service** in Settings (`HELIOGRAPH__common__initial_sync`). Each service
 gets its own first run, so a service you turn on later doesn't resend anything to the others.
 
-## The safer way: baseline, then the Import tab
+## The safer way: baseline, then Tools → Import
 Keeping **baseline** and running an import by hand from the **Import** tab gives you more control:
 
 1. Open **Import** and choose the services and the statuses to send: Want to Read, Reading, Read, Paused, DNF.
@@ -22,7 +22,7 @@ Keeping **baseline** and running an import by hand from the **Import** tab gives
    be sent and which books have no match, without changing anything.
 4. Check the results, [link any unmatched books](Linking-and-Matching), then run it again without **Preview only**.
 
-You can download a full log (`.txt`) or a results table (`.csv`) from the Import tab. Logs are also saved in the data
+You can download a full log (`.txt`) or a results table (`.csv`) from Tools → Import. Logs are also saved in the data
 volume under `imports/`.
 
 ### What can be compared before writing
