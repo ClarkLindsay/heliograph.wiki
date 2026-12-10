@@ -26,7 +26,8 @@ Fill in one or more channels in **Settings → Alerts**, press **Save settings**
    instead. If the topic needs a login, create an access token in ntfy and put it in **ntfy access token**.
 
 ### Email
-Set **Email alerts to** and your mail provider's SMTP server:
+Set **Email alerts to**, then pick your provider under **Email provider**: it fills in the server, port and security
+and says which password to use. Pick **Other** to type them yourself; for reference:
 
 | Provider | SMTP server | Port | Security | Username / password |
 |---|---|---|---|---|
@@ -71,3 +72,12 @@ changed something). On a webhook it arrives with `level` `digest`; on ntfy at no
 
 ## Several users
 Each user sets up their own alerts and hears only about their own books and logins.
+
+## What the emails look like
+
+Alert and digest emails come in Heliograph's look: the gradient header with the app icon, a coloured badge,
+and for the digest number tiles, covers, progress bars and a chip per service. They follow your mail app's light or
+dark mode and carry a plain-text copy. The icon is attached to the email, so it always shows; book covers are
+Hardcover's pictures, so apps that block remote images (Proton, Outlook) show lettered tiles until you allow them.
+The round sender photo some apps show comes from the mail app, not the email: Gmail shows your Google photo only
+in Gmail.
