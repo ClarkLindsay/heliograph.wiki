@@ -120,6 +120,7 @@ How to set each one up: [Alerts](Alerts).
 
 | Key | Default | What it does |
 |---|---|---|
+| `push_for` | `alerts` | What notifications on your devices carry: `all`, `alerts` or `digest`. The devices themselves are turned on in **Settings → Alerts**. |
 | `ntfy_url` | | An ntfy topic URL, e.g. `https://ntfy.sh/<topic>`, for phone notifications. |
 | `ntfy_token` | | An ntfy access token, if the topic needs one. Stored encrypted. |
 | `webhook_url` | | Gets each alert as JSON; Slack and Discord webhook URLs work as they are. Stored encrypted. |

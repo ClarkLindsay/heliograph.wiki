@@ -18,6 +18,19 @@ Problems also show on the **Dashboard** as **⚠ Needs you**, whether or not ale
 ## Setting it up
 Fill in one or more channels in **Settings → Alerts**, press **Save settings**, then **Send a test alert**.
 
+### Notifications from Heliograph (no other app)
+*New in the next release.* Open Heliograph on the device, go to **Settings → Alerts** and press **Turn on for this
+device**. Do this on each device you want them on; the list there shows them all and turns any of them off.
+
+- **iPhone and iPad** (iOS 16.4 or later): in Safari, tap **Share → Add to Home Screen**, then open Heliograph from the
+  Home Screen and turn notifications on there. Safari itself can't receive them.
+- Heliograph must be opened at an `https://` address, and the server must be able to reach your browser's push service
+  (Apple, Google or Mozilla). That service carries the messages but can't read them.
+- The app's icon shows the number of open problems, where the device supports it. It's updated by each notification
+  and whenever you open Home.
+- They're for alerts only unless you change **Use notifications on your devices for**.
+- Signing out turns them off on that device.
+
 ### ntfy (a notification on your phone)
 1. Install the ntfy app ([Android](https://play.google.com/store/apps/details?id=io.heckel.ntfy) or
    [iOS](https://apps.apple.com/app/ntfy/id1625396347)) and subscribe to a topic. Anyone who knows a topic's name on
@@ -47,7 +60,8 @@ Slack reads `text` and Discord reads `content`, so their incoming-webhook URLs w
 
 ## Which channel gets what
 
-ntfy, the webhook and email each have a **Use … for** setting: **Alerts and the weekly digest** (the default),
+Each channel has a **Use … for** setting: **Alerts and the weekly digest** (the default, except for notifications on
+your devices, which start on *Alerts only*),
 **Alerts only** or **Weekly digest only**. For example, set ntfy to *Alerts only* and email to *Weekly digest only*
 to get problems on your phone and the digest in your inbox. **Send a test alert** always tries every channel, so you
 can check each one works.

@@ -93,6 +93,11 @@ The app icons (`/apple-touch-icon.png`, `/icon-512.png`, `/manifest.webmanifest`
 built-in logos under `/logos/…`) are served without
 sign-in, so Home Screen shortcuts get their icon. If you use Cloudflare Access, add a *Bypass* rule for those paths.
 
+`/sw.js`, the script behind offline use and notifications, is also served without sign-in and holds nothing private.
+Opened over https, Heliograph keeps the pages and book data it last loaded on that device, so it can open without a
+connection. Signing out there deletes them. If you lose a device, change your password to sign it out, and turn it off
+under **Settings → Alerts** to stop its notifications.
+
 ## Keeping personal settings out of git
 If you cloned the repo, put personal values in a **`docker-compose.override.yml`** next to `docker-compose.yml`. Compose
 merges it automatically, and it's already gitignored, as are `.env`, `secrets/`, `*.key` and `icons/`.
