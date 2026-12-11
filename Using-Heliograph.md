@@ -10,10 +10,12 @@ A tour of the web UI, tab by tab. These are the tabs from **0.11.0**.
 
 ### Next in your series
 For each series you've finished a book of, Home suggests the next book that's out and isn't on any of your Hardcover
-shelves, and lists books still to come. It skips novellas such as #2.5 and translations.
+shelves. It skips novellas such as #2.5 and translations.
 - A book's cover or title opens it on Hardcover.
 - **Want to read** adds the book to your Hardcover Want to Read. It then syncs to your services like any other book.
 - **Hide series** stops suggestions from that series.
+- **Release calendar** lists the next book of a series when it isn't out yet, soonest first, with a countdown. Dates
+  come from Hardcover; books without one are at the end.
 - It's worked out at most every 6 hours. **Check again** redoes it now.
 
 ## Books
