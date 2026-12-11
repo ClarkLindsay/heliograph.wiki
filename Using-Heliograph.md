@@ -15,7 +15,8 @@ shelves. It skips novellas such as #2.5 and translations.
 - **Want to read** adds the book to your Hardcover Want to Read. It then syncs to your services like any other book.
 - **Hide series** stops suggestions from that series.
 - **Release calendar** lists the next book of a series when it isn't out yet, soonest first, with a countdown. Dates
-  come from Hardcover; books without one are at the end.
+  come from Hardcover; books without one are at the end. Press its heading to fold or open it: it starts folded on a
+  phone, and each device remembers how you left it.
 - It's worked out at most every 6 hours. **Check again** redoes it now.
 
 ## Books
