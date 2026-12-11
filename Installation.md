@@ -44,13 +44,13 @@ This pulls `ghcr.io/clarklindsay/heliograph:latest`. Press Ctrl+C to stop follow
 running and starts again with Docker.
 
 ## 6. Connect your accounts
-1. Open <http://localhost:8080> (or your port) and **create your account**. The first one is the admin; open the page on
-   the machine running Heliograph to create it. See [Accounts and sign-in](Security#accounts-and-sign-in-040).
+1. Open <http://localhost:8080> (or your port) and **create your account**. The first one is the admin, and
+   creating it needs the **setup code** from the log (`docker compose logs heliograph`). See [Accounts and sign-in](Security#accounts-and-sign-in-040).
 2. Go to **Settings** and paste your **Hardcover API token** from <https://hardcover.app/account/api>. Leave out the
    `Bearer ` prefix if one is shown.
 3. Turn on the services you use and fill in their credentials. Each service page explains how to get them:
    [Goodreads](Goodreads), [StoryGraph](StoryGraph), [Fable](Fable), [Pagebound](Pagebound), [LibraryThing](LibraryThing).
-4. On the **Dashboard**, click **Test** next to each service.
+4. Press **Test login** next to each service.
 
 **Every service starts off.** Nothing is sent anywhere until you turn a service on.
 

@@ -7,13 +7,13 @@ a problem starts and one when it's gone. A problem that clears itself within a f
 | **Syncing has stopped** | A whole sync cycle fails: Hardcover can't be reached, or your Hardcover token was rejected. |
 | **&lt;Service&gt;: login failing** | A service rejects Heliograph's login, e.g. the Goodreads cookie expired or a StoryGraph cookie was signed out. Nothing goes to that service until it's fixed. |
 | **&lt;Service&gt;: N book(s) keep failing** | Books that fail on a service cycle after cycle, with their errors. Not sent while that service's login is failing (that alert covers it). Turn off with **Alert when books keep failing**. |
-| **BookOrbit: progress isn't reaching Hardcover** | The same problem as the Dashboard's BookOrbit warning ([what to do](BookOrbit#progress-stuck-on-hardcover)). |
+| **BookOrbit: progress isn't reaching Hardcover** | The same problem as Home's BookOrbit warning ([what to do](BookOrbit#progress-stuck-on-hardcover)). |
 
 A problem alerts once it has lasted **Alert once a problem has lasted this many minutes** (15 by default; 0 = at
 once). Each problem is sent once, not every cycle, and "Fixed: …" follows when it's gone. Restarting Heliograph
 doesn't repeat an alert or send a false "Fixed".
 
-Problems also show on the **Dashboard** as **⚠ Needs you**, whether or not alerts are set up.
+Problems also show on **Home** as **⚠ Needs you**, whether or not alerts are set up.
 
 ## Setting it up
 In **Settings → Alerts**, each channel folds open on its own and has a badge: *On*, *Off* or *Not set up*. Open the ones

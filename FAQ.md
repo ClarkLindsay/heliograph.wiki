@@ -75,7 +75,7 @@ As with owned books, a book taken off your Favorites list comes off only where H
 
 ### My progress went backwards on a service
 From 0.6.4 it shouldn't. If Hardcover says you're further back in a book you're still reading, Heliograph holds that
-progress instead of sending it: the services keep the further position. The Dashboard shows a banner, the Books
+progress instead of sending it: the services keep the further position. Home shows a banner, the Books
 filter has **↩ Progress went back**, and the book asks **Yes, send it** or **No, keep my services' progress**.
 - It usually means an app reset its position (an audiobook player starting from the wrong spot, say). Fix it there
   and syncing carries on as normal.
@@ -86,7 +86,7 @@ filter has **↩ Progress went back**, and the book asks **Yes, send it** or **N
 Heliograph has noted where the book stands for that service but hasn't linked it to a book there yet. A service's
 first sync only records your library; each book is found and linked the first time it changes on Hardcover. It isn't an
 error. To link them all now, use **Tools → Linked editions → Link everything** (0.8.0+). See
-[Linking and Matching](Linking-and-Matching#linking-everything-at-once-after-070).
+[Linking and Matching](Linking-and-Matching#linking-everything-at-once-080).
 
 ### If I change something on Goodreads, does it come back to Hardcover?
 No. Changes made on the other services aren't read or copied anywhere. Make changes in Hardcover.

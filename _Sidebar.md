@@ -13,6 +13,7 @@
 - [LibraryThing](LibraryThing)
 
 **Guides**
+- [Using Heliograph](Using-Heliograph)
 - [Linking and matching](Linking-and-Matching)
 - [BookOrbit](BookOrbit)
 - [Alerts](Alerts)

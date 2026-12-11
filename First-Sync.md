@@ -10,9 +10,9 @@ The setting is **First run for a newly enabled service** in Settings (`HELIOGRAP
 gets its own first run, so a service you turn on later doesn't resend anything to the others.
 
 ## The safer way: baseline, then Tools → Import
-Keeping **baseline** and running an import by hand from the **Import** tab gives you more control:
+Keeping **baseline** and running an import by hand from **Tools → Import** gives you more control:
 
-1. Open **Import** and choose the services and the statuses to send: Want to Read, Reading, Read, Paused, DNF.
+1. Open **Tools → Import** and choose the services and the statuses to send: Want to Read, Reading, Read, Paused, DNF.
 2. Leave **Skip books that are already up to date** ticked. Heliograph reads what each service already has and writes
    only what differs:
    - a book already on the right shelf, with the same rating and read dates, is skipped;
@@ -65,7 +65,7 @@ made from the reads you finished that year on Hardcover: how many books and page
 and moods, your most-read author, favorites, a few records, and how the year began and ended. The last page has
 **Share picture** for an Instagram Story. (In January it shows the year just ended, if you didn't see it in December.)
 
-It pops up once. After you close it, find it on the **Account** page under **Your year in books**, which can also
+It pops up once. After you close it, find it on the **Reading** tab under **Your year in books**, which can also
 open any other year.
 
 ## Share card (after 0.9.0)
