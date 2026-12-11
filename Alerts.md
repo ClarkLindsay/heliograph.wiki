@@ -20,7 +20,7 @@ In **Settings → Alerts**, each channel folds open on its own and has a badge: 
 you want, fill them in, press **Save settings**, then that channel's **Send a test alert**.
 
 ### Notifications from Heliograph (no other app)
-*New in the next release.* Open Heliograph on the device, go to **Settings → Alerts** and press **Turn on for this
+*From 0.11.0.* Open Heliograph on the device, go to **Settings → Alerts** and press **Turn on for this
 device**. Do this on each device you want them on; the list there shows them all and turns any of them off.
 
 - **iPhone and iPad** (iOS 16.4 or later): in Safari, tap **Share → Add to Home Screen**, then open Heliograph from the
