@@ -6,7 +6,8 @@ A tour of the web UI, tab by tab. These are the tabs from **0.11.0**.
 - **⚠ Needs you**: anything that needs your attention. Heliograph can also [send you an alert](Alerts).
 - **Services**: a login test and the linked, no-match and error counts for each one. A service's icon opens your profile
   there.
-- **Currently reading**: click a book to open it.
+- **Currently reading**: click a book to open it. After a few days of reading, each one says about when you'll finish it
+  at your pace over the last two weeks **(0.12.0+)**.
 
 ### Next in your series
 For each series you've finished a book of, Home suggests the next book that's out and isn't on any of your Hardcover
@@ -27,6 +28,7 @@ skipped. [What "recorded" means](FAQ#what-does-recorded-mean-on-the-books-tab).
 
 Click a book to open its page:
 - **Push to all services** sends its current status, progress and rating everywhere.
+- A book you've finished more than once shows each read's dates **(0.12.0+)**.
 - **Find edition…**, **Unlink** and **Skip** fix how it's linked: see [Linking and matching](Linking-and-Matching).
 - **Share card** makes [a picture of the book to share with friends](First-Sync#share-card-0100).
 - **Series** shows every numbered book in order, with your status on each and **Want to read** on the ones you don't
@@ -49,12 +51,30 @@ Occasional jobs: [importing your library](First-Sync), the
 [Hardcover cleanup and linked editions](First-Sync#tidying-up-afterwards-optional), [BookOrbit](BookOrbit), and a
 live **Log** you can filter.
 
+### Backup (0.12.0+)
+Once a day, Heliograph saves a copy of your whole Hardcover library: every book with all its reads, ratings, reviews,
+lists and notes, and what each book is linked to on your services. The last 14 days are kept, and the first of each
+month for a year, in a `backups` folder with your other data. Nothing on Hardcover is changed.
+- **Everything (JSON)** is the complete copy. **For other book apps (CSV)** uses Goodreads' layout, which most book apps
+  can import, but holds one finish date per book and whole stars only.
+- A failed backup is tried again every hour and never replaces a good one. After a few days you get an
+  [alert](Alerts).
+- Backups contain your private notes and reviews, and aren't encrypted. They never contain logins.
+- There's no restore button: a backup is for looking things up and for moving to another app.
+
+### Library checkup (0.12.0+)
+In **Hardcover cleanup**. It lists likely mistakes: a finish date before the start, a date in the future, the same read
+or book twice, reads that overlap, and books marked Read without a finish date. A book's title opens it on Hardcover,
+where you can put it right. **It's fine** stops listing one. The checkup only looks; it changes nothing.
+
 ## Settings
 Pick a section along the top. Saved secrets are never shown: leave a field blank to keep its value, or press **Clear**
 to remove it. Settings given as `HELIOGRAPH__...` environment variables show as locked. Changes apply on the next
 cycle. Every setting is in the [Settings reference](Settings-Reference).
 
 ## On your phone
+In the installed app, pull down on Home or Books to refresh **(0.12.0+)**.
+
 Open Heliograph in your phone's browser and add it to the Home Screen (iPhone: **Share → Add to Home Screen**). With an
 `https://` address it can also:
 - send [notifications](Alerts#notifications-from-heliograph-no-other-app);

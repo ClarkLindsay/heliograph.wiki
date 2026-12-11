@@ -2,12 +2,14 @@
 - Python 3.12, using the standard-library HTTP server with a JSON API, and a single-file HTML/JS UI
   (`heliograph/web_index.html`).
 - SQLite for state.
-- Dependencies: `requests`, `beautifulsoup4` and `cryptography`.
+- Dependencies: `requests`, `beautifulsoup4`, `cryptography` and `Pillow` (pictures).
 
 | Path | What's in it |
 |---|---|
 | `heliograph/engine.py` | Poll cycle, per-service locking, imports, retries |
-| `heliograph/hardcover.py` | Hardcover GraphQL client (read only) |
+| `heliograph/hardcover.py` | Hardcover GraphQL client. Syncing only reads; the few writes (Want to Read, Owned, reviews, editions, read dates) happen only from a button or an option that says so |
+| `heliograph/hardcover_login.py` | Signing in to Hardcover (OAuth device flow), and which token each request uses |
+| `heliograph/backup.py`, `checkup.py`, `notes.py`, `pace.py` | Daily backup, library checkup, notes and quotes, finish estimates |
 | `heliograph/matching.py` | Title/author similarity scoring (ported from ShelfSync, extended) |
 | `heliograph/providers/` | One module per service, all subclasses of `Provider` in `base.py` |
 | `heliograph/web.py` | JSON API, settings form spec (`SPEC`), static UI |

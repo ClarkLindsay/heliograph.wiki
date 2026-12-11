@@ -8,6 +8,8 @@ forms, so it can break when StoryGraph changes its site.
 | Paused / DNF (off by default) | paused / did-not-finish |
 | Progress | pages or % |
 | Rating | quarter stars, through the review form (your other review fields are left as they are). A rating taken off on Hardcover is cleared here **(0.10.0+)** |
+| Lists you pick | tags. A book's other tags stay **(0.12.0+)** |
+| Public notes and quotes (off by default) | your journal, for a book you're reading there **(0.12.0+)** |
 | Start and finish dates | Hardcover's dates for the read **(0.10.0+)** |
 
 ## Read dates (0.10.0+)
@@ -15,8 +17,8 @@ When a book is marked Read, StoryGraph dates the read with that day. Heliograph 
 dates** form and sets Hardcover's start and finish dates.
 
 - Heliograph only edits a read that's already there. It never adds one.
-- If you've read the book more than once, the read finished on Hardcover's finish date is the one changed; if none
-  matches, the newest.
+- If you've read the book more than once, only the read Heliograph dated before is changed. A read it can't place is left
+  alone, and the book's history says so **(0.12.0+)**.
 - A book with no finish date on Hardcover keeps whatever StoryGraph has.
 - Dates you change on Hardcover after the book was marked Read are sent too, within about an hour.
 - A book you're reading gets the start date of your read in progress on Hardcover, instead of the day it reached StoryGraph.

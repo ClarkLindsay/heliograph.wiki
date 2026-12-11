@@ -19,6 +19,9 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 | `sync_reviews` **(0.6.0+)** | `false` | Send your Hardcover review (and spoiler flag) to Goodreads, StoryGraph, Fable and Pagebound when you write or edit it. A review a service already has isn't sent again; deleting one on Hardcover deletes nothing elsewhere. The first cycle after you turn it on also sends the reviews you wrote earlier. |
 | `sync_owned` **(0.6.4+)** | `true` | Books on your Hardcover **Owned** list are marked as owned on Goodreads, StoryGraph and Pagebound. Taking one off the list unmarks it only where Heliograph marked it. |
 | `sync_favorites` **(0.6.5+)** | `true` | Books on your Hardcover **Favorites** list go to StoryGraph's favorites, your Fable **Favorites** list, and a **favorites** shelf on Goodreads and Pagebound. Taking one off the list takes it off only where Heliograph added it. |
+| `lists` **(0.12.0+)** | *(empty)* | Your other Hardcover lists to send on: each becomes a shelf on Goodreads and a tag on StoryGraph. Tick them under **Settings → Sync**. Taking a book off the list takes it off only where Heliograph put it. |
+| `sync_notes` **(0.12.0+)** | `false` | Send the notes and quotes you write on Hardcover to your StoryGraph journal: only public ones, and only those written after you turn it on. |
+| `backup` **(0.12.0+)** | `true` | A daily [backup of your Hardcover library](Using-Heliograph#backup-0120). |
 | `overwrite_reviews` **(0.6.0+)** | `false` | Also replace a *different* review you wrote on a service yourself (and BookOrbit's Personal Review). Off: those are left alone and logged. |
 | `progress_mode` | `pages` | Send progress as `pages` (mapped to the linked edition's page count) or `percent`. Audiobooks tracked by time listened are always sent as `percent` (0.4.2+). |
 | `progress_step_pages` | `1` | In pages mode, only send progress after moving at least this many pages. |
@@ -35,7 +38,7 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 ## Hardcover (`hardcover`)
 | Key | Default | What it does |
 |---|---|---|
-| `token` | *(empty)* | **Required.** API token from <https://hardcover.app/account/api>, without `Bearer `. |
+| `token` | *(empty)* | **Required.** API key from <https://hardcover.app/account/api>, without `Bearer `. The link in **Settings → Hardcover** opens that page with the needed permissions ticked **(0.12.0+)**. |
 | `home_url` | *(empty)* | **Dashboard icon link.** Blank = automatic (0.4.1+): your profile on that service, else its homepage. |
 
 ## Goodreads (`goodreads`)
