@@ -46,8 +46,8 @@ running and starts again with Docker.
 ## 6. Connect your accounts
 1. Open <http://localhost:8080> (or your port) and **create your account**. The first one is the admin, and
    creating it needs the **setup code** from the log (`docker compose logs heliograph`). See [Accounts and sign-in](Security#accounts-and-sign-in-040).
-2. Go to **Settings** and paste your **Hardcover API token** from <https://hardcover.app/account/api>. Leave out the
-   `Bearer ` prefix if one is shown.
+2. Go to **Settings → Hardcover** and press **Sign in with Hardcover (0.12.0+)**, then approve the code on Hardcover.
+   Or paste an **API key** from <https://hardcover.app/account/api>, without the `Bearer ` prefix if one is shown.
 3. Turn on the services you use and fill in their credentials. Each service page explains how to get them:
    [Goodreads](Goodreads), [StoryGraph](StoryGraph), [Fable](Fable), [Pagebound](Pagebound), [LibraryThing](LibraryThing).
 4. Press **Test login** next to each service.

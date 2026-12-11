@@ -38,7 +38,9 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 ## Hardcover (`hardcover`)
 | Key | Default | What it does |
 |---|---|---|
-| `token` | *(empty)* | **Required.** API key from <https://hardcover.app/account/api>, without `Bearer `. The link in **Settings → Hardcover** opens that page with the needed permissions ticked **(0.12.0+)**. |
+| *(sign-in)* **(0.12.0+)** | — | **Sign in with Hardcover**: approve a code on Hardcover, and it renews itself. End it with **Sign out**, or under Authorized Apps on Hardcover. |
+| `client_id` **(0.12.0+)** | *(empty)* | Only for forks: your own Hardcover developer app, instead of Heliograph's. |
+| `token` | *(empty)* | Needed only if you don't sign in. API key from <https://hardcover.app/account/api>, without `Bearer `. The link in **Settings → Hardcover** opens that page with the needed permissions ticked **(0.12.0+)**. |
 | `home_url` | *(empty)* | **Dashboard icon link.** Blank = automatic (0.4.1+): your profile on that service, else its homepage. |
 
 ## Goodreads (`goodreads`)
