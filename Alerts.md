@@ -25,6 +25,8 @@ device**. Do this on each device you want them on; the list there shows them all
 
 - **iPhone and iPad** (iOS 16.4 or later): in Safari, tap **Share → Add to Home Screen**, then open Heliograph from the
   Home Screen and turn notifications on there. Safari itself can't receive them.
+- **Brave** on a computer or Android: if you get *"Registration failed - push service error"*, open
+  `brave://settings/privacy`, turn on **Use Google services for push messaging**, restart Brave and try again.
 - Heliograph must be opened at an `https://` address, and the server must be able to reach your browser's push service
   (Apple, Google or Mozilla). That service carries the messages but can't read them.
 - The app's icon shows the number of open problems, where the device supports it. It's updated by each notification
