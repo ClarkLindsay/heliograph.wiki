@@ -29,6 +29,8 @@ Click a book to open its page:
 - **Push to all services** sends its current status, progress and rating everywhere.
 - **Find edition…**, **Unlink** and **Skip** fix how it's linked: see [Linking and matching](Linking-and-Matching).
 - **Share card** makes [a picture for an Instagram Story](First-Sync#share-card-after-090).
+- **Series** shows every numbered book in order, with your status on each and **Want to read** on the ones you don't
+  have. **Author** has a short biography and how many of their books are on your shelves. Both link to Hardcover.
 - **Similar books** lists Hardcover's similar books, leaving out those on your shelves and in the same series.
   A cover or title opens the book there.
 - **History**, at the bottom, lists what was sent to each service and when, and anything that failed. A failure
