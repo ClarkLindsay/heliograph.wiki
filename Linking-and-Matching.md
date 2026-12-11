@@ -35,7 +35,7 @@ download, nothing sent anywhere.
 ## The right edition: language and format (0.3.0+)
 StoryGraph, Goodreads and Fable say which language and format each edition is, and Heliograph uses that:
 - **Language:** only editions in your **Preferred edition language** (Settings, default English; leave it blank to
-  allow any) are linked. A Slovak paperback with the same title won't be picked for an English book.
+  allow any) are linked. A translation with the same title won't be picked.
 - **Format follows your Hardcover edition:**
   - **Read** (print or ebook in Hardcover): audiobook editions are avoided, unless you turn off
     **Avoid audiobook editions**.

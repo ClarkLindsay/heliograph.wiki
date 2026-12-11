@@ -5,7 +5,7 @@ before 0.6.1), and they only write when you press **Apply**:
 - **Reading dates from Goodreads** (0.5.0+) fills in missing start dates. See
   [the question below](#hardcover-has-my-finish-dates-but-not-my-start-dates).
 - **Hardcover editions** (0.3.0+; on the Import tab before 0.5.0) changes a book's edition, for example from a
-  translation to the English edition. See
+  translation to an edition in your language. See
   [Linking and matching](Linking-and-Matching#fixing-the-edition-in-hardcover-itself).
 
 From 0.6.4, **Tools → BookOrbit → Mark as owned** also adds your BookOrbit books to your Hardcover **Owned** list,

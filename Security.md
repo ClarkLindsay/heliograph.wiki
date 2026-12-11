@@ -91,7 +91,7 @@ The UI is **plain HTTP**. Use it on your home network only, or put it behind a r
 
 The app icons (`/apple-touch-icon.png`, `/icon-512.png`, `/manifest.webmanifest`, `/icons/…`, and from 0.7.0 the
 built-in logos under `/logos/…`) are served without
-sign-in, so Home Screen shortcuts get their icon. If you use Cloudflare Access, add a *Bypass* rule for those paths.
+sign-in, so Home Screen shortcuts get their icon. If your proxy adds its own sign-in (Cloudflare Access, for example), let those paths through without it.
 
 `/sw.js`, the script behind offline use and notifications, is also served without sign-in and holds nothing private.
 Opened over https, Heliograph keeps the pages and book data it last loaded on that device, so it can open without a

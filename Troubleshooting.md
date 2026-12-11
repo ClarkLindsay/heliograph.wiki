@@ -31,7 +31,7 @@ docker compose run --rm heliograph python -m heliograph --check
 | Goodreads refresher: *"several accounts"* (HTTP 400) or *"unknown account"* (404) | Set **Cookie refresher account** to a name from the refresher's `ACCOUNTS`, or have the admin assign you one under **Users**. |
 | Can't reach it from another device | It only listens on `127.0.0.1` by default. See [Using the web UI from other devices](Security#using-the-web-ui-from-other-devices). |
 | *"<Service> is busy with …"* **(0.2.0+)** | That service is in use by an import or a sync, or waiting on the Goodreads cookie refresher. Wait a moment. Other services aren't affected. |
-| Pages take seconds to appear on a computer (fine on a phone) | Turn on the browser's **Use graphics acceleration when available** (Chrome/Brave: Settings → System) and relaunch it. Without it, the desktop layout is drawn in software. Requests slower than half a second are logged (`docker logs heliograph`, *"Slow request"*), which shows whether the server is the slow part. |
+| Pages are slow to appear on a computer | Turn on the browser's **Use graphics acceleration when available** (in Chrome-based browsers: Settings → System) and relaunch it. Without it, the desktop layout is drawn in software. Requests slower than half a second are logged (`docker logs heliograph`, *"Slow request"*), which shows whether the server is the slow part. |
 | Old favicon still showing | Browsers cache favicons. Hard-refresh with Ctrl+F5. |
 
 ## Services
@@ -42,7 +42,7 @@ docker compose run --rm heliograph python -m heliograph --check
 | Goodreads: *pausing after a WAF challenge* **(0.2.0+)** | Rare from 0.8.0: it means three spaced-out retries and the refresher all failed. Heliograph backs off for the cool-down period, then carries on. |
 | Goodreads refresher: HTTP 401 / 404 / 503 | 401: the token doesn't match `REFRESHER_AUTH_TOKEN`. 404: check the URL. 503: the refresher's browser isn't logged in (log in through its noVNC page). |
 | StoryGraph: auth errors | Copy fresh `_storygraph_session` and `remember_user_token` cookies. |
-| StoryGraph: an import re-sends every Read book, or *didn't confirm the edition switch* on a Read book | StoryGraph changed the status button on its book pages (seen in December 2026), and 0.9.0 and older no longer recognize **Read** there. Fixed in 0.10.0: update. |
+| StoryGraph: an import re-sends every Read book, or *didn't confirm the edition switch* on a Read book | StoryGraph changed the status button on its book pages, and 0.9.0 and older no longer recognize **Read** there. Fixed in 0.10.0: update. |
 | StoryGraph / Fable: *read dates for '…' not saved* **(after 0.9.0)** | The book was marked Read, but the service didn't take its dates. Run an [import](First-Sync#what-can-be-compared-before-writing) for that service later to send them again. If it keeps happening on StoryGraph, its dates form has probably changed. |
 | *…has no rating on Hardcover any more, but its rating on … couldn't be removed from here* **(after 0.9.0)** | You took the rating off on Hardcover and the service kept its copy. Always the case on Fable; on Pagebound it means the review has text, which Heliograph won't delete. Remove the rating on that service yourself. The line appears once per book. |
 | Fable / Pagebound: can't log in | Accounts made with Google or Apple sign-in need a password set on that service first. |

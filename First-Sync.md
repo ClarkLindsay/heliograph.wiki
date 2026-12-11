@@ -60,23 +60,23 @@ looks off:
 - **BookOrbit:** only if you use [BookOrbit](BookOrbit).
 
 ## Your year in books (after 0.9.0)
-Each December, Heliograph greets you with your year in books: a story you tap through, like Spotify Wrapped. It's
+Each December, Heliograph greets you with your year in books: a set of pages you tap through. It's
 made from the reads you finished that year on Hardcover: how many books and pages, your busiest months, top genres
 and moods, your most-read author, favorites, a few records, and how the year began and ended. The last page has
-**Share picture** for an Instagram Story. (In January it shows the year just ended, if you didn't see it in December.)
+**Share picture**, so you can show your friends. (In January it shows the year just ended, if you didn't see it in December.)
 
 It pops up once. After you close it, find it on the **Reading** tab under **Your year in books**, which can also
 open any other year.
 
 ## Share card (after 0.9.0)
-In **Books**, open a book and press **Share card**. You get a 1080×1920 picture, sized for an Instagram Story:
+In **Books**, open a book and press **Share card**. You get a tall picture to share with your friends:
 the cover, your stars, the title and author, when you finished it (or started, if you're reading it) and the start of
 your review. A review marked as having spoilers is left off. The picture is made on your own server from Hardcover's
 data, and nothing is posted anywhere.
 
-- **On a phone** the card opens inside Heliograph. Press **Save / Share…** and choose **Save Image** to put it in
-  Photos, or pick Instagram right there. **Close** takes you back to the book. (Over plain http the share button isn't
-  offered: press and hold the picture, then **Save to Photos**.)
+- **On a phone** the card opens inside Heliograph. Press **Save / Share…** to save it or send it to another
+  app. **Close** takes you back to the book. (Over plain http the share button isn't offered: press and hold the
+  picture to save it.)
 - **On a computer** it downloads as a PNG.
 
 ## Health check (after 0.9.0)

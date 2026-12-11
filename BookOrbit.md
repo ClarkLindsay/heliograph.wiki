@@ -49,7 +49,7 @@ Fields you've **locked** in BookOrbit are never changed.
   - searches Hardcover and shows the matcher's verdict on each result, with covers;
   - or paste a Hardcover **book** URL, slug or id (Heliograph picks the edition by the rules above), or an **edition**
     URL or `edition:<id>` (that exact edition is used).
-- **Not on Hardcover: set aside** is for books Hardcover doesn't have (a digital-only Kickstarter release, say). Scans
+- **Not on Hardcover: set aside** is for books Hardcover doesn't have (some self-published or digital-only releases, for example). Scans
   skip them from then on, even a full recheck. **Check it again** brings one back.
 - **Links to compare:** each book links to itself in **BookOrbit ↗**, to the Hardcover book it's **linked now ↗**
   (when that's being replaced) and to the **proposed** one.
@@ -82,7 +82,7 @@ To keep up with books you add later, turn on **Your BookOrbit books are copies y
 (off by default). It checks every 6 hours.
 
 ### Cover shapes (after 0.9.0)
-Covers of mixed shapes show as tiles of mixed heights on a Kobo and in BookOrbit's grids. **Cover shapes** (its own
+Covers of mixed shapes show as tiles of mixed heights on an e-reader and in BookOrbit's grids. **Cover shapes** (its own
 card on the BookOrbit tab) makes every audiobook cover square and gives every ebook cover one shape.
 
 - The ebook shape is the one most of your ebook covers already have. To pick one yourself, type it as width:height,

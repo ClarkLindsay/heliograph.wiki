@@ -106,6 +106,5 @@ Each user sets up their own alerts and hears only about their own books and logi
 Alert and digest emails come in Heliograph's look: the gradient header with the app icon, a coloured badge,
 and for the digest number tiles, covers, progress bars and a chip per service. They follow your mail app's light or
 dark mode and carry a plain-text copy. The icon is attached to the email, so it always shows; book covers are
-Hardcover's pictures, so apps that block remote images (Proton, Outlook) show lettered tiles until you allow them.
-The round sender photo some apps show comes from the mail app, not the email: Gmail shows your Google photo only
-in Gmail.
+Hardcover's pictures, so apps that block remote images show lettered tiles until you allow them.
+Any sender photo comes from your mail app, not from Heliograph.

@@ -49,17 +49,16 @@ each account in to Goodreads in its own Chrome window on the refresher's noVNC p
 You'll have to do this again whenever the cookie expires.
 
 ## Avoiding WAF challenges
-A WAF challenge is Goodreads (Amazon's AWS WAF) asking "are you a bot?", as an HTTP 202 with no page. Tested on a real
-account: it challenges **single requests** once traffic has run steadily for a minute or so, and the next request a
-few seconds later goes through **with the same cookie**. It isn't a block on your cookie or your address. Asking the
+A WAF challenge is Goodreads (Amazon's AWS WAF) asking "are you a bot?", as an HTTP 202 with no page. It
+usually challenges **single requests** once traffic has run steadily for a minute or so, and the next request a few
+seconds later goes through **with the same cookie**. It isn't a block on your cookie or your address. Asking the
 cookie refresher doesn't help with it: the refresher hands back the same bot-check token.
 
 **(0.8.0+)** So Heliograph:
 
 - **Uses addresses the bot check leaves alone.** Book pages load from `/book/show/<id>.xml`, which serves the same
-  page; under load, 40 of 90 plain book pages were challenged and none of 90 `.xml` ones. A book's first search and
-  ISBN lookups go to Goodreads' autocomplete (what its search box asks as you type): none of 45 challenged, against
-  18 of 45 searches. An ISBN hit there counts only if the book page shows that ISBN. Later searches for a book, and
+  page but is rarely challenged. A book's first search and ISBN lookups go to Goodreads' autocomplete (what its search
+  box asks as you type), for the same reason. An ISBN hit there counts only if the book page shows that ISBN. Later searches for a book, and
   **Find edition…**, still use the search page, which lists more results. If Goodreads ever stops serving the `.xml`
   page, Heliograph goes back to the plain one by itself.
 - **Waits and retries.** A challenged request is sent again after 10 s, 30 s, then 60 s, with its search terms or
