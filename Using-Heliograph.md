@@ -11,6 +11,7 @@ A tour of the web UI, tab by tab. These are the tabs from **0.11.0**.
 ### Next in your series
 For each series you've finished a book of, Home suggests the next book that's out and isn't on any of your Hardcover
 shelves, and lists books still to come. It skips novellas such as #2.5 and translations.
+- A book's cover or title opens it on Hardcover.
 - **Want to read** adds the book to your Hardcover Want to Read. It then syncs to your services like any other book.
 - **Hide series** stops suggestions from that series.
 - It's worked out at most every 6 hours. **Check again** redoes it now.
@@ -26,6 +27,7 @@ Click a book to open its page:
 - **Find edition…**, **Unlink** and **Skip** fix how it's linked: see [Linking and matching](Linking-and-Matching).
 - **Share card** makes [a picture for an Instagram Story](First-Sync#share-card-after-090).
 - **Similar books** lists Hardcover's similar books, leaving out those on your shelves and in the same series.
+  A cover or title opens the book there.
 - **History**, at the bottom, lists what was sent to each service and when, and anything that failed. A failure
   retried every cycle shows once, with a count. The last 100 entries are kept.
 
