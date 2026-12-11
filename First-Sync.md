@@ -30,12 +30,12 @@ volume under `imports/`.
 |---|---|---|---|---|---|
 | Shelf / status | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Rating | ✓ (when shown on the page) | ✓ | ✓ | | |
-| Finish date | ✓ | ✓ (after 0.9.0) | ✓ (after 0.9.0) | ✓ | ✓ |
-| Start date | | ✓ (after 0.9.0) | ✓ (after 0.9.0) | ✓ (after 0.9.0) | |
+| Finish date | ✓ | ✓ (0.10.0+) | ✓ (0.10.0+) | ✓ | ✓ |
+| Start date | | ✓ (0.10.0+) | ✓ (0.10.0+) | ✓ (0.10.0+) | |
 
 Anything a service can't read back is assumed correct when the book is already on the right shelf.
 
-**Filling in missing dates (after 0.9.0).** Books that were on StoryGraph, Fable or Pagebound before Heliograph sent
+**Filling in missing dates (0.10.0+).** Books that were on StoryGraph, Fable or Pagebound before Heliograph sent
 dates there have no start date, and on StoryGraph and Fable their finish date is the day they were shelved. Run an
 import for those services with only **Read** ticked: the books whose dates differ from Hardcover's are re-sent, and
 the rest are skipped. A book with no finish date on Hardcover keeps the dates the service has.
@@ -59,7 +59,7 @@ looks off:
   that every book is linked to the right edition (not an audiobook or a translation) and fixes the ones that aren't.
 - **BookOrbit:** only if you use [BookOrbit](BookOrbit).
 
-## Your year in books (after 0.9.0)
+## Your year in books (0.10.0+)
 Each December, Heliograph greets you with your year in books: a set of pages you tap through. It's
 made from the reads you finished that year on Hardcover: how many books and pages, your busiest months, top genres
 and moods, your most-read author, favorites, a few records, and how the year began and ended. The last page has
@@ -68,7 +68,7 @@ and moods, your most-read author, favorites, a few records, and how the year beg
 It pops up once. After you close it, find it on the **Reading** tab under **Your year in books**, which can also
 open any other year.
 
-## Share card (after 0.9.0)
+## Share card (0.10.0+)
 In **Books**, open a book and press **Share card**. You get a tall picture to share with your friends:
 the cover, your stars, the title and author, when you finished it (or started, if you're reading it) and the start of
 your review. A review marked as having spoilers is left off. The picture is made on your own server from Hardcover's
@@ -79,14 +79,14 @@ data, and nothing is posted anywhere.
   picture to save it.)
 - **On a computer** it downloads as a PNG.
 
-## Health check (after 0.9.0)
+## Health check (0.10.0+)
 **Tools → Health check** reads what each service holds for every book linked there and compares it with Hardcover:
 
 - the shelf;
 - the rating, including one still on a service after you took it off Hardcover (Pagebound's rating is read from your
   reading list; Goodreads only when its page shows it);
 - the start and finish dates of finished books, where the service keeps them;
-- the start date of a book you're reading (after 0.9.0).
+- the start date of a book you're reading (0.10.0+).
 
 Tick the services to check and press **Check**. Every book is read, so it takes a while: Goodreads alone is several
 seconds a book, and you can **Stop** at any time. Each difference is listed under its book, and the ones Heliograph can

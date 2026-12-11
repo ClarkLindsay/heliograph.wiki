@@ -28,7 +28,7 @@ skipped. [What "recorded" means](FAQ#what-does-recorded-mean-on-the-books-tab).
 Click a book to open its page:
 - **Push to all services** sends its current status, progress and rating everywhere.
 - **Find edition…**, **Unlink** and **Skip** fix how it's linked: see [Linking and matching](Linking-and-Matching).
-- **Share card** makes [a picture of the book to share with friends](First-Sync#share-card-after-090).
+- **Share card** makes [a picture of the book to share with friends](First-Sync#share-card-0100).
 - **Series** shows every numbered book in order, with your status on each and **Want to read** on the ones you don't
   have. **Author** has a short biography and how many of their books are on your shelves. Both link to Hardcover.
 - **Similar books** lists Hardcover's similar books, leaving out those on your shelves and in the same series.
@@ -41,11 +41,11 @@ Click a book to open its page:
   Set the goal itself on Hardcover.
 - **Reading stats**: books, pages, hours listened, average rating, days a book, top authors and genres, and books
   finished by month or year. Pick 30 days, 12 months, this year, last year, all time or your own dates.
-- **Your year in books**: see [Your year in books](First-Sync#your-year-in-books-after-090).
+- **Your year in books**: see [Your year in books](First-Sync#your-year-in-books-0100).
 
 ## Tools
 Occasional jobs: [importing your library](First-Sync), the
-[health check](First-Sync#health-check-after-090),
+[health check](First-Sync#health-check-0100),
 [Hardcover cleanup and linked editions](First-Sync#tidying-up-afterwards-optional), [BookOrbit](BookOrbit), and a
 live **Log** you can filter.
 

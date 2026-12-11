@@ -7,10 +7,10 @@ forms, so it can break when StoryGraph changes its site.
 | Want to Read / Currently Reading / Read | to-read / currently-reading / read |
 | Paused / DNF (off by default) | paused / did-not-finish |
 | Progress | pages or % |
-| Rating | quarter stars, through the review form (your other review fields are left as they are). A rating taken off on Hardcover is cleared here **(after 0.9.0)** |
-| Start and finish dates | Hardcover's dates for the read **(after 0.9.0)** |
+| Rating | quarter stars, through the review form (your other review fields are left as they are). A rating taken off on Hardcover is cleared here **(0.10.0+)** |
+| Start and finish dates | Hardcover's dates for the read **(0.10.0+)** |
 
-## Read dates (after 0.9.0)
+## Read dates (0.10.0+)
 When a book is marked Read, StoryGraph dates the read with that day. Heliograph then opens the read's own **edit read
 dates** form and sets Hardcover's start and finish dates.
 

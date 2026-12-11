@@ -7,10 +7,10 @@ it can sign in again when the session expires.
 | Want to Read / Currently Reading / Read | Want to Read / Currently Reading / Finished |
 | DNF (off by default) | Did Not Finish (Fable has no Paused list) |
 | Progress | pages or % |
-| Rating | as-is. A rating taken off on Hardcover can't be removed on Fable from here: the log asks you to **(after 0.9.0)** |
-| Start and finish dates | Hardcover's dates for the read **(after 0.9.0)** |
+| Rating | as-is. A rating taken off on Hardcover can't be removed on Fable from here: the log asks you to **(0.10.0+)** |
+| Start and finish dates | Hardcover's dates for the read **(0.10.0+)** |
 
-## Read dates (after 0.9.0)
+## Read dates (0.10.0+)
 A book marked Read is sent with Hardcover's start and finish dates, the way Fable's own **Edit read dates** sends
 them. Up to 0.9.0, Fable only had the day the book reached its Finished list and no start date, so its year chart
 could put a book in the wrong month or leave it out.

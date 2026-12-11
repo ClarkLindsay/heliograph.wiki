@@ -81,7 +81,7 @@ your Hardcover library isn't on your services either, so it's skipped too.
 To keep up with books you add later, turn on **Your BookOrbit books are copies you own…** in Settings → BookOrbit
 (off by default). It checks every 6 hours.
 
-### Cover shapes (after 0.9.0)
+### Cover shapes (0.10.0+)
 Covers of mixed shapes show as tiles of mixed heights on an e-reader and in BookOrbit's grids. **Cover shapes** (its own
 card on the BookOrbit tab) makes every audiobook cover square and gives every ebook cover one shape.
 

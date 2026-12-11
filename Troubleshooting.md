@@ -43,15 +43,15 @@ docker compose run --rm heliograph python -m heliograph --check
 | Goodreads refresher: HTTP 401 / 404 / 503 | 401: the token doesn't match `REFRESHER_AUTH_TOKEN`. 404: check the URL. 503: the refresher's browser isn't logged in (log in through its noVNC page). |
 | StoryGraph: auth errors | Copy fresh `_storygraph_session` and `remember_user_token` cookies. |
 | StoryGraph: an import re-sends every Read book, or *didn't confirm the edition switch* on a Read book | StoryGraph changed the status button on its book pages, and 0.9.0 and older no longer recognize **Read** there. Fixed in 0.10.0: update. |
-| StoryGraph / Fable: *read dates for '…' not saved* **(after 0.9.0)** | The book was marked Read, but the service didn't take its dates. Run an [import](First-Sync#what-can-be-compared-before-writing) for that service later to send them again. If it keeps happening on StoryGraph, its dates form has probably changed. |
-| *…has no rating on Hardcover any more, but its rating on … couldn't be removed from here* **(after 0.9.0)** | You took the rating off on Hardcover and the service kept its copy. Always the case on Fable; on Pagebound it means the review has text, which Heliograph won't delete. Remove the rating on that service yourself. The line appears once per book. |
+| StoryGraph / Fable: *read dates for '…' not saved* **(0.10.0+)** | The book was marked Read, but the service didn't take its dates. Run an [import](First-Sync#what-can-be-compared-before-writing) for that service later to send them again. If it keeps happening on StoryGraph, its dates form has probably changed. |
+| *…has no rating on Hardcover any more, but its rating on … couldn't be removed from here* **(0.10.0+)** | You took the rating off on Hardcover and the service kept its copy. Always the case on Fable; on Pagebound it means the review has text, which Heliograph won't delete. Remove the rating on that service yourself. The line appears once per book. |
 | Fable / Pagebound: can't log in | Accounts made with Google or Apple sign-in need a password set on that service first. |
 | LibraryThing: Cloudflare errors | Wait and retry, or set **User-Agent override**. |
 
 ## Books
 | Symptom | Fix |
 |---|---|
-| A book marked Read takes 10 minutes to reach your services **(after 0.9.0)** | That's the wait for slips (Settings → *Wait before sending a book marked Read*; `0` sends it at once). **Push to all services** sends it now. |
+| A book marked Read takes 10 minutes to reach your services **(0.10.0+)** | That's the wait for slips (Settings → *Wait before sending a book marked Read*; `0` sends it at once). **Push to all services** sends it now. |
 | A book shows ⚑ **no match** | Open it in Books, then **Find edition…** and **Use this**, then **Push current status now**. See [Linking and matching](Linking-and-Matching). |
 | Search finds nothing, but works without the author | Fixed in **0.2.0** for Pagebound. On older versions, remove the author from the search box. |
 | A change didn't reach a service | Look at the book's chip for that service. An error is shown there. Failed pushes are retried every cycle for up to 7 days. |

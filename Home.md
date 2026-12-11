@@ -15,7 +15,7 @@ BookOrbit library's Hardcover links right and copies your ratings and reviews in
 ## Guides
 - **[Using Heliograph](Using-Heliograph)**: a tour of the web UI, installing it on your phone, and app keys.
 - **[Linking and matching](Linking-and-Matching)**: how books are matched, and how to fix the ones that aren't.
-- **[Health check](First-Sync#health-check-after-090)** (Tools → Health check): compare every service with Hardcover and put right what differs.
+- **[Health check](First-Sync#health-check-0100)** (Tools → Health check): compare every service with Hardcover and put right what differs.
 - **Optional tools** (the **Tools** tab): [Hardcover cleanup and linked editions](First-Sync#tidying-up-afterwards-optional),
   and **[BookOrbit](BookOrbit)** if you use it.
 - **[Settings reference](Settings-Reference)**: every setting, its default and its environment variable.
