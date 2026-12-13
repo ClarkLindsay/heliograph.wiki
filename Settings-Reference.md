@@ -11,7 +11,7 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 | Key | Default | What it does |
 |---|---|---|
 | `poll_interval_minutes` | `5` | How often Hardcover is checked for changes (minimum 1). |
-| `initial_sync` | `baseline` | First run for a newly enabled service: `baseline` records and sends nothing, `import_all` sends everything. See [Your first sync](First-Sync). |
+| `initial_sync` | `baseline` | What a service you turn on gets first: `baseline` records your library and sends nothing, `import_all` sends everything. At the bottom of **Settings → Services**, as **When you turn on a service**. See [Your first sync](First-Sync). |
 | `sync_want_to_read` | `true` | Send Want to Read books. |
 | `sync_paused_dnf` | `false` | Send Paused and Did Not Finish (only to services that support them). |
 | `sync_ratings` | `true` | Send your rating when a book is marked Read, and when it changes later. |
@@ -19,9 +19,9 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 | `sync_reviews` **(0.6.0+)** | `false` | Send your Hardcover review (and spoiler flag) to Goodreads, StoryGraph, Fable and Pagebound when you write or edit it. A review a service already has isn't sent again; deleting one on Hardcover deletes nothing elsewhere. The first cycle after you turn it on also sends the reviews you wrote earlier. |
 | `sync_owned` **(0.6.4+)** | `true` | Books on your Hardcover **Owned** list are marked as owned on Goodreads, StoryGraph and Pagebound. Taking one off the list unmarks it only where Heliograph marked it. |
 | `sync_favorites` **(0.6.5+)** | `true` | Books on your Hardcover **Favorites** list go to StoryGraph's favorites, your Fable **Favorites** list, and a **favorites** shelf on Goodreads and Pagebound. Taking one off the list takes it off only where Heliograph added it. |
-| `lists` **(0.12.0+)** | *(empty)* | Your other Hardcover lists to send on: each becomes a shelf on Goodreads and a tag on StoryGraph. Tick them under **Settings → Sync**. Taking a book off the list takes it off only where Heliograph put it. |
+| `lists` **(0.12.0+)** | *(empty)* | Your other Hardcover lists to send on: each becomes a shelf on Goodreads and Pagebound **(Pagebound 0.13.0+)** and a tag on StoryGraph. Tick them under **Settings → Sync**, or tick **All my lists** (`*`) to send every list, including ones you make later **(0.13.0+)**. Taking a book off the list takes it off only where Heliograph put it. A list named like a reading status, such as *Paused* or *Read*, isn't sent: its books already go to each service's shelf for that status **(0.13.0+)**. On Pagebound, a list called **TBR** or **To Be Read** moves its Want to Read books from *Interested* to Pagebound's own *TBR* shelf **(0.13.0+)**. |
 | `sync_notes` **(0.12.0+)** | `false` | Send the notes and quotes you write on Hardcover to your StoryGraph journal: only public ones, and only those written after you turn it on. |
-| `backup` **(0.12.0+)** | `true` | A daily [backup of your Hardcover library](Using-Heliograph#backup-0120). |
+| `backup` **(0.12.0+)** | `true` | A daily [backup of your Hardcover library](Using-Heliograph#backup-0120). Turned on and off in **Tools → Backup** **(0.13.0+)**. |
 | `overwrite_reviews` **(0.6.0+)** | `false` | Also replace a *different* review you wrote on a service yourself (and BookOrbit's Personal Review). Off: those are left alone and logged. |
 | `progress_mode` | `pages` | Send progress as `pages` (mapped to the linked edition's page count) or `percent`. Audiobooks tracked by time listened are always sent as `percent` (0.4.2+). |
 | `progress_step_pages` | `1` | In pages mode, only send progress after moving at least this many pages. |
@@ -33,7 +33,7 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 | `preferred_language` **(0.3.0+)** | `English` | Only link editions in this language where the service says (StoryGraph, Goodreads, Fable). Blank = any. Also used by the Hardcover editions cleanup. |
 | `avoid_audiobooks` **(0.3.0+)** | `true` | For books you *read* in Hardcover, never link an audiobook edition. Books you *listened* to get audiobook editions regardless. |
 | `remove_from_services` **(0.3.0+)** | `off` | When you remove a book from your Hardcover library: `off` does nothing; `want` removes it from your services if it was on Want to Read; `all` removes it whatever its status, including ratings and reviews there. See [FAQ](FAQ#if-i-remove-a-book-from-hardcover-is-it-removed-from-my-other-services). |
-| `verbose_logging` | `false` | Log every book checked on every cycle (very chatty). |
+| `verbose_logging` | `false` | Log every book checked on every cycle (very chatty). Turned on and off in **Tools → Log** **(0.13.0+)**. |
 
 ## Hardcover (`hardcover`)
 | Key | Default | What it does |

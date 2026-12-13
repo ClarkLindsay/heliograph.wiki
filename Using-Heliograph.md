@@ -68,7 +68,7 @@ or book twice, reads that overlap, and books marked Read without a finish date. 
 where you can put it right. **It's fine** stops listing one. The checkup only looks; it changes nothing.
 
 ## Settings
-Pick a section along the top. Saved secrets are never shown: leave a field blank to keep its value, or press **Clear**
+Pick a section along the top, or type in **Search settings** to find one wherever it is **(0.13.0+)**. Saved secrets are never shown: leave a field blank to keep its value, or press **Clear**
 to remove it. Settings given as `HELIOGRAPH__...` environment variables show as locked. Changes apply on the next
 cycle. Every setting is in the [Settings reference](Settings-Reference).
 

@@ -6,7 +6,7 @@ library. There are two choices.
 | **baseline** (default) | Records your library as it is now and **pushes nothing**. Only *later* changes are sent. | You've already imported your history into that service, or you only care about books from now on. |
 | **import_all** | Pushes your whole library to the service. | The service is new or empty, and you want everything copied over. |
 
-The setting is **First run for a newly enabled service** in Settings (`HELIOGRAPH__common__initial_sync`). Each service
+The setting is **When you turn on a service**, at the bottom of **Settings → Services** (`HELIOGRAPH__common__initial_sync`). Each service
 gets its own first run, so a service you turn on later doesn't resend anything to the others.
 
 ## The safer way: baseline, then Tools → Import

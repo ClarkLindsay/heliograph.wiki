@@ -9,6 +9,7 @@ Pagebound is synced through **the same API its own website uses**, signed in wit
 | Rating | half stars (rounded down). A rating taken off on Hardcover is removed here, unless its review has text **(0.10.0+)** |
 | Start and finish dates | Hardcover's dates for the read (start date from **0.6.6**; before that, only the finish date). Books shelved earlier have no start date: an [import](First-Sync#what-can-be-compared-before-writing) fills them in. Dates changed on Hardcover later are sent within about an hour, and a book you're reading gets Hardcover's start date instead of today's **(0.10.0+)** |
 | Owned / Favorites | owned flag / a *favorites* shelf (0.6.4+ / 0.6.5+) |
+| Your other lists, if you send them **(0.13.0+)** | a shelf of the same name. A list called **TBR** or **To Be Read** is different: its Want to Read books go to Pagebound's own *TBR* shelf instead of *Interested*. Books you're reading or have read keep their own shelf. See [`lists`](Settings-Reference#sync-behaviour-common) |
 
 ## Credentials
 Enter your Pagebound **email** and **password** in Settings.

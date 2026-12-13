@@ -2,7 +2,7 @@ Start with the log. It usually says what's wrong:
 ```sh
 docker compose logs -f heliograph
 ```
-Turn on **Verbose logging** in Settings to see every book checked on every cycle. To test all your logins at once:
+Turn on **Verbose logging** in **Tools → Log** to see every book checked on every cycle. To test all your logins at once:
 ```sh
 docker compose run --rm heliograph python -m heliograph --check
 ```
