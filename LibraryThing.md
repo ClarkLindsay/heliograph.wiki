@@ -9,6 +9,7 @@ reading dates. It uses an unofficial app sign-in endpoint and website pages.
 | Read | your read collection + finish date (Hardcover's) |
 | Rating | half stars (rounded down) |
 | Progress, Paused, DNF | not sent |
+| Your other lists, if you send them **(0.13.0+)** | the collection of the same name, such as *Wishlist* or one you made. Heliograph doesn't make collections: make it on LibraryThing first, and the log tells you if one is missing. See [`lists`](Settings-Reference#sync-behaviour-common) |
 
 Books not yet in your library are added.
 

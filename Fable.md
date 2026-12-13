@@ -9,6 +9,7 @@ it can sign in again when the session expires.
 | Progress | pages or % |
 | Rating | as-is. A rating taken off on Hardcover can't be removed on Fable from here: the log asks you to **(0.10.0+)** |
 | Start and finish dates | Hardcover's dates for the read **(0.10.0+)** |
+| Your other lists, if you send them **(0.13.0+)** | your own Fable list of the same name, made the first time. Like Fable's other lists, it's public. See [`lists`](Settings-Reference#sync-behaviour-common) |
 
 ## Read dates (0.10.0+)
 A book marked Read is sent with Hardcover's start and finish dates, the way Fable's own **Edit read dates** sends
