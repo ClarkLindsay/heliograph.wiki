@@ -91,9 +91,11 @@ shelves** to send every one, including ones you make later. Each shelf becomes a
 - A book BookOrbit hasn't linked to Hardcover is left out. The [BookOrbit tool](#tools--bookorbit) links them.
 - **Smart shelves** work the same way. BookOrbit works out which books match the shelf's rules, and a book that stops
   matching comes off the list.
+- Each sync looks at your shelves in BookOrbit, and a shelf that changed is sent then. Hardcover is only contacted
+  when something changed, plus a full check every hour, which catches a smart shelf that swapped one book for another.
 - A big shelf goes a few hundred books at a time, so it doesn't use up Hardcover's daily allowance in one go. The rest
-  follow over the next hours.
-- It checks every hour, and changes nothing on BookOrbit.
+  follow at the next syncs.
+- It changes nothing on BookOrbit.
 
 From Hardcover, the lists go on to your services like any other list: tick them, or **All my lists**, under
 **Settings → Sync** (see [`lists`](Settings-Reference#sync-behaviour-common)).
