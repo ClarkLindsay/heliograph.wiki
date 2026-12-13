@@ -82,13 +82,17 @@ To keep up with books you add later, turn on **Your BookOrbit books are copies y
 (off by default). It checks every 6 hours.
 
 ### Your shelves as Hardcover lists (0.13.0+)
-In **Settings → BookOrbit → Your shelves**, tick the BookOrbit shelves to send, or **All my shelves** to send every
-shelf, including ones you make later. Each shelf becomes a Hardcover list of the same name:
+In **Settings → BookOrbit → Your shelves**, tick the BookOrbit shelves and smart shelves to send, or **All my
+shelves** to send every one, including ones you make later. Each shelf becomes a Hardcover list of the same name:
 - If you already have a Hardcover list with that name, it's used. If not, one is made, visible only to you (you can
   share it on Hardcover).
 - Books that come onto the shelf go on the list, and books that leave it come off, but only books Heliograph put
   there. A book you add to or take off the list on Hardcover yourself is left as you set it.
 - A book BookOrbit hasn't linked to Hardcover is left out. The [BookOrbit tool](#tools--bookorbit) links them.
+- **Smart shelves** work the same way. BookOrbit works out which books match the shelf's rules, and a book that stops
+  matching comes off the list.
+- A big shelf goes a few hundred books at a time, so it doesn't use up Hardcover's daily allowance in one go. The rest
+  follow over the next hours.
 - It checks every hour, and changes nothing on BookOrbit.
 
 From Hardcover, the lists go on to your services like any other list: tick them, or **All my lists**, under
