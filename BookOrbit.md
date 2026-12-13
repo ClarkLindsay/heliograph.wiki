@@ -81,6 +81,19 @@ your Hardcover library isn't on your services either, so it's skipped too.
 To keep up with books you add later, turn on **Your BookOrbit books are copies you own…** in Settings → BookOrbit
 (off by default). It checks every 6 hours.
 
+### Your shelves as Hardcover lists (0.13.0+)
+In **Settings → BookOrbit → Your shelves**, tick the BookOrbit shelves to send, or **All my shelves** to send every
+shelf, including ones you make later. Each shelf becomes a Hardcover list of the same name:
+- If you already have a Hardcover list with that name, it's used. If not, one is made, visible only to you (you can
+  share it on Hardcover).
+- Books that come onto the shelf go on the list, and books that leave it come off, but only books Heliograph put
+  there. A book you add to or take off the list on Hardcover yourself is left as you set it.
+- A book BookOrbit hasn't linked to Hardcover is left out. The [BookOrbit tool](#tools--bookorbit) links them.
+- It checks every hour, and changes nothing on BookOrbit.
+
+From Hardcover, the lists go on to your services like any other list: tick them, or **All my lists**, under
+**Settings → Sync** (see [`lists`](Settings-Reference#sync-behaviour-common)).
+
 ### Cover shapes (0.10.0+)
 Covers of mixed shapes show as tiles of mixed heights on an e-reader and in BookOrbit's grids. **Cover shapes** (its own
 card on the BookOrbit tab) makes every audiobook cover square and gives every ebook cover one shape.
