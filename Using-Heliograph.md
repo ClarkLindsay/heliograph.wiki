@@ -73,7 +73,8 @@ to remove it. Settings given as `HELIOGRAPH__...` environment variables show as 
 cycle. Every setting is in the [Settings reference](Settings-Reference).
 
 ## On your phone
-In the installed app, pull down on Home or Books to refresh **(0.12.0+)**.
+In the installed app, pull down on any page to refresh it, which also brings in a new version of Heliograph **(0.13.0+;
+on Home and Books only in 0.12.0)**. On Home it also starts a sync.
 
 Open Heliograph in your phone's browser and add it to the Home Screen (iPhone: **Share → Add to Home Screen**). With an
 `https://` address it can also:
