@@ -84,13 +84,14 @@ Dec 4 – Dec 10
 Finished: 2
 • Dune by Frank Herbert ★4.5
 • Emma by Jane Austen
+Pages read: 1,240
 
 Reading now:
-• The Well of Ascension — 8%
+• Middlemarch — 40%
 
-2026 Reading Goal: Goal reached: 16 of 10 books, 6 more than planned.
+2026 Reading Goal: Goal reached: 24 of 20 books, 4 more than planned.
 
-Synced this week: 14 update(s) (Goodreads 7, StoryGraph 7)
+Sent to your services this week: 14 update(s) (Goodreads 7, StoryGraph 7)
 Needs you: nothing
 ```
 
