@@ -163,6 +163,18 @@ How the review copy works:
 - Clearing a Personal Review doesn't delete the Hardcover review.
 - While it's on, Hardcover reviews are never copied back into BookOrbit, even if the setting in step 2 is on.
 
+### CAWPILE scores in your reviews (0.13.0+)
+BookOrbit 3.13.0 and newer can rate a book with CAWPILE: seven scores from 1 to 10 that set the stars. The stars reach
+Hardcover like any BookOrbit rating. To share the scores as well, turn on **Add your CAWPILE scores to those reviews**,
+which shows under step 3. It's off by default, because anyone who can see the review sees the scores.
+
+- The scores are the review's last line: *CAWPILE 8.4/10: Characters 9, Atmosphere 8, …*
+- A book you scored but didn't review gets just that line, unless you have a review of it on Hardcover: that's left as
+  it is.
+- Change the scores in BookOrbit and the line follows within the hour.
+- Turning the option off, or removing a book's scores, takes the line off reviews you wrote in BookOrbit. Where the line
+  is the whole review it stays; delete it on Hardcover.
+
 What doesn't flow:
 - Removing a rating in BookOrbit doesn't remove it on Hardcover: BookOrbit only sends ratings, not removals. Remove it
   on Hardcover too.
