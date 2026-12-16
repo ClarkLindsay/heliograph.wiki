@@ -21,6 +21,10 @@ alive in its own container and hands out fresh cookies on request.
    - **Cookie Auto-Refresh URL**: `http://host.docker.internal:5080` (base URL only)
    - **Cookie Auto-Refresh Token**: the refresher's `REFRESHER_AUTH_TOKEN`, if you set one
 
+**Give its browser enough memory.** The refresher's `docker-compose.yml` limits the `selenium` container to `512M`. If
+its log often says *navigation failed … recreating session*, raise that to `2G` and run `docker compose up -d`: a browser
+that keeps freezing can't keep your cookie fresh.
+
 Heliograph calls `GET /cookie` when it has no cookie. When it hits a signed-out page, it calls `POST /refresh` (up
 to 3 tries, 10 s apart, 75 s timeout each), saves the new cookie and retries the request. For a WAF challenge the
 refresher is only the last resort (see below).
@@ -81,7 +85,10 @@ a pause by itself when it sees a new cookie.
 
 ### Pacing
 It also keeps a steady minimum gap between requests, **Seconds between Goodreads requests** (default **3**), and
-reuses the CSRF token for 15 minutes, taking it from My Books rather than the homepage (which is challenged more).
+opens as few pages as it can. Every change needs a form token from My Books, the page Goodreads blocks most.
+Heliograph keeps that token for as long as your Goodreads session lasts **(0.13.0+)**, so it opens My Books when you've
+signed in again, for shelves and lists, and when you press **Test login**, not before each update. Before 0.13.0 it kept
+the token for 15 minutes.
 
 Habits that help too:
 - Import Goodreads **on its own**, and only when you need to.
