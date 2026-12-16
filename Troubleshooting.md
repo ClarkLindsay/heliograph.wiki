@@ -39,7 +39,7 @@ docker compose run --rm heliograph python -m heliograph --check
 |---|---|
 | Goodreads: *WAF challenge* / *signed out* | Refresh the cookie, or set up the [cookie refresher](Goodreads#option-1-the-cookie-refresher-recommended). |
 | Goodreads: *bot check (WAF challenge) … retrying* **(0.8.0+)** | Normal now and then: Heliograph waits, retries the same request and slows down by itself. If the lines keep coming, raise **Seconds between Goodreads requests**. See [Avoiding WAF challenges](Goodreads#avoiding-waf-challenges). |
-| Goodreads: *pausing after a WAF challenge* **(0.2.0+)** | Rare from 0.8.0: it means three spaced-out retries and the refresher all failed. Heliograph backs off for the cool-down period, then carries on. |
+| Goodreads: *pausing after a WAF challenge* **(0.2.0+)** | Rare from 0.8.0: it means three spaced-out retries and the refresher all failed. Heliograph backs off for the cool-down period, then tries again. If it keeps happening, [open My Books yourself](Goodreads#when-goodreads-wants-a-browser-check-0130). |
 | Goodreads refresher: HTTP 401 / 404 / 503 | 401: the token doesn't match `REFRESHER_AUTH_TOKEN`. 404: check the URL. 503: the refresher's browser isn't logged in (log in through its noVNC page). |
 | StoryGraph: auth errors | Copy fresh `_storygraph_session` and `remember_user_token` cookies. |
 | StoryGraph: an import re-sends every Read book, or *didn't confirm the edition switch* on a Read book | StoryGraph changed the status button on its book pages, and 0.9.0 and older no longer recognize **Read** there. Fixed in 0.10.0: update. |

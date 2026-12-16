@@ -69,6 +69,17 @@ cookie refresher doesn't help with it: the refresher hands back the same bot-che
   and then leave Goodreads alone for **Pause after a WAF challenge** minutes (default **15**). Other services keep
   syncing in the meantime.
 
+### When Goodreads wants a browser check (0.13.0+)
+If the same page is still blocked after a pause, the next pauses are longer: 15 minutes, then 1 hour, then 4. Waiting
+can't always clear it, because the check needs a real browser. Your login is fine. To clear it:
+1. Open the cookie refresher's browser window (its noVNC page, usually port 7900).
+2. Click **My Books** and wait for your shelves to load.
+3. In Heliograph, press **Settings → Goodreads → Test login**. It tries at once, without waiting for the pause to end.
+
+If you paste your cookie instead, open **My Books** in your own browser and copy the cookie again. Heliograph also ends
+a pause by itself when it sees a new cookie.
+
+### Pacing
 It also keeps a steady minimum gap between requests, **Seconds between Goodreads requests** (default **3**), and
 reuses the CSRF token for 15 minutes, taking it from My Books rather than the homepage (which is challenged more).
 
