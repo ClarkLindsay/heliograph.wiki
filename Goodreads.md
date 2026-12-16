@@ -78,7 +78,11 @@ If the same page is still blocked after a pause, the next pauses are longer: 15 
 can't always clear it, because the check needs a real browser. Your login is fine. To clear it:
 1. Open the cookie refresher's browser window (its noVNC page, usually port 7900).
 2. Click **My Books** and wait for your shelves to load.
-3. In Heliograph, press **Settings → Goodreads → Test login**. It tries at once, without waiting for the pause to end.
+3. Within a few minutes, press **Settings → Goodreads → Test login** in Heliograph. Goodreads only accepts the check for
+   that long. It tries at once, without waiting for the pause to end.
+
+Once that works, Heliograph rarely needs My Books again until you're signed out. While only My Books is blocked,
+everything that doesn't need it keeps syncing.
 
 If you paste your cookie instead, open **My Books** in your own browser and copy the cookie again. Heliograph also ends
 a pause by itself when it sees a new cookie.
@@ -87,8 +91,8 @@ a pause by itself when it sees a new cookie.
 It also keeps a steady minimum gap between requests, **Seconds between Goodreads requests** (default **3**), and
 opens as few pages as it can. Every change needs a form token from My Books, the page Goodreads blocks most.
 Heliograph keeps that token for as long as your Goodreads session lasts **(0.13.0+)**, so it opens My Books when you've
-signed in again, for shelves and lists, and when you press **Test login**, not before each update. Before 0.13.0 it kept
-the token for 15 minutes.
+signed in again, when you press **Test login**, and to read your whole library (an import, or a check of your dates), not
+before each update. Before 0.13.0 it kept the token for 15 minutes.
 
 Habits that help too:
 - Import Goodreads **on its own**, and only when you need to.
