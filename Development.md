@@ -10,7 +10,7 @@
 | `heliograph/hardcover.py` | Hardcover GraphQL client. Syncing only reads; the few writes (Want to Read, Owned, reviews, ratings, editions, read dates, putting back from a backup) happen only from a button or an option that says so |
 | `heliograph/hardcover_login.py` | Signing in to Hardcover (OAuth device flow), and which token each request uses |
 | `heliograph/backup.py`, `restore.py` | Daily backup; what changed since a backup, and putting it back |
-| `heliograph/checkup.py`, `notes.py`, `pace.py`, `nextread.py` | Library checkup, notes and quotes, finish estimates, what to read next |
+| `heliograph/checkup.py`, `notes.py`, `pace.py`, `nextread.py`, `wantlist.py` | Library checkup, notes and quotes, finish estimates, what to read next, BookOrbit books for Want to Read |
 | `heliograph/matching.py` | Title/author similarity scoring (ported from ShelfSync, extended) |
 | `heliograph/providers/` | One module per service, all subclasses of `Provider` in `base.py` |
 | `heliograph/web.py` | JSON API, settings form spec (`SPEC`), static UI |

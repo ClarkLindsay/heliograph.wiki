@@ -76,10 +76,32 @@ that's in your Hardcover library and:
   a book as owned.
 
 Nothing else about the book changes. Books already marked are remembered and skipped. A BookOrbit book that isn't in
-your Hardcover library isn't on your services either, so it's skipped too.
+your Hardcover library is skipped too. To add those, see [Books that aren't on Hardcover
+yet](#books-that-arent-on-hardcover-yet-0140).
 
 To keep up with books you add later, turn on **Your BookOrbit books are copies you own…** in Settings → BookOrbit
 (off by default). It checks every 6 hours.
+
+### Books that aren't on Hardcover yet (0.14.0+)
+**Settings → BookOrbit → Books not on Hardcover yet** can put BookOrbit books that aren't in your Hardcover library on
+your **Want to Read** there. It's off by default. Press **See which books** first: it lists what would go on and what
+would be left out, and changes nothing.
+
+Once it's on:
+- Five books go on at each sync. From Hardcover they go on to your services, like any other book on your Want to Read
+  (if **Sync Want to Read** is on).
+- Books you add to BookOrbit later go on too. BookOrbit is checked every hour.
+- Each book goes on once. Take one off on Hardcover and it stays off.
+- If a service already has the book as started or read, it's left as it is there.
+- To stop, untick it and save. Books already put on stay on.
+
+Some books are left out, and the list says why:
+- **Started, finished or rated in BookOrbit.** It isn't a book you still want to read, so put it on the right shelf
+  yourself.
+- **Not matched to Hardcover**, or matched to a page Hardcover no longer has. The [BookOrbit tool](#tools--bookorbit)
+  finds the right one.
+- **Matched to a different title.** The title or author on Hardcover doesn't fit. Press **Same book** if it's right
+  (some books have another title there), or fix the match with the BookOrbit tool.
 
 ### Your shelves as Hardcover lists (0.13.0+)
 In **Settings → BookOrbit → Your shelves**, tick the BookOrbit shelves and smart shelves to send, or **All my

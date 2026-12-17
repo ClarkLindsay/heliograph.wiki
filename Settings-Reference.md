@@ -97,6 +97,7 @@ See [BookOrbit](BookOrbit).
 | `from_hardcover` | `true` | Copy your Hardcover star ratings (half stars on BookOrbit 3.12.0+, whole stars before) and reviews into BookOrbit. |
 | `reviews_to_hardcover` **(0.9.0+)** | `false` | Every hour, copy BookOrbit Personal Reviews you wrote or changed to Hardcover, and from there to your services. While on, Hardcover reviews aren't copied into BookOrbit. See [BookOrbit](BookOrbit#letting-bookorbit-lead-090). |
 | `cawpile_in_reviews` **(0.13.0+)** | `false` | With `reviews_to_hardcover` on, add your CAWPILE scores (BookOrbit 3.13.0+) as the last line of the review. See [BookOrbit](BookOrbit#cawpile-scores-in-your-reviews-0130). |
+| `want_to_read` **(0.14.0+)** | `false` | Put BookOrbit books that aren't in your Hardcover library on your Want to Read there, five at each sync. See [Books that aren't on Hardcover yet](BookOrbit#books-that-arent-on-hardcover-yet-0140). |
 | `mark_owned` **(0.6.4+)** | `false` | Every 6 hours, add BookOrbit books that are in your Hardcover library to your Hardcover Owned list, and mark them as owned on your services. |
 | `shelves` **(0.13.0+)** | *(empty)* | Your BookOrbit shelves and smart shelves to send to Hardcover as lists of the same name: their ids (`s:` and the id for a smart shelf), comma-separated, or `*` for all of them. Ticked in **Settings → BookOrbit → Your shelves**. See [Your shelves as Hardcover lists](BookOrbit#your-shelves-as-hardcover-lists-0130). |
 
