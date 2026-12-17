@@ -40,6 +40,9 @@ Until BookOrbit is set up, this only shows a short note pointing you to Settings
 
 Fields you've **locked** in BookOrbit are never changed.
 
+A linked Hardcover book whose title differs is kept **(0.14.0+)** when one of its editions has your ISBN, when the linked
+edition has your title, or when you picked the match yourself.
+
 ### Working through the list
 - **Filter chips** group the books: *Left off Want to Read* **(0.14.0+)**, *Wrong Hardcover book*, *Not linked yet*, *Edition*, *Language*, *Needs a look*,
   *Set aside* and *Done*. The counts only include books still waiting.
@@ -97,11 +100,11 @@ Once it's on:
   by itself.
 - To stop, untick it and save. Books already put on stay on.
 
-Some books are left out, and the list says why. They're also in the [BookOrbit tool](#tools--bookorbit) under **Left off
-Want to Read**, without a new scan. There, **Find on Hardcover…** matches one to the right book, and **Set aside** stops
+Books you've started, finished or rated in BookOrbit don't go on. They're listed on their own, and there's nothing to fix.
+
+Others are left out until you check their match, and the list says why. **Fix in Tools** opens them in the
+[BookOrbit tool](#tools--bookorbit), under **Left off Want to Read**. There, **Find on Hardcover…** matches one to the right book, and **Set aside** stops
 listing it. A book you match goes on at one of the next syncs.
-- **Started, finished or rated in BookOrbit.** It isn't a book you still want to read, so put it on the right shelf
-  yourself.
 - **Not matched to Hardcover**, or matched to a page Hardcover no longer has. The [BookOrbit tool](#tools--bookorbit)
   finds the right one.
 - **Matched to a different title.** The title or author on Hardcover doesn't fit, and the ISBN isn't one of that
