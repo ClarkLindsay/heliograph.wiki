@@ -88,11 +88,13 @@ your **Want to Read** there. It's off by default. Press **See which books** firs
 would be left out, and changes nothing.
 
 Once it's on:
-- Five books go on at each sync. From Hardcover they go on to your services, like any other book on your Want to Read
+- Two books go on at each sync, so a big library takes a day or so. From Hardcover they go on to your services, like any other book on your Want to Read
   (if **Sync Want to Read** is on).
 - Books you add to BookOrbit later go on too. BookOrbit is checked every hour.
 - Each book goes on once. Take one off on Hardcover and it stays off.
 - If a service already has the book as started or read, it's left as it is there.
+- While a service is being left alone for a while (Goodreads, after its bot check), no more books go on. It carries on
+  by itself.
 - To stop, untick it and save. Books already put on stay on.
 
 Some books are left out, and the list says why:
