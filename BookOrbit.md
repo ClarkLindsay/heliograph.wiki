@@ -100,8 +100,9 @@ Some books are left out, and the list says why:
   yourself.
 - **Not matched to Hardcover**, or matched to a page Hardcover no longer has. The [BookOrbit tool](#tools--bookorbit)
   finds the right one.
-- **Matched to a different title.** The title or author on Hardcover doesn't fit. Press **Same book** if it's right
-  (some books have another title there), or fix the match with the BookOrbit tool.
+- **Matched to a different title.** The title or author on Hardcover doesn't fit, and the ISBN isn't one of that
+  book's. Press **Same book** if it's right (some books have another title there), or fix the match with the BookOrbit
+  tool.
 
 ### Your shelves as Hardcover lists (0.13.0+)
 In **Settings → BookOrbit → Your shelves**, tick the BookOrbit shelves and smart shelves to send, or **All my
