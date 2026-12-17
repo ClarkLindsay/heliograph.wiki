@@ -82,7 +82,8 @@ can't always clear it, because the check needs a real browser. Your login is fin
    that long. It tries at once, without waiting for the pause to end.
 
 Once that works, Heliograph rarely needs My Books again until you're signed out. While only My Books is blocked,
-everything that doesn't need it keeps syncing.
+everything that doesn't need it keeps syncing. The same goes for Goodreads' search page **(0.14.0+)**: most books are
+found without it, and one that needs it waits until the page opens again.
 
 If you paste your cookie instead, open **My Books** in your own browser and copy the cookie again. Heliograph also ends
 a pause by itself when it sees a new cookie.
