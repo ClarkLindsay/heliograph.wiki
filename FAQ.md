@@ -1,12 +1,17 @@
 ### Does Heliograph change anything on Hardcover?
 Syncing never does. It only reads Hardcover, through the official API, and sync is one way: Hardcover → your other
-services. The exceptions are the optional corrections under **Tools → Hardcover cleanup** (the **Hardcover** tab
-before 0.6.1), and they only write when you press **Apply**:
+services. The exceptions only write when you press their button. Two are under **Tools → Hardcover cleanup** (the
+**Hardcover** tab before 0.6.1), where it's **Apply**:
 - **Reading dates from Goodreads** (0.5.0+) fills in missing start dates. See
   [the question below](#hardcover-has-my-finish-dates-but-not-my-start-dates).
 - **Hardcover editions** (0.3.0+; on the Import tab before 0.5.0) changes a book's edition, for example from a
   translation to an edition in your language. See
   [Linking and matching](Linking-and-Matching#fixing-the-edition-in-hardcover-itself).
+
+The others:
+- **Putting something back** from a backup (0.14.0+): see [Backup](Using-Heliograph#put-something-back-0140).
+- **A star rating** you tap on Home for a book you've just finished (0.14.0+).
+- **Want to read**, wherever Heliograph suggests a book.
 
 From 0.6.4, **Tools → BookOrbit → Mark as owned** also adds your BookOrbit books to your Hardcover **Owned** list,
 only when you press it (or turn on its setting).

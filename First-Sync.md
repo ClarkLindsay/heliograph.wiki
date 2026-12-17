@@ -53,8 +53,8 @@ See [Goodreads → Avoiding WAF challenges](Goodreads#avoiding-waf-challenges).
 Once your services are in sync, the **Tools** tab (0.6.1+) has a few one-off jobs. You only need them if something
 looks off:
 - **Hardcover cleanup:** if you came to Hardcover through a Goodreads import, fill in the start dates it left out and
-  switch books on a translated edition to your language. These are the only things that write to Hardcover, and only
-  when you press **Apply**.
+  switch books on a translated edition to your language. They write to Hardcover
+  only when you press **Apply**.
 - **Linked editions:** **Link everything** links the books your first sync only recorded, and **Check editions** checks
   that every book is linked to the right edition (not an audiobook or a translation) and fixes the ones that aren't.
 - **BookOrbit:** only if you use [BookOrbit](BookOrbit).
@@ -67,6 +67,9 @@ and moods, your most-read author, favorites, a few records, and how the year beg
 
 It pops up once. After you close it, find it on the **Reading** tab under **Your year in books**, which can also
 open any other year.
+
+**Your month in books (0.14.0+)** is the same for a single month, also on the **Reading** tab: this month so far, or any
+of the last 24. It compares the month with the one before, and has its own picture to share.
 
 ## Share card (0.10.0+)
 In **Books**, open a book and press **Share card**. You get a tall picture to share with your friends:

@@ -9,6 +9,15 @@ A tour of the web UI, tab by tab. These are the tabs from **0.11.0**.
 - **Currently reading**: click a book to open it. After a few days of reading, each one says about when you'll finish it
   at your pace over the last two weeks **(0.12.0+)**.
 
+- **What should I read next?** **(0.14.0+)**: while you aren't reading anything, three books from your Want to Read
+  list: the next one in a series you've been reading, a short one (350 pages at most), and one that has waited a long
+  time. **Others** shows more. Books that aren't out yet are left out.
+- **How was it?** **(0.14.0+)**: a book you finished in the last two weeks without a rating shows five stars. Tap one,
+  or its left half for a half star, and the rating goes to Hardcover, then to your services. **×** stops asking about
+  that book. If Hardcover got a rating in the meantime, that one is kept. With [BookOrbit](BookOrbit), the rating also
+  goes there if **Copy your Hardcover star ratings and reviews into BookOrbit** is on. To turn this off:
+  **Settings → Sync**.
+
 ### Next in your series
 For each series you've finished a book of, Home suggests the next book that's out and isn't on any of your Hardcover
 shelves. It skips novellas such as #2.5 and translations.
@@ -43,7 +52,7 @@ Click a book to open its page:
   Set the goal itself on Hardcover.
 - **Reading stats**: books, pages, hours listened, average rating, days a book, top authors and genres, and books
   finished by month or year. Pick 30 days, 12 months, this year, last year, all time or your own dates.
-- **Your year in books**: see [Your year in books](First-Sync#your-year-in-books-0100).
+- **Your year in books** and **your month in books**: see [Your year in books](First-Sync#your-year-in-books-0100).
 
 ## Tools
 Occasional jobs: [importing your library](First-Sync), the
@@ -54,13 +63,28 @@ live **Log** you can filter.
 ### Backup (0.12.0+)
 Once a day, Heliograph saves a copy of your whole Hardcover library: every book with all its reads, ratings, reviews,
 lists and notes, and what each book is linked to on your services. The last 14 days are kept, and the first of each
-month for a year, in a `backups` folder with your other data. Nothing on Hardcover is changed.
+month for a year, in a `backups` folder with your other data. Making a backup changes nothing on Hardcover.
 - **Everything (JSON)** is the complete copy. **For other book apps (CSV)** uses Goodreads' layout, which most book apps
   can import, but holds one finish date per book and whole stars only.
 - A failed backup is tried again every hour and never replaces a good one. After a few days you get an
   [alert](Alerts).
 - Backups contain your private notes and reviews, and aren't encrypted. They never contain logins.
-- There's no restore button: a backup is for looking things up and for moving to another app.
+
+#### Put something back (0.14.0+)
+Pick a day and press **See what changed**. Heliograph compares that copy with your Hardcover library now:
+- **Gone** lists books that are no longer in your library, and ratings, read dates, reviews and private notes that were
+  there and now aren't.
+- **Changed to something else**, folded, lists the ones that now say something different, so you can go back to the old
+  one.
+- Normal reading isn't listed: books you've started, finished, rated or added since.
+
+Tick what you want back and press **Put back**. Until then nothing is written. Good to know:
+- Each book is read again just before it's written. If it changed after you looked, it's left alone, and says so.
+- Nothing is ever deleted. When a book changes shelf, Hardcover may add a read of its own. Heliograph uses that one for
+  a read it's putting back, or tells you about it.
+- A book that was removed comes back with its shelf, rating, review, private notes, edition and reads, and stays linked
+  to the same editions on your services.
+- Lists, and your notes and quotes on a book, are in the backup file but can't be put back with this.
 
 ### Library checkup (0.12.0+)
 In **Hardcover cleanup**. It lists likely mistakes: a finish date before the start, a date in the future, the same read

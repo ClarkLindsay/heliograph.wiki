@@ -15,6 +15,7 @@ Booleans are `"true"` / `"false"`. Put values in quotes in YAML.
 | `sync_want_to_read` | `true` | Send Want to Read books. |
 | `sync_paused_dnf` | `false` | Send Paused and Did Not Finish (only to services that support them). |
 | `sync_ratings` | `true` | Send your rating when a book is marked Read, and when it changes later. |
+| `ask_rating` **(0.14.0+)** | `true` | On Home, show stars for a book you finished in the last two weeks without a rating. Tapping them rates it on Hardcover. |
 | `read_wait_minutes` **(0.10.0+)** | `10` | A book marked Read waits this long before it goes out, with its rating and dates. Put back to Reading in that time (a slip), it never reaches your services. `0` sends it at once. **Push to all services** and Import don't wait. |
 | `sync_reviews` **(0.6.0+)** | `false` | Send your Hardcover review (and spoiler flag) to Goodreads, StoryGraph, Fable and Pagebound when you write or edit it. A review a service already has isn't sent again; deleting one on Hardcover deletes nothing elsewhere. The first cycle after you turn it on also sends the reviews you wrote earlier. |
 | `sync_owned` **(0.6.4+)** | `true` | Books on your Hardcover **Owned** list are marked as owned on Goodreads, StoryGraph and Pagebound. Taking one off the list unmarks it only where Heliograph marked it. |
