@@ -37,5 +37,8 @@ second copy. The book shows **Already on your shelves as …**:
 - **Use this** links your own entry, and syncing carries on there.
 - **Push current status now** adds the linked record as well, if you really want both.
 
+**(0.14.0+)** An entry that's linked to another of your books is never offered, so the next book in a series isn't taken
+for the one you have. Picking one with **Find edition…** settles it too.
+
 ## Environment variables
 `HELIOGRAPH__pagebound__enabled`, `__email`, `__password` (or `__password_FILE`), `__home_url`.
