@@ -48,6 +48,15 @@ StoryGraph, Goodreads and Fable say which language and format each edition is, a
 - **Goodreads and Fable:** an edition that doesn't fit is skipped, and the next match is tried.
 - **Pagebound and LibraryThing** don't say which edition is which.
 
+### When the title is written another way (0.14.0+)
+If Hardcover's title finds nothing, Heliograph also searches for:
+- **your edition's own title**, such as *Henry V* when Hardcover calls the book *The Life of King Henry the Fifth*;
+- **the book's editor**, because some services list an anthology under its editor instead of its writers.
+
+These only link when the title is the same to the word. Anything less is a suggestion for you to accept. A series or
+imprint in brackets at the end of a service's title, such as *(Folger Shakespeare Library)*, doesn't count as a
+difference.
+
 ### Linking everything at once (0.8.0+)
 When you turn a service on, its first sync only *records* where each book stands on Hardcover. It doesn't search the
 service, so those books show **recorded** in blue on the Books tab until something changes and they get linked.
