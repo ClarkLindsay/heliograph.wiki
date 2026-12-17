@@ -41,7 +41,7 @@ Until BookOrbit is set up, this only shows a short note pointing you to Settings
 Fields you've **locked** in BookOrbit are never changed.
 
 ### Working through the list
-- **Filter chips** group the books: *Wrong Hardcover book*, *Not linked yet*, *Edition*, *Language*, *Needs a look*,
+- **Filter chips** group the books: *Left off Want to Read* **(0.14.0+)**, *Wrong Hardcover book*, *Not linked yet*, *Edition*, *Language*, *Needs a look*,
   *Set aside* and *Done*. The counts only include books still waiting.
 - **Select all / suggestions / none**, then **Apply**. A ticked book that only has a suggestion is linked to it.
 - **Use this** links a suggestion straight away.
@@ -97,7 +97,9 @@ Once it's on:
   by itself.
 - To stop, untick it and save. Books already put on stay on.
 
-Some books are left out, and the list says why:
+Some books are left out, and the list says why. They're also in the [BookOrbit tool](#tools--bookorbit) under **Left off
+Want to Read**, without a new scan. There, **Find on Hardcover…** matches one to the right book, and **Set aside** stops
+listing it. A book you match goes on at one of the next syncs.
 - **Started, finished or rated in BookOrbit.** It isn't a book you still want to read, so put it on the right shelf
   yourself.
 - **Not matched to Hardcover**, or matched to a page Hardcover no longer has. The [BookOrbit tool](#tools--bookorbit)
