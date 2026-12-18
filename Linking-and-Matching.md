@@ -123,8 +123,14 @@ If **Hardcover** has the wrong edition, say a translation you never read, use th
 2. **Apply** changes that book in your Hardcover library after you confirm. Your status, rating and dates stay, and any
    reading session on the old edition moves with it.
 
-This, and **Reading dates from Goodreads** on the same tab, are the only parts of Heliograph that write to Hardcover,
-and only when you press Apply. If the right book is a
+### One book at a time (0.14.0+)
+To switch any one book, in any language or format, open it on the **Books** tab and unfold **Change Hardcover
+edition**. It lists the most-read editions of each format, with yours marked **Yours**, in your preferred language
+first. Filter by Print, Audiobook or Ebook, and press **Use this** on the one you want. Your status, rating and dates
+stay, and any reading session on the old edition moves with it.
+
+These, and **Reading dates from Goodreads** on the same tab, are among the few parts of Heliograph that write to
+Hardcover, and only when you press the button. If the right book is a
 different *book* on Hardcover (for example, a single volume vs. an omnibus), change it on Hardcover itself.
 
 ## BookOrbit
