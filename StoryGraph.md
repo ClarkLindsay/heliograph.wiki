@@ -43,5 +43,11 @@ These are session tokens, not your password. When StoryGraph signs you out (you'
 ## Linking by hand
 Paste the book's URL (`https://app.thestorygraph.com/books/<uuid>`) into **Find edition…**.
 
+## Books StoryGraph doesn't have (0.14.0+)
+When StoryGraph has no match, its row on the book has an **Add to StoryGraph…** button. It opens StoryGraph's own
+**Add a book** form and shows your edition's title, authors, ISBN and pages beside it. StoryGraph asks for details
+from the book itself or its publisher only, so check them against your copy. Once it's added, link it with **Find
+edition…**.
+
 ## Environment variables
 `HELIOGRAPH__storygraph__enabled`, `__session_cookie`, `__remember_user_token`, `__home_url`.

@@ -30,6 +30,11 @@ Paste the book's page link, e.g. `https://pagebound.co/books/8804d280-1d5a-4f53-
 **Find edition…**. **(0.2.0+)** Heliograph looks up Pagebound's internal ID for you. On 0.1.0, paste it in the
 `<number>:<uuid>` form the edition picker shows instead.
 
+## Books Pagebound doesn't have (0.14.0+)
+When Pagebound has no match for a book and the book is linked on Goodreads, its Pagebound row has an **Add to
+Pagebound** button. Pagebound adds the book from its Goodreads page, as its own **Add a missing book** does, and
+Heliograph looks for it again about 15 minutes later. Pagebound's volunteer librarians review new books later.
+
 ## Already on your shelves as another entry (0.6.6+)
 Pagebound often has the same book more than once, for example *Nemesis Games* and *Nemesis Games (The Expanse
 Book 5)*. If a book is linked to one record but you already have the other on your shelves, Heliograph won't add a
