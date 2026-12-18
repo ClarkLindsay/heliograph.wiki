@@ -102,8 +102,10 @@ Once it's on:
 
 Books you've started, finished or rated in BookOrbit don't go on. They're listed on their own, and there's nothing to fix.
 
-Others are left out until you check their match, and the list says why. **Fix in Tools** opens them in the
-[BookOrbit tool](#tools--bookorbit), under **Left off Want to Read**. There, **Find on Hardcover…** matches one to the right book, and **Set aside** stops
+Others are left out until you check their match. Settings lists them under **To fix**, the same list as the
+[BookOrbit tool](#tools--bookorbit) with the same wording, so a book fixed in either place is gone from both.
+**Fix in Tools** opens them there. A book the tool already has a problem for is listed once, under that problem, with
+a note that it's also left off Want to Read. There, **Find on Hardcover…** matches one to the right book, and **Set aside** stops
 listing it. A book you match goes on at one of the next syncs.
 - **Not matched to Hardcover**, or matched to a page Hardcover no longer has. The [BookOrbit tool](#tools--bookorbit)
   finds the right one. If Hardcover doesn't have the book at all, paste its Goodreads link under **Find on
