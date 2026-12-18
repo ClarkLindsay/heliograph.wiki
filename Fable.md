@@ -39,8 +39,12 @@ Fable's search is missing some books its site has, so they never match on their 
 anyway **(0.8.1+)**: Heliograph reads the book's id from its fable.co page.
 
 ## Books Fable doesn't have (0.14.0+)
-When Fable has no match, its row on the book has an **Add to Fable…** button. It shows your edition's title, authors,
-ISBN and pages to copy, and a link to Fable's book request form.
+When Fable has no match, its row on the book has an **Add to Fable** button. Fable makes the book from your
+Hardcover edition's ISBN, title, author and cover, as its browser extension does, and puts it on the list for its
+status; it's linked within seconds. If your edition has no ISBN, the button says so and links Fable's book request
+form instead.
+
+Heliograph also uses Fable's lookup by ISBN when matching, so it finds books Fable's search misses.
 
 ## Opening a book on Fable (0.7.0+)
 **open ↗** on the book view and in *Find edition…* opens the book's Fable page. Fable's page address can't be worked
