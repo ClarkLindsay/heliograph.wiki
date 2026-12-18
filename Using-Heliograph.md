@@ -33,12 +33,17 @@ shelves. It skips novellas such as #2.5 and translations.
 Every Hardcover book, with its status, progress and a chip for each service: linked, recorded, no match, error or
 skipped. [What "recorded" means](FAQ#what-does-recorded-mean-on-the-books-tab).
 
+**Sort** orders the list by status (the default), title (a leading The, A or An doesn't count), author's surname,
+recently read, recently finished, recently added, rating or progress **(0.14.0+)**.
+
 **Add a book** searches Hardcover, or takes a pasted hardcover.app link, and puts the book on your Want to Read.
 
 Click a book to open its page:
 - **Push to all services** sends its current status, progress and rating everywhere.
 - A book you've finished more than once shows each read's dates **(0.12.0+)**.
-- **Find edition…**, **Unlink** and **Skip** fix how it's linked: see [Linking and matching](Linking-and-Matching).
+- **Hardcover → Find edition…** switches your Hardcover edition, and each service's **Find edition…**, **Unlink** and
+  **Skip** fix how it's linked: see [Linking and matching](Linking-and-Matching). Picking another edition sends that
+  edition the book's status, progress, dates and rating straight away **(0.14.0+)**.
 - **Share card** makes [a picture of the book to share with friends](First-Sync#share-card-0100).
 - **Series** shows every numbered book in order, with your status on each and **Want to read** on the ones you don't
   have. **Author** has a short biography and how many of their books are on your shelves. Both link to Hardcover.
