@@ -107,7 +107,7 @@ Others are left out until you check their match, and the list says why. **Fix in
 listing it. A book you match goes on at one of the next syncs.
 - **Not matched to Hardcover**, or matched to a page Hardcover no longer has. The [BookOrbit tool](#tools--bookorbit)
   finds the right one. If Hardcover doesn't have the book at all, paste its Goodreads link under **Find on
-  Hardcover…** and press **Add to Hardcover**: Hardcover adds it from Goodreads and it's linked. This needs one more
+  Hardcover…** and press **Link**: Hardcover adds it from Goodreads and it's linked. This needs one more
   permission, so sign in to Hardcover again first (**Settings → Hardcover**).
 - **Matched to a different title.** The title or author on Hardcover doesn't fit, and the ISBN isn't one of that
   book's. Press **Same book** if it's right (some books have another title there), or fix the match with the BookOrbit
