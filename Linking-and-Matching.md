@@ -126,8 +126,13 @@ If **Hardcover** has the wrong edition, say a translation you never read, use th
 ### One book at a time (0.14.0+)
 To switch any one book, in any language or format, open it on the **Books** tab and press **Find edition…** under
 **Hardcover**, above your services. It lists the most-read editions of each format with their covers, yours marked
-**Yours**, then those in your preferred language. Filter by Print, Audiobook or Ebook, and press **Use this** on the one you want. Your status, rating and dates
-stay, and any reading session on the old edition moves with it.
+**Yours**, then those in your preferred language. Filter by Print, Audiobook or Ebook, and press **Use this** on the
+one you want. Your status, rating and dates stay, and any reading session on the old edition moves with it.
+
+Whether you change it here or on Hardcover, Heliograph then sends the book to each service again, so what goes out
+fits the new edition. If you use [BookOrbit](BookOrbit), its copy of the book takes the new edition too: BookOrbit
+sends its own Hardcover edition along with your reading progress, so otherwise the next page you read there would
+put the old edition back. A BookOrbit book whose Hardcover edition is locked keeps it.
 
 These, and **Reading dates from Goodreads** on the same tab, are among the few parts of Heliograph that write to
 Hardcover, and only when you press the button. If the right book is a
