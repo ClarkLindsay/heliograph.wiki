@@ -107,6 +107,9 @@ another language or an audiobook **(0.14.0+)**. Services sometimes label an edit
 it is.
 
 ## Other options per book
+To see every book you've chosen to skip a service for, set the Books filter to **⊘ Skipping a service**
+**(0.14.0+)**.
+
 - **Unlink** forgets the link. The next sync matches the book again.
 - **Skip** never syncs this book to this service. That's useful for editions you track differently there.
 - **Push to all services** (top of the book) sends the current status, progress and rating everywhere at once.

@@ -42,7 +42,9 @@ anyway **(0.8.1+)**: Heliograph reads the book's id from its fable.co page.
 When Fable has no match, its row on the book has an **Add to Fable** button. Fable makes the book from your
 Hardcover edition's ISBN, title, author and cover, as its browser extension does, and puts it on the list for its
 status; it's linked within seconds. If your edition has no ISBN, the button says so and links Fable's book request
-form instead.
+form instead. Fable also needs an author: if Hardcover lists none (some books only credit a publisher, as a
+"Brand"), the button asks for the name to use, filled in with the book's other credits on Hardcover. Adding the
+author on Hardcover is better when you can find it.
 
 Heliograph also uses Fable's lookup by ISBN when matching, so it finds books Fable's search misses.
 
