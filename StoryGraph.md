@@ -44,11 +44,17 @@ These are session tokens, not your password. When StoryGraph signs you out (you'
 Paste the book's URL (`https://app.thestorygraph.com/books/<uuid>`) into **Find edition…**.
 
 ## Books StoryGraph doesn't have (0.14.0+)
-When StoryGraph has no match, its row on the book has an **Add to StoryGraph…** button. It shows your edition's
-title, authors, ISBN and pages, each with a **Copy** button, and a link to StoryGraph's own **Add a book** form (it
-can't be filled in from Heliograph). StoryGraph asks for details from the book itself or its publisher only, so check
-them against your copy. Once it's added, link it with **Find
-edition…**.
+When StoryGraph has no match, its row on the book has an **Add to StoryGraph** button. Heliograph fills in
+StoryGraph's own **Add a book** form from your Hardcover edition and sends it, as the form's **Add book** button does:
+title, authors, ISBN, format, pages (or an audiobook's length), publication date and year, language, publisher and
+cover. The new book is linked straight away. If StoryGraph already has the book under its ISBN, that one is linked and
+nothing is added.
+
+- Authors and the publisher are StoryGraph's existing entries with the same name. An author it doesn't have yet is
+  added, as the form's **Add author** does. A publisher it doesn't have is left blank.
+- If Hardcover lists no author for the book, the button asks which name to use, filled in with the book's other
+  credits on Hardcover.
+- Check the edition on Hardcover is right before you add it: what it says is what StoryGraph gets.
 
 ## Environment variables
 `HELIOGRAPH__storygraph__enabled`, `__session_cookie`, `__remember_user_token`, `__home_url`.
