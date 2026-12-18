@@ -102,6 +102,10 @@ If you've found the book on the service's website, paste its URL (or ID) into **
 | LibraryThing | `https://www.librarything.com/work/12345` or just `12345` |
 | Fable | **(0.6.0+)** `https://fable.co/book/<title>-<isbn>` or the book's id. Before 0.6.0, use the search |
 
+An edition you pick is linked even when Heliograph wouldn't choose it itself, for example one the service labels as
+another language or an audiobook **(0.14.0+)**. Services sometimes label an edition wrongly, and you can see which one
+it is.
+
 ## Other options per book
 - **Unlink** forgets the link. The next sync matches the book again.
 - **Skip** never syncs this book to this service. That's useful for editions you track differently there.
