@@ -38,6 +38,10 @@ books without one in a Fable code (like `…-by-brandon-sanderson-wPSzpunzYm`); 
 Fable's search is missing some books its site has, so they never match on their own; pasting their link works
 anyway **(0.8.1+)**: Heliograph reads the book's id from its fable.co page.
 
+## Books Fable doesn't have (0.14.0+)
+When Fable has no match, its row on the book has an **Add to Fable…** button. It shows your edition's title, authors,
+ISBN and pages to copy, and a link to Fable's book request form.
+
 ## Opening a book on Fable (0.7.0+)
 **open ↗** on the book view and in *Find edition…* opens the book's Fable page. Fable's page address can't be worked
 out from its id, so Heliograph looks it up the first time you click and remembers it. On a phone, the link opens the

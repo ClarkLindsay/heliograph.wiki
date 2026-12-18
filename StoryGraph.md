@@ -44,9 +44,10 @@ These are session tokens, not your password. When StoryGraph signs you out (you'
 Paste the book's URL (`https://app.thestorygraph.com/books/<uuid>`) into **Find edition…**.
 
 ## Books StoryGraph doesn't have (0.14.0+)
-When StoryGraph has no match, its row on the book has an **Add to StoryGraph…** button. It opens StoryGraph's own
-**Add a book** form and shows your edition's title, authors, ISBN and pages beside it. StoryGraph asks for details
-from the book itself or its publisher only, so check them against your copy. Once it's added, link it with **Find
+When StoryGraph has no match, its row on the book has an **Add to StoryGraph…** button. It shows your edition's
+title, authors, ISBN and pages, each with a **Copy** button, and a link to StoryGraph's own **Add a book** form (it
+can't be filled in from Heliograph). StoryGraph asks for details from the book itself or its publisher only, so check
+them against your copy. Once it's added, link it with **Find
 edition…**.
 
 ## Environment variables
