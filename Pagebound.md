@@ -33,7 +33,7 @@ Paste the book's page link, e.g. `https://pagebound.co/books/8804d280-1d5a-4f53-
 ## Books Pagebound doesn't have (0.14.0+)
 When Pagebound has no match for a book and the book is linked on Goodreads, its Pagebound row has an **Add to
 Pagebound** button. Pagebound adds the book from its Goodreads page, as its own **Add a missing book** does, and
-Heliograph looks for it there 2 and 10 seconds later, then at a minute and at 15 minutes, and links it when it shows up. Pagebound's volunteer librarians review new books later.
+If Pagebound says which book it made, that's linked at once. Otherwise Heliograph looks for it 2 and 10 seconds later, then at 30 seconds, a minute and 15 minutes, and links it when it shows up (Pagebound's search can take half a minute to list a new book). Pagebound's volunteer librarians review new books later.
 
 ## Already on your shelves as another entry (0.6.6+)
 Pagebound often has the same book more than once, for example *Nemesis Games* and *Nemesis Games (The Expanse
