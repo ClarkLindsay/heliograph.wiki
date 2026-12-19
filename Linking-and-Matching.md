@@ -106,9 +106,12 @@ An edition you pick is linked even when Heliograph wouldn't choose it itself, fo
 another language or an audiobook **(0.14.0+)**. Services sometimes label an edition wrongly, and you can see which one
 it is.
 
-In **Find edition…** the edition you're linked to is marked **Yours** and listed first. Where a service says each
-result's format (StoryGraph always, Fable for audiobooks), the format shows on the row and chips filter the list to
-Print, Audiobook or Ebook **(0.14.0+)**.
+In **Find edition…** the edition you're linked to is marked **Yours** and listed first. Each result shows its format,
+from the service or, when the service doesn't say, from Hardcover's record of that edition, and chips filter the list
+to Print, Audiobook or Ebook **(0.14.0+)**.
+
+Pagebound keeps every edition under one book, so its **Find edition…** first lists the editions of the book it's
+linked to: **Use this** makes that edition yours on Pagebound, and the book is sent to it again.
 
 ## Other options per book
 To see every book you've chosen to skip a service for, set the Books filter to **⊘ Skipping a service**
