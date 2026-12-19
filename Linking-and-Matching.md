@@ -106,13 +106,22 @@ An edition you pick is linked even when Heliograph wouldn't choose it itself, fo
 another language or an audiobook **(0.14.0+)**. Services sometimes label an edition wrongly, and you can see which one
 it is.
 
-In **Find edition…** the edition you're linked to is marked **Yours** and listed first. Each result shows its format,
-from the service or, when the service doesn't say, from Hardcover's record of that edition, and chips filter the list
-to Print, Audiobook or Ebook **(0.14.0+)**.
+**Find edition…** looks the same for Hardcover and every service **(0.14.0+)**, in two parts:
 
-Pagebound keeps every edition under one book, so below the search its **Find edition…** also lists the editions of
-the book it's linked to: **Use this** makes that edition yours on Pagebound, and the book is sent to it again.
-**Hide editions** closes any picker.
+- **Book on …**: the book it's linked to, marked **Yours**, then search results and a box to paste a link, to link
+  another book instead.
+- **Edition on …**: the editions of that book, yours marked **Yours** and listed first, then those in your preferred
+  language. **Use this** makes another one yours there, and the book is sent to it again.
+
+Every row shows the cover, the format and other details, and an **open ↗** link. Chips filter either list to Print,
+Audiobook or Ebook. Where a service doesn't say an edition's format, Hardcover's record of that edition does.
+**Hide editions** closes the picker.
+
+Each service's editions come from the service itself. Goodreads' come from Hardcover, which records which Goodreads
+entry each of its editions is. On StoryGraph, picking an edition moves your entry there with StoryGraph's own
+switch edition. On Pagebound, which keeps every edition under one book, it changes the edition of your entry.
+LibraryThing keeps one entry per book, so it has no editions to pick. Hardcover can't move your reading to another
+book, so for Hardcover only the edition can be changed.
 
 ## Other options per book
 To see every book you've chosen to skip a service for, set the Books filter to **⊘ Skipping a service**
