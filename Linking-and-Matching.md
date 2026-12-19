@@ -106,6 +106,10 @@ An edition you pick is linked even when Heliograph wouldn't choose it itself, fo
 another language or an audiobook **(0.14.0+)**. Services sometimes label an edition wrongly, and you can see which one
 it is.
 
+In **Find edition…** the edition you're linked to is marked **Yours** and listed first. Where a service says each
+result's format (StoryGraph always, Fable for audiobooks), the format shows on the row and chips filter the list to
+Print, Audiobook or Ebook **(0.14.0+)**.
+
 ## Other options per book
 To see every book you've chosen to skip a service for, set the Books filter to **⊘ Skipping a service**
 **(0.14.0+)**.
