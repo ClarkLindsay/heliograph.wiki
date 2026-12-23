@@ -12,18 +12,46 @@ pages you would, so this integration is the most fragile one. It can break whene
 
 ## Credentials: two options
 ### Option 1: the cookie refresher (recommended)
-Goodreads cookies expire and get hit by AWS WAF challenges. The companion project
-[goodreads-cookie-refresher](https://github.com/Lyfts/goodreads-cookie-refresher) keeps a logged-in browser session
-alive in its own container and hands out fresh cookies on request.
+A Goodreads cookie you paste stops working sooner or later, and then you have to paste a new one. The companion project
+[goodreads-cookie-refresher](https://github.com/Lyfts/goodreads-cookie-refresher) does that for you: it keeps a real
+browser signed in to Goodreads in its own container, and Heliograph gets a fresh cookie from it whenever it needs one.
+You set it up once, with Docker, and sign in to Goodreads again only if Goodreads signs that browser out.
 
-1. Set up the refresher by following its README. It publishes `REFRESHER_PORT` (default **5080**) on the host.
-2. In Heliograph's Settings, under Goodreads:
-   - **Cookie Auto-Refresh URL**: `http://host.docker.internal:5080` (base URL only)
-   - **Cookie Auto-Refresh Token**: the refresher's `REFRESHER_AUTH_TOKEN`, if you set one
+It doesn't clear every bot check. Goodreads sometimes wants a person to open a page first: see
+[When Goodreads wants a browser check](#when-goodreads-wants-a-browser-check-0130).
 
-**Give its browser enough memory.** The refresher's `docker-compose.yml` limits the `selenium` container to `512M`. If
-its log often says *navigation failed … recreating session*, raise that to `2G` and run `docker compose up -d`: a browser
-that keeps freezing can't keep your cookie fresh.
+**1. Start the refresher.** On the computer that runs Heliograph:
+
+```sh
+git clone https://github.com/Lyfts/goodreads-cookie-refresher
+cd goodreads-cookie-refresher
+cp .env.example .env
+```
+
+Open `.env` and set `VNC_PASSWORD` to a password of your own: anyone who has it can use the signed-in browser. Then:
+
+```sh
+docker compose pull && docker compose up -d
+```
+
+**2. Sign in to Goodreads in its browser.** Open `http://<that computer's address>:7900`, enter the `VNC_PASSWORD`, and
+sign in to Goodreads in the Chrome window you see. You can close the tab afterwards; the browser keeps running.
+
+**3. Tell Heliograph where it is.** In **Settings → Goodreads**:
+   - **Cookie Auto-Refresh URL**: `http://host.docker.internal:5080`. If the refresher runs on another computer, use
+     `http://<that computer's address>:5080`. Leave off `/cookie` and `/refresh`: Heliograph adds them.
+   - **Cookie Auto-Refresh Token**: only if you set `REFRESHER_AUTH_TOKEN` in the refresher's `.env`; the same value.
+
+**4. Save, then press Test login** next to Goodreads.
+
+If it doesn't work:
+- **Port already in use:** change `VNC_PORT` or `REFRESHER_PORT` in `.env`, run `docker compose up -d` again, and use the
+  new port in the address.
+- **HTTP 503:** the browser isn't signed in. Repeat step 2.
+- **Its log often says *navigation failed … recreating session*:** the browser may be short of memory. If you've
+  set a memory limit for the refresher's `selenium` container, give it at least `2G` and run `docker compose up -d`.
+
+Keep both ports on your home network. Don't open them to the internet.
 
 Heliograph calls `GET /cookie` when it has no cookie. When it hits a signed-out page, it calls `POST /refresh` (up
 to 3 tries, 10 s apart, 75 s timeout each), saves the new cookie and retries the request. For a WAF challenge the
@@ -46,6 +74,8 @@ each account in to Goodreads in its own Chrome window on the refresher's noVNC p
   to use if it isn't.
 
 ### Option 2: paste your cookie
+Fine for trying Heliograph out, or if you can't run another container.
+
 1. Log in at goodreads.com in your browser.
 2. Open Developer Tools → **Network**, reload the page, and click a `www.goodreads.com` request.
 3. Under *Request Headers*, copy the whole **Cookie** value into **Goodreads cookie (fallback)**.

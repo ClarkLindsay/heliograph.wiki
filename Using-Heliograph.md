@@ -63,7 +63,8 @@ Click a book to open its page:
 Occasional jobs: [importing your library](First-Sync), the
 [health check](First-Sync#health-check-0100),
 [Hardcover cleanup and linked editions](First-Sync#tidying-up-afterwards-optional), [BookOrbit](BookOrbit), and a
-live **Log** you can filter.
+live **Log** you can filter. **Copy** **(0.14.0+)** copies the lines shown, for a bug report. Read them through before you
+post them: they can include book titles and your username.
 
 ### Backup (0.12.0+)
 Once a day, Heliograph saves a copy of your whole Hardcover library: every book with all its reads, ratings, reviews,
