@@ -17,6 +17,15 @@ In **Settings → BookOrbit** (from 0.6.1 it's the last section, folded away unt
 
 Press **Test** to check the key.
 
+### Your libraries (0.15.0+)
+If you have more than one library in BookOrbit, choose under **Settings → BookOrbit → Your libraries** which ones
+Heliograph works with. The books of a library you untick are left alone: nothing of theirs goes to Hardcover, and the
+BookOrbit tool, covers, shelves, Want to Read and Owned skip them.
+- The libraries you have when you update stay on, so nothing changes until you untick one.
+- A library you make later stays **off** until you tick it. It's marked **New** in the list.
+- BookOrbit sends your reading progress to Hardcover itself. To keep a library's progress off Hardcover too, leave it
+  out in BookOrbit's own Hardcover settings.
+
 ## Tools → BookOrbit
 Until BookOrbit is set up, this only shows a short note pointing you to Settings.
 
